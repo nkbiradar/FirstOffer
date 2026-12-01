@@ -95,16 +95,6 @@ export async function hasInternalAccess(userId: string): Promise<boolean> {
   return hasActiveSubscription(userId, "internal_hr");
 }
 
-/** SDE Premium Group referrals (premium referral openings): the ₹199/1-month
- * SDE Premium plan, or any active Internal HR plan (premium is included). */
-export async function hasSdePremiumAccess(userId: string): Promise<boolean> {
-  const [premium, internal] = await Promise.all([
-    hasActiveSubscription(userId, "sde_premium"),
-    hasActiveSubscription(userId, "internal_hr"),
-  ]);
-  return premium || internal;
-}
-
 /** Career Kit 2027 downloads. Since 17 Nov 2026 the kit is included in the
  * Internal HR plan (₹399); anyone who bought the old standalone ₹179 kit
  * (product "career_kit") keeps their lifetime access too. */

@@ -8699,19 +8699,3 @@ body:has(main.home-dark) .streak-chip { color: #fdba74; }
 .kit-new-badge, .kit-list-text .kit-new-badge { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 2px 8px; border-radius: 999px; background: #ef4444; color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; line-height: 1.4; }
 .interview-kit-eyebrow .kit-new-badge { margin: 0 6px 0 0; }
 .kit-list-new { border: 2px solid #ef4444; box-shadow: 0 6px 24px rgba(239, 68, 68, 0.12); }
-
-/* ⭐ SDE Premium Group section (Internal HR page, Dec 2026) */
-.sde-premium { margin-top: 20px; padding: 24px; border-radius: 20px; display: grid; gap: 12px; color: #f8fafc;
-  background: radial-gradient(circle at 90% 0%, rgba(250, 204, 21, 0.25), transparent 45%), linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%);
-  border: 1px solid rgba(250, 204, 21, 0.45); box-shadow: 0 12px 40px rgba(30, 27, 75, 0.35); }
-.sde-premium-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.sde-premium-badge { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; padding: 5px 12px; border-radius: 999px; color: #1e1b4b; background: linear-gradient(90deg, #facc15, #fbbf24); }
-.sde-premium-stars { color: #facc15; font-size: 18px; letter-spacing: 2px; }
-.sde-premium h2 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 800; line-height: 1.25; color: #fff; }
-.sde-premium-accent { color: #facc15; }
-.sde-premium-sub { margin: 0; font-size: 14.5px; line-height: 1.55; color: #cbd5e1; }
-.sde-premium-perks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 16px; font-size: 14px; color: #e2e8f0; }
-.sde-premium .referral-openings-empty { background: rgba(255, 255, 255, 0.95); }
-.sde-premium-unlock { margin-top: 6px; color: var(--color-text); }
-.referral-admin-status.is-premium { background: #fef3c7; color: #92400e; margin-left: 6px; }
-@media (max-width: 480px) { .sde-premium { padding: 18px; } .sde-premium h2 { font-size: 19px; } }

@@ -9,8 +9,8 @@ import AppMembersOnlyNote from "@/components/AppMembersOnlyNote";
 import { isAppRequest } from "@/lib/nativeAppServer";
 import { getInternalOpportunities } from "@/lib/data/opportunities";
 import { getUser } from "@/lib/supabase/auth";
-import { hasInternalAccess, hasSdePremiumAccess } from "@/lib/data/subscriptions";
-import { SDE_PREMIUM_PRICE_INR, FULL_ACCESS_SALE_END_LABEL, INTERNAL_PRICE_INR, INTERNAL_SALE_MRP_INR, getInternalPriceInr, isDiwaliOfferActive, OFFER_BADGE, FULL_ACCESS_SALE_BACK_LABEL } from "@/lib/payments/razorpay";
+import { hasInternalAccess } from "@/lib/data/subscriptions";
+import { FULL_ACCESS_SALE_END_LABEL, INTERNAL_PRICE_INR, INTERNAL_SALE_MRP_INR, getInternalPriceInr, isDiwaliOfferActive, OFFER_BADGE, FULL_ACCESS_SALE_BACK_LABEL } from "@/lib/payments/razorpay";
 import { getSiteUrl } from "@/lib/site-url";
 import { getNonce } from "@/lib/security/csp";
 import { buildLandingBreadcrumbsJsonLd } from "@/lib/seo/job-posting";
@@ -82,14 +82,8 @@ export default async function InternalOpeningsPage() {
   const { opportunities, total } = await getInternalOpportunities(isUnlocked ? 50 : 1);
   // Referral companies added at /admin/referral-openings. Locked visitors
   // only see how many there are, never the company names.
-  const allReferralOpenings = await getActiveReferralOpenings();
-  // SDE Premium Group referrals get their own section; the regular section
-  // keeps the Internal HR-only ones.
-  const premiumOpenings = allReferralOpenings.filter((o) => o.is_premium);
-  const referralOpenings = allReferralOpenings.filter((o) => !o.is_premium);
-  // Premium = the ₹199 SDE Premium plan, or Internal HR (premium included).
-  const isPremiumUnlocked = isUnlocked || (user ? await hasSdePremiumAccess(user.id) : false);
-  const myReferralApps = isPremiumUnlocked && user ? await getMyReferralApplications(user.id) : {};
+  const referralOpenings = await getActiveReferralOpenings();
+  const myReferralApps = isUnlocked && user ? await getMyReferralApplications(user.id) : {};
   const meta = (user?.user_metadata ?? {}) as Record<string, unknown>;
   const referralDefaults: Record<string, string> = {
     email: String(meta.referral_email ?? user?.email ?? ""),
@@ -132,7 +126,6 @@ export default async function InternalOpeningsPage() {
 
           <ul className="internal-hr-hero-checklist">
             <li>🤝 Get referred at Accenture, IBM, Deloitte, Capgemini, Cognizant & more</li>
-            <li>⭐ SDE Premium Group referrals included — no extra payment</li>
             <li>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3}>
                 <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
@@ -194,73 +187,6 @@ export default async function InternalOpeningsPage() {
                 />
               )}
             </div>
-          )}
-        </section>
-
-        {/* ⭐ SDE Premium Group (Dec 2026): premium referrals, marked
-            "SDE Premium Group referral" at /admin/referral-openings. Unlocked by
-            the ₹199 / 1-month SDE Premium plan or by Internal HR. Locked
-            visitors see company details only (toPublicOpening). */}
-        <section className={`sde-premium ${isPremiumUnlocked ? "is-unlocked" : "is-locked"}`} id="sde-premium">
-          <div className="sde-premium-head">
-            <span className="sde-premium-badge">⭐ SDE PREMIUM GROUP</span>
-            <span aria-label="Rated 5 out of 5" className="sde-premium-stars">
-              ★★★★★
-            </span>
-          </div>
-          <h2>
-            Premium referrals at top tech companies —{" "}
-            <span className="sde-premium-accent">100% unlocked for every member</span>
-          </h2>
-          <p className="sde-premium-sub">
-            Hand-picked SDE, data and AI referral openings, each with the referral form, JD and Job ID — so you can
-            request your referral in minutes, not hours of searching.
-          </p>
-          <ul className="sde-premium-perks">
-            <li>✅ Every premium referral opening, the moment we post it</li>
-            <li>✅ Referral form, JD link and Job ID for each role</li>
-            <li>✅ Freshers &amp; 2025–2028 batches — eligibility shown upfront</li>
-            <li>✅ Already on Internal HR? It&apos;s included in your plan</li>
-          </ul>
-
-          {isPremiumUnlocked && user ? (
-            premiumOpenings.length > 0 ? (
-              <div className="referral-openings-list">
-                {premiumOpenings.map((o) => (
-                  <ReferralOpeningApply
-                    appliedAt={myReferralApps[o.id] ?? null}
-                    defaults={referralDefaults}
-                    key={o.id}
-                    opening={o}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="referral-openings-empty">
-                You&apos;re in! New premium referrals will appear here as soon as we post them — check back soon.
-              </div>
-            )
-          ) : (
-            <>
-              {premiumOpenings.length > 0 && (
-                <div className="referral-openings-list">
-                  {premiumOpenings.slice(0, 6).map((o) => (
-                    <ReferralOpeningPreview key={o.id} opening={toPublicOpening(o)} />
-                  ))}
-                </div>
-              )}
-              <div className="sde-premium-unlock">
-                {inApp ? (
-                  <AppMembersOnlyNote
-                    isSignedIn={Boolean(user)}
-                    next="/internal-openings#sde-premium"
-                    what="Premium referrals are available to FirstOffer SDE Premium members."
-                  />
-                ) : (
-                  <UnlockContactCard isSignedIn={Boolean(user)} price={SDE_PREMIUM_PRICE_INR} product="sde_premium" />
-                )}
-              </div>
-            </>
           )}
         </section>
 

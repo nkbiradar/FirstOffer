@@ -60,7 +60,6 @@ const FULL_FEATURES: Feature[] = [
 
 const INTERNAL_FEATURES: Feature[] = [
   { text: "🤝 Get referred at Accenture, IBM, Deloitte, Capgemini, Cognizant & more", highlight: true },
-  { text: "⭐ SDE Premium Group referrals included (worth ₹199/month)", highlight: true },
   { text: "Openings shared directly by HRs" },
   { text: "Low-competition internal roles" },
   { text: "Early access to fresh roles" },

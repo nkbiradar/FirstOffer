@@ -27,8 +27,7 @@ export async function getPaidUserIds(admin: Admin): Promise<{ fullAccess: Set<st
       const ok = r.current_period_end ? new Date(r.current_period_end).getTime() > now : r.status === "active";
       if (!ok) continue;
       // Career Kit (one-time downloads) grants neither membership.
-      // SDE Premium (premium referrals only) is not a site membership either.
-      if (r.product === "career_kit" || r.product === "sde_premium") continue;
+      if (r.product === "career_kit") continue;
       (r.product === "internal_hr" ? internal : fullAccess).add(r.user_id as string);
     }
     if ((data ?? []).length < PAGE) break;

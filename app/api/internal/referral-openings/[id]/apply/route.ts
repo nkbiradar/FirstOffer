@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getUser } from "@/lib/supabase/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { hasInternalAccess, hasSdePremiumAccess } from "@/lib/data/subscriptions";
+import { hasInternalAccess } from "@/lib/data/subscriptions";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { notifyAdmins } from "@/lib/email/admin-notify";
 import { REFERRAL_EXTRA_FIELDS, cleanUrl, getReferralOpening } from "@/lib/data/referral-openings";
@@ -28,15 +28,11 @@ const bad = (error: string, status = 400) => NextResponse.json({ error }, { stat
 export async function POST(request: NextRequest, context: RouteContext) {
   const user = await getUser();
   if (!user) return bad("Please sign in first.", 401);
+  if (!(await hasInternalAccess(user.id))) return bad("Referrals are part of the Internal HR plan.", 403);
+
   const { id } = await context.params;
   const opening = await getReferralOpening(id);
   if (!opening || !opening.is_active) return bad("This referral opening is closed.", 404);
-  // Premium referrals: SDE Premium plan or Internal HR. Others: Internal HR only.
-  if (opening.is_premium) {
-    if (!(await hasSdePremiumAccess(user.id))) return bad("This referral is part of the SDE Premium Group.", 403);
-  } else if (!(await hasInternalAccess(user.id))) {
-    return bad("Referrals are part of the Internal HR plan.", 403);
-  }
 
   const { allowed } = await checkRateLimit(`referral-apply:${user.id}`, { windowSeconds: 3600, maxHits: 15 });
   if (!allowed) return bad("Too many attempts. Please try again in an hour.", 429);

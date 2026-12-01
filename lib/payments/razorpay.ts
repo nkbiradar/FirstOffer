@@ -178,15 +178,7 @@ export function getInternalPlanId(): string {
   return planId;
 }
 
-export type SubscriptionProduct = "full_access" | "internal_hr" | "career_kit" | "sde_premium";
-
-// ── SDE Premium Group (Dec 2026): one-time ₹199 for 1 month. Unlocks the
-// premium referral openings (referral_openings.is_premium) shown in the
-// "SDE Premium Group" section of /internal-openings. Internal HR members get
-// these too (see hasSdePremiumAccess in lib/data/subscriptions.ts).
-export const SDE_PREMIUM_PRICE_INR = 199;
-/** One SDE Premium payment unlocks 30 days. */
-export const SDE_PREMIUM_PERIOD_MS = 30 * 24 * 60 * 60 * 1000;
+export type SubscriptionProduct = "full_access" | "internal_hr" | "career_kit";
 
 // ── Career Kit 2027 (Nov 2026): one-time ₹179, lifetime access to the
 // downloadable job-search kit (HR contacts, HR email directory, 500+ career
@@ -223,14 +215,6 @@ export function getProductConfig(product: SubscriptionProduct): {
       priceInr: CAREER_KIT_PRICE_INR,
       pricePaise: CAREER_KIT_PRICE_INR * 100,
       description: "Career Kit 2027 — lifetime access",
-    };
-  }
-  if (product === "sde_premium") {
-    return {
-      planId: MANUAL_PLAN_MARKER,
-      priceInr: SDE_PREMIUM_PRICE_INR,
-      pricePaise: SDE_PREMIUM_PRICE_INR * 100,
-      description: "SDE Premium Group — 1 month",
     };
   }
   if (product === "internal_hr") {
@@ -278,13 +262,6 @@ export function getProductPricing(
       description: "Career Kit 2027 — lifetime access",
     };
   }
-  if (product === "sde_premium") {
-    return {
-      priceInr: SDE_PREMIUM_PRICE_INR,
-      pricePaise: SDE_PREMIUM_PRICE_INR * 100,
-      description: "SDE Premium Group — premium referrals, 1 month",
-    };
-  }
   if (product === "internal_hr") {
     const internalPriceInr = getInternalPriceInr();
     return {
@@ -321,7 +298,6 @@ export const FULL_ACCESS_PERIOD_MS = 90 * 24 * 60 * 60 * 1000;
  * both products (full access ₹99, Internal HR ₹149) buy 3 months. */
 export function getAccessPeriodMs(product: string | null | undefined): number {
   if (product === "career_kit") return LIFETIME_PERIOD_MS;
-  if (product === "sde_premium") return SDE_PREMIUM_PERIOD_MS;
   return FULL_ACCESS_PERIOD_MS;
 }
 
