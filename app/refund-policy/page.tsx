@@ -52,12 +52,13 @@ export default function RefundPolicyPage() {
       </p>
 
       <h2 id="internal-hr-promise" style={{ marginTop: 32, scrollMarginTop: 90 }}>
-        🛡️ Internal HR Interview Call Promise (purchases from 17 Nov 2026)
+        🛡️ Internal HR Interview Call Promise (purchases from 17 Nov to 1 Dec 2026)
       </h2>
       <p style={{ marginTop: 12 }}>
         If you buy the Internal HR plan and don&apos;t get a single interview call during your 3 months of access,
         we&apos;ll give you <strong>the next 3 months of Internal HR free</strong>. This is an access extension, not a
-        cash refund.
+        cash refund. This promise applies only to Internal HR plans bought between 17 Nov and 1 Dec 2026; it is not
+        offered on purchases made from 2 Dec 2026.
       </p>
       <p style={{ marginTop: 12 }}>
         <strong>Who it&apos;s for:</strong> members who actually used the plan — you applied to at least 10 openings or
