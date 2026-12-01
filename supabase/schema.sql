@@ -1199,3 +1199,17 @@ notify pgrst, 'reload schema';
 -- button (e.g. what to enter on the referrer's Google Form). Safe to re-run.
 alter table public.referral_openings add column if not exists applicant_note text;
 notify pgrst, 'reload schema';
+
+-- ── SDE Premium Group (Dec 2026) ────────────────────────────────────────
+-- ₹199 one-time, 1-month product ('sde_premium') that unlocks premium
+-- referral openings (referral_openings.is_premium). Internal HR members get
+-- premium referrals too (hasSdePremiumAccess in lib/data/subscriptions.ts).
+-- Applied to production as migration "sde_premium_product_and_premium_referrals".
+alter table public.subscriptions drop constraint if exists subscriptions_product_check;
+alter table public.subscriptions add constraint subscriptions_product_check
+  check (product in ('full_access', 'internal_hr', 'career_kit', 'sde_premium'));
+alter table public.coupons drop constraint if exists coupons_product_check;
+alter table public.coupons add constraint coupons_product_check
+  check (product in ('full_access', 'internal_hr', 'career_kit', 'sde_premium', 'all'));
+alter table public.referral_openings
+  add column if not exists is_premium boolean not null default false;

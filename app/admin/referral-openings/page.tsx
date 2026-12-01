@@ -87,6 +87,13 @@ export default async function AdminReferralOpeningsPage({ searchParams }: { sear
             />
             <span className="hint">Shown in a box right above the Apply button. Clear it if not needed.</span>
           </label>
+          <label style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 600 }}>
+            <input name="is_premium" type="checkbox" style={{ width: "auto" }} />
+            ⭐ SDE Premium Group referral
+            <span className="hint" style={{ fontWeight: 400 }}>
+              — shown in the SDE Premium section, unlocked by the ₹199 Premium plan (and Internal HR).
+            </span>
+          </label>
           <label>
             Details for members (optional)
             <textarea
@@ -140,6 +147,7 @@ export default async function AdminReferralOpeningsPage({ searchParams }: { sear
                       <span className={`referral-admin-status ${o.is_active ? "is-live" : "is-closed"}`}>
                         {o.is_active ? "Live" : "Closed"}
                       </span>
+                      {o.is_premium && <span className="referral-admin-status is-premium">⭐ Premium</span>}
                       <div className="hint">
                         {[
                           o.role,
@@ -175,6 +183,14 @@ export default async function AdminReferralOpeningsPage({ searchParams }: { sear
                           Reopen
                         </button>
                       )}
+                      <button
+                        className="btn btn-secondary btn-sm"
+                        name="action"
+                        type="submit"
+                        value={o.is_premium ? "unpremium" : "premium"}
+                      >
+                        {o.is_premium ? "Remove ⭐ Premium" : "Make ⭐ Premium"}
+                      </button>
                       <button className="btn btn-secondary btn-sm" name="action" type="submit" value="delete">
                         Delete
                       </button>

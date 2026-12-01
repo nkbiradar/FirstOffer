@@ -9,7 +9,7 @@ import {
 } from "@/lib/payments/razorpay";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { hasFullAccess } from "@/lib/data/opportunity-unlocks";
-import { hasCareerKitAccess, hasInternalAccess, hasLegacyFullAccessPricing } from "@/lib/data/subscriptions";
+import { hasCareerKitAccess, hasInternalAccess, hasLegacyFullAccessPricing, hasSdePremiumAccess } from "@/lib/data/subscriptions";
 import { applyCouponDiscount, validateCouponForCheckout } from "@/lib/payments/coupons";
 
 // Starts a payment for one of the two products this site sells — the
@@ -56,7 +56,13 @@ export async function POST(request: NextRequest) {
     // matching every call site that existed before this product param.
   }
   const product: SubscriptionProduct =
-    body.product === "internal_hr" ? "internal_hr" : body.product === "career_kit" ? "career_kit" : "full_access";
+    body.product === "internal_hr"
+      ? "internal_hr"
+      : body.product === "career_kit"
+        ? "career_kit"
+        : body.product === "sde_premium"
+          ? "sde_premium"
+          : "full_access";
 
   const { allowed } = await checkRateLimit(`create-subscription:${product}:${user.id}`, {
     windowSeconds: 60,
@@ -78,7 +84,9 @@ export async function POST(request: NextRequest) {
       ? await hasInternalAccess(user.id)
       : product === "career_kit"
         ? await hasCareerKitAccess(user.id)
-        : await hasFullAccess(user.id);
+        : product === "sde_premium"
+          ? await hasSdePremiumAccess(user.id)
+          : await hasFullAccess(user.id);
   if (alreadyHasAccess) {
     return NextResponse.json({ alreadyUnlocked: true });
   }

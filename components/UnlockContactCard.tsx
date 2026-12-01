@@ -21,7 +21,7 @@ declare global {
   }
 }
 
-type Product = "full_access" | "internal_hr" | "career_kit";
+type Product = "full_access" | "internal_hr" | "career_kit" | "sde_premium";
 
 // Copy/labels that differ between the two subscription products this card
 // can sell. Kept as a lookup (rather than scattering `product === "..."`
@@ -79,6 +79,18 @@ const PRODUCT_COPY: Record<
     unlockLabel: (price) => `Get Career Kit — ₹${price} (lifetime)`,
     fallbackRedirect: () => "/career-kit",
   },
+  sde_premium: {
+    eyebrow: "⭐ SDE Premium Group",
+    title: "Unlock every premium referral",
+    priceLine: "One-time payment — unlocks 1 month of access.",
+    description:
+      "Premium referral openings at top product and tech companies — with the referral form, JD and Job ID for each one, so you can request your referral in minutes.",
+    highlightTitle: "Every premium referral, 100% unlocked",
+    highlightBody: "all premium referral openings posted during your month, plus new ones as they go live.",
+    checkoutDescription: "SDE Premium Group — 1 month",
+    unlockLabel: (price) => `Join SDE Premium — ₹${price} for 1 month`,
+    fallbackRedirect: () => "/internal-openings#sde-premium",
+  },
 };
 
 // Shown in place of every apply route on the opportunity detail page —
@@ -132,7 +144,8 @@ export default function UnlockContactCard({
 }) {
   const router = useRouter();
   const copy = PRODUCT_COPY[product];
-  const periodSuffix = product === "career_kit" ? " one-time · lifetime access" : " for 3 months";
+  const periodSuffix =
+    product === "career_kit" ? " one-time · lifetime access" : product === "sde_premium" ? " for 1 month" : " for 3 months";
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [scriptReady, setScriptReady] = useState(false);
@@ -377,7 +390,7 @@ export default function UnlockContactCard({
           <p className="unlock-contact-desc" style={{ fontSize: 12, opacity: 0.75 }}>
             {product === "career_kit"
               ? "Downloads unlock instantly after payment and stay yours forever. One-time payment — no renewal, no auto-debit."
-              : `Access unlocks instantly after payment and lasts 3 months. No auto-renewal, no mandate saved — just come back and pay ₹${price} again whenever you want to keep going.`}
+              : `Access unlocks instantly after payment and lasts ${product === "sde_premium" ? "1 month" : "3 months"}. No auto-renewal, no mandate saved — just come back and pay ₹${price} again whenever you want to keep going.`}
           </p>
           {product === "internal_hr" && (
             <p className="unlock-contact-promise">
