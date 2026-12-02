@@ -165,7 +165,7 @@ export default async function DashboardPage({
                 within 24 hours.
               </span>
             </div>
-            <Link className="btn btn-primary member-resume-btn" href="/resume#makeover">
+            <Link prefetch={false} className="btn btn-primary member-resume-btn" href="/resume#makeover">
               Review my resume
             </Link>
           </section>
@@ -186,10 +186,10 @@ export default async function DashboardPage({
             <span>We&apos;ll feature your win on FirstOffer. Takes 1 minute and keeps other freshers going.</span>
           </div>
           <div className="share-story-banner-actions">
-            <Link className="share-story-btn" href="/share-your-story?outcome=interview">
+            <Link prefetch={false} className="share-story-btn" href="/share-your-story?outcome=interview">
               📞 Got an interview call
             </Link>
-            <Link className="share-story-btn share-story-btn-primary" href="/share-your-story?outcome=selected">
+            <Link prefetch={false} className="share-story-btn share-story-btn-primary" href="/share-your-story?outcome=selected">
               🏆 Got an offer
             </Link>
           </div>
@@ -244,7 +244,7 @@ export default async function DashboardPage({
         <div className="toolbar">
           <div className="dashboard-tabs">
             {VALID_FILTERS.map((f) => (
-              <Link
+              <Link prefetch={false}
                 key={f}
                 href={f === "all" ? "/dashboard" : `/dashboard?status=${f}`}
                 className={`filter-pill ${status === f ? "active" : ""}`}
@@ -259,7 +259,7 @@ export default async function DashboardPage({
           <div className="empty-state">
             <h3>No applications tracked yet</h3>
             <p>Open an opportunity and click &quot;Mark as Applied&quot; to track it here.</p>
-            <Link className="btn btn-secondary btn-sm" href="/opportunities">
+            <Link prefetch={false} className="btn btn-secondary btn-sm" href="/opportunities">
               Browse Opportunities
             </Link>
           </div>
@@ -267,7 +267,7 @@ export default async function DashboardPage({
           <div className="empty-state">
             <h3>Nothing in this filter yet</h3>
             <p>Try a different status, or view all your applications.</p>
-            <Link className="btn btn-secondary btn-sm" href="/dashboard">
+            <Link prefetch={false} className="btn btn-secondary btn-sm" href="/dashboard">
               View All
             </Link>
           </div>
@@ -349,7 +349,7 @@ export default async function DashboardPage({
                 </div>
                 {subscriptionActive && !isManualFullAccess && !subscription?.cancelled_at && <CancelSubscriptionButton />}
                 {!subscriptionActive && (
-                  <Link className="btn btn-secondary btn-sm" href="/opportunities" data-app-hide>
+                  <Link prefetch={false} className="btn btn-secondary btn-sm" href="/opportunities" data-app-hide>
                     Pay again
                   </Link>
                 )}
@@ -370,7 +370,7 @@ export default async function DashboardPage({
                   members now pay ₹{MONTHLY_PRICE_INR}.
                 </p>
               )}
-              <Link className="btn btn-secondary btn-sm" href="/opportunities">
+              <Link prefetch={false} className="btn btn-secondary btn-sm" href="/opportunities">
                 Browse Opportunities
               </Link>
             </div>
@@ -427,7 +427,7 @@ export default async function DashboardPage({
                   <CancelSubscriptionButton product="internal_hr" />
                 )}
                 {!internalActive && (
-                  <Link className="btn btn-secondary btn-sm" href="/internal-openings" data-app-hide>
+                  <Link prefetch={false} className="btn btn-secondary btn-sm" href="/internal-openings" data-app-hide>
                     Pay again
                   </Link>
                 )}
@@ -441,7 +441,7 @@ export default async function DashboardPage({
                 openings that may never be widely posted elsewhere — for 3 months. No auto-renewal; pay again
                 whenever you want to keep it going.
               </p>
-              <Link className="btn btn-secondary btn-sm" href="/internal-openings">
+              <Link prefetch={false} className="btn btn-secondary btn-sm" href="/internal-openings">
                 View Internal Openings
               </Link>
             </div>

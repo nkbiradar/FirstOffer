@@ -203,7 +203,7 @@ export default function DiwaliOfferPopup({ endsAt, endLabel, plans }: Props) {
             {plans.map((p) => {
               const off = p.was ? Math.round((1 - p.price / p.was) * 100) : 0;
               return (
-                <Link className={`dw-plan${p.featured ? " dw-plan-featured" : ""}`} href={p.href} key={p.name} onClick={close}>
+                <Link prefetch={false} className={`dw-plan${p.featured ? " dw-plan-featured" : ""}`} href={p.href} key={p.name} onClick={close}>
                   {p.badge && <span className={`dw-badge${p.featured ? "" : " dw-badge-gold"}`}>{p.badge}</span>}
                   <span className="dw-plan-name">{p.name}</span>
                   {p.rating && (

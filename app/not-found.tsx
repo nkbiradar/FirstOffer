@@ -12,7 +12,7 @@ export default function NotFound() {
         </span>
         <h1>We couldn&apos;t find that page</h1>
         <p>It may have been unpublished, expired, or the link might be off. Let&apos;s get you back on track.</p>
-        <Link className="btn btn-primary" href="/opportunities">
+        <Link prefetch={false} className="btn btn-primary" href="/opportunities">
           Explore Opportunities
         </Link>
       </div>

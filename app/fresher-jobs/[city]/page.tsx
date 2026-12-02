@@ -83,9 +83,9 @@ export default async function CityJobsPage({ params }: { params: Promise<Params>
 
       <div className="container">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
+          <Link prefetch={false} href="/">Home</Link>
           <span className="breadcrumbs-sep" aria-hidden="true">/</span>
-          <Link href="/fresher-jobs">Fresher Jobs</Link>
+          <Link prefetch={false} href="/fresher-jobs">Fresher Jobs</Link>
           <span className="breadcrumbs-sep" aria-hidden="true">/</span>
           <span className="breadcrumbs-current" aria-current="page">{city.name}</span>
         </nav>
@@ -102,7 +102,7 @@ export default async function CityJobsPage({ params }: { params: Promise<Params>
 
           <div className="type-filters" style={{ marginTop: 16 }}>
             {CITY_PAGES.map((c) => (
-              <Link
+              <Link prefetch={false}
                 key={c.slug}
                 className={`filter-pill ${c.slug === city.slug ? "active" : ""}`}
                 href={`/fresher-jobs/${c.slug}`}
@@ -121,7 +121,7 @@ export default async function CityJobsPage({ params }: { params: Promise<Params>
           <div className="empty-state">
             <h3>No live openings {city.remote ? "for remote roles" : `in ${city.name}`} right now</h3>
             <p>New roles are added every day. Meanwhile, browse openings across India.</p>
-            <Link className="btn btn-secondary btn-sm" href="/fresher-jobs">
+            <Link prefetch={false} className="btn btn-secondary btn-sm" href="/fresher-jobs">
               All fresher jobs
             </Link>
           </div>
@@ -135,7 +135,7 @@ export default async function CityJobsPage({ params }: { params: Promise<Params>
 
         {total > opportunities.length && (
           <div style={{ textAlign: "center", marginTop: 32 }}>
-            <Link className="btn btn-secondary" href="/opportunities">
+            <Link prefetch={false} className="btn btn-secondary" href="/opportunities">
               View all live opportunities &rarr;
             </Link>
           </div>

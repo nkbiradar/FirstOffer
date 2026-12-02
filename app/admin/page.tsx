@@ -121,31 +121,31 @@ export default async function AdminDashboardPage({
         </p>
 
         <div className="admin-dashboard-actions">
-          <Link className="btn btn-primary" href="/admin/opportunities/new">
+          <Link prefetch={false} className="btn btn-primary" href="/admin/opportunities/new">
             + Add Opportunity
           </Link>
-          <Link className="btn btn-secondary" href="/admin/opportunities/import">
+          <Link prefetch={false} className="btn btn-secondary" href="/admin/opportunities/import">
             Bulk Import
           </Link>
-          <Link className="btn btn-secondary" href="/admin/opportunities">
+          <Link prefetch={false} className="btn btn-secondary" href="/admin/opportunities">
             Manage Opportunities
           </Link>
-          <Link className="btn btn-secondary" href="/admin/companies">
+          <Link prefetch={false} className="btn btn-secondary" href="/admin/companies">
             Manage Companies
           </Link>
-          <Link className="btn btn-secondary" href="/admin/testimonials">
+          <Link prefetch={false} className="btn btn-secondary" href="/admin/testimonials">
             Manage Testimonials
           </Link>
-          <Link className="btn btn-secondary" href="/admin/subscriptions">
+          <Link prefetch={false} className="btn btn-secondary" href="/admin/subscriptions">
             View Subscriptions
           </Link>
-          <Link className="btn btn-secondary" href="/admin/broadcast">
+          <Link prefetch={false} className="btn btn-secondary" href="/admin/broadcast">
             Email All Users
           </Link>
-          <Link className="btn btn-secondary" href="/admin/referrals">
+          <Link prefetch={false} className="btn btn-secondary" href="/admin/referrals">
             Referral Rewards
           </Link>
-          <Link className="btn btn-secondary" href="/admin/referral-openings">
+          <Link prefetch={false} className="btn btn-secondary" href="/admin/referral-openings">
             Referral Openings
           </Link>
         </div>

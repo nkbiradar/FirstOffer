@@ -94,7 +94,7 @@ export default async function ResumePage() {
     <main className="page page-wide">
       <div className="container">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
+          <Link prefetch={false} href="/">Home</Link>
           <span className="breadcrumbs-sep" aria-hidden="true">/</span>
           <span className="breadcrumbs-current" aria-current="page">Resume Help</span>
         </nav>
@@ -137,7 +137,7 @@ export default async function ResumePage() {
               </a>
             </div>
             <p className="resume-option-foot">
-              Already have a resume? <Link href="/resume-match">Check it against any job&apos;s keywords →</Link>
+              Already have a resume? <Link prefetch={false} href="/resume-match">Check it against any job&apos;s keywords →</Link>
             </p>
           </article>
 

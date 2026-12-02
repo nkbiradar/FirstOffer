@@ -105,9 +105,9 @@ export default async function KeywordJobsPage({ params }: { params: Promise<Para
 
       <div className="container">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
+          <Link prefetch={false} href="/">Home</Link>
           <span className="breadcrumbs-sep" aria-hidden="true">/</span>
-          <Link href="/opportunities">Jobs</Link>
+          <Link prefetch={false} href="/opportunities">Jobs</Link>
           <span className="breadcrumbs-sep" aria-hidden="true">/</span>
           <span className="breadcrumbs-current" aria-current="page">{page.label}</span>
         </nav>
@@ -124,7 +124,7 @@ export default async function KeywordJobsPage({ params }: { params: Promise<Para
 
           <div className="type-filters" style={{ marginTop: 16 }}>
             {KEYWORD_PAGES.map((p) => (
-              <Link key={p.slug} className={`filter-pill ${p.slug === page.slug ? "active" : ""}`} href={`/jobs/${p.slug}`}>
+              <Link prefetch={false} key={p.slug} className={`filter-pill ${p.slug === page.slug ? "active" : ""}`} href={`/jobs/${p.slug}`}>
                 {p.label}
               </Link>
             ))}
@@ -139,7 +139,7 @@ export default async function KeywordJobsPage({ params }: { params: Promise<Para
           <div className="empty-state">
             <h3>No live openings here right now</h3>
             <p>New roles are added every day. Meanwhile, browse every live opening.</p>
-            <Link className="btn btn-secondary btn-sm" href="/opportunities">
+            <Link prefetch={false} className="btn btn-secondary btn-sm" href="/opportunities">
               All live openings
             </Link>
           </div>
@@ -153,7 +153,7 @@ export default async function KeywordJobsPage({ params }: { params: Promise<Para
 
         {total > opportunities.length && (
           <div style={{ textAlign: "center", marginTop: 32 }}>
-            <Link className="btn btn-secondary" href="/opportunities">
+            <Link prefetch={false} className="btn btn-secondary" href="/opportunities">
               View all live opportunities &rarr;
             </Link>
           </div>
@@ -188,7 +188,7 @@ export default async function KeywordJobsPage({ params }: { params: Promise<Para
           <h2>Fresher jobs by city</h2>
           <div className="type-filters">
             {CITY_PAGES.map((c) => (
-              <Link key={c.slug} className="filter-pill" href={`/fresher-jobs/${c.slug}`}>
+              <Link prefetch={false} key={c.slug} className="filter-pill" href={`/fresher-jobs/${c.slug}`}>
                 {c.remote ? "Remote / Work from home" : `Jobs in ${c.name}`}
               </Link>
             ))}

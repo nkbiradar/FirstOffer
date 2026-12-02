@@ -57,11 +57,11 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
           <div className="role-filters" role="group" aria-label="Filter companies by role">
             <span className="role-filters-label">Role</span>
             <div className="role-filters-scroll">
-              <Link className={`filter-pill ${!role ? "active" : ""}`} href="/companies">
+              <Link prefetch={false} className={`filter-pill ${!role ? "active" : ""}`} href="/companies">
                 All roles
               </Link>
               {roleOptions.map((c) => (
-                <Link
+                <Link prefetch={false}
                   className={`filter-pill ${role === c.slug ? "active" : ""}`}
                   href={`/companies?role=${c.slug}`}
                   key={c.slug}
@@ -121,7 +121,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
                       </div>
                     ) : null;
                   })()}
-                  <Link
+                  <Link prefetch={false}
                     className="company-card-link"
                     href={
                       role

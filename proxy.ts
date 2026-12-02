@@ -202,8 +202,10 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Run on every route except static assets and Next's own image
-    // optimizer -- those aren't HTML/script responses and don't need a CSP.
-    "/((?!_next/static|_next/image|favicon.ico|icon.png|apple-icon.png).*)",
+    // Run on page routes only. Skips Next's static assets and image
+    // optimizer, and any path with a file extension (images, sw.js,
+    // robots.txt, sitemap.xml, ads.txt...) -- those aren't HTML pages, don't
+    // need a CSP, and each proxy run is a billed function invocation.
+    "/((?!_next/static|_next/image|favicon.ico|icon.png|apple-icon.png|.*\\.[a-zA-Z0-9]+$).*)",
   ],
 };

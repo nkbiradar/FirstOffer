@@ -157,9 +157,9 @@ export default async function CompanyJobsPage({ params }: { params: Promise<Para
 
       <div className="container">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
+          <Link prefetch={false} href="/">Home</Link>
           <span className="breadcrumbs-sep" aria-hidden="true">/</span>
-          <Link href="/companies">Companies</Link>
+          <Link prefetch={false} href="/companies">Companies</Link>
           <span className="breadcrumbs-sep" aria-hidden="true">/</span>
           <span className="breadcrumbs-current" aria-current="page">{company.name}</span>
         </nav>
@@ -210,7 +210,7 @@ export default async function CompanyJobsPage({ params }: { params: Promise<Para
           <div className="empty-state">
             <h3>No live openings at {company.name} right now</h3>
             <p>New roles are added every day. Meanwhile, browse other companies hiring freshers.</p>
-            <Link className="btn btn-secondary btn-sm" href="/companies">
+            <Link prefetch={false} className="btn btn-secondary btn-sm" href="/companies">
               Companies hiring now
             </Link>
           </div>
@@ -253,7 +253,7 @@ export default async function CompanyJobsPage({ params }: { params: Promise<Para
         </section>
 
         <div style={{ textAlign: "center", marginTop: 32 }}>
-          <Link className="btn btn-secondary" href="/companies">
+          <Link prefetch={false} className="btn btn-secondary" href="/companies">
             See all companies hiring freshers &rarr;
           </Link>
         </div>

@@ -5,7 +5,28 @@ export default function robots(): MetadataRoute.Robots {
   const siteUrl = getSiteUrl();
 
   return {
-    rules: {
+    rules: [
+      // Heavy SEO-tool and bulk-scraper crawlers: they bring no visitors but
+      // hit hundreds of dynamic pages, each a billed Vercel function run.
+      // Search engines (Google, Bing) and AI search bots stay allowed.
+      {
+        userAgent: [
+          "AhrefsBot",
+          "SemrushBot",
+          "MJ12bot",
+          "DotBot",
+          "DataForSeoBot",
+          "BLEXBot",
+          "PetalBot",
+          "Bytespider",
+          "CCBot",
+          "meta-externalagent",
+          "ImagesiftBot",
+          "SeekportBot",
+        ],
+        disallow: "/",
+      },
+      {
       userAgent: "*",
       allow: "/",
       disallow: [
@@ -27,7 +48,8 @@ export default function robots(): MetadataRoute.Robots {
         "/*?q=*",
         "/*&q=*",
       ],
-    },
+      },
+    ],
     sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

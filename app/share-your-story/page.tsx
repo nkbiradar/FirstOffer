@@ -68,7 +68,7 @@ export default async function ShareYourStoryPage({
             We&apos;ll take a quick look and may reach out on your account email before featuring your story.
             Every story like yours keeps another fresher going.
           </p>
-          <Link className="btn btn-primary" href="/">
+          <Link prefetch={false} className="btn btn-primary" href="/">
             Back to FirstOffer
           </Link>
         </div>

@@ -126,10 +126,10 @@ export default function HomeDarkHero({ todayCount, dateLabel, stats, openings, t
             </p>
 
             <div className="dh-actions dh-in" style={{ animationDelay: "0.32s" }}>
-              <Link className="dh-btn dh-btn-dark" href="/fresher-jobs">
+              <Link prefetch={false} className="dh-btn dh-btn-dark" href="/fresher-jobs">
                 Find Fresher Jobs
               </Link>
-              <Link className="dh-btn dh-btn-blue" href="/tech-jobs">
+              <Link prefetch={false} className="dh-btn dh-btn-blue" href="/tech-jobs">
                 Browse Tech Jobs <span aria-hidden="true">→</span>
               </Link>
             </div>
@@ -173,7 +173,7 @@ export default function HomeDarkHero({ todayCount, dateLabel, stats, openings, t
                   const company = companyOf(o) ?? "Hiring now";
                   return (
                     <li key={o.id} style={{ animationDelay: `${0.45 + i * 0.12}s` }}>
-                      <Link href={`/opportunities/${o.id}`}>
+                      <Link prefetch={false} href={`/opportunities/${o.id}`}>
                         <span aria-hidden="true" className="dh-avatar" style={{ background: AVATAR_COLORS[i % AVATAR_COLORS.length] }}>
                           {company.charAt(0).toUpperCase()}
                         </span>
@@ -194,7 +194,7 @@ export default function HomeDarkHero({ todayCount, dateLabel, stats, openings, t
                 })}
               </ul>
 
-              <Link className="dh-card-more" href="/opportunities">
+              <Link prefetch={false} className="dh-card-more" href="/opportunities">
                 View all openings <span aria-hidden="true">→</span>
               </Link>
             </div>

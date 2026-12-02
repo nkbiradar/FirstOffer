@@ -308,9 +308,9 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
       <div className="container" style={{ maxWidth: 760, padding: 0 }}>
         {/* Visual Breadcrumbs */}
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
+          <Link prefetch={false} href="/">Home</Link>
           <span className="breadcrumbs-sep" aria-hidden="true">/</span>
-          <Link href="/fresher-jobs">Fresher Jobs</Link>
+          <Link prefetch={false} href="/fresher-jobs">Fresher Jobs</Link>
           <span className="breadcrumbs-sep" aria-hidden="true">/</span>
           <span className="breadcrumbs-current" aria-current="page">
             {companyName ? `${role} at ${companyName}` : role}
@@ -320,7 +320,7 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
         {isAdmin && (
           <div className="admin-quick-actions">
             <span className="admin-quick-actions-label">Admin</span>
-            <Link className="btn btn-secondary btn-sm" href={`/admin/opportunities/${id}/edit`}>
+            <Link prefetch={false} className="btn btn-secondary btn-sm" href={`/admin/opportunities/${id}/edit`}>
               Edit
             </Link>
             <AdminDeleteOpportunityButton id={id} role={role} />
@@ -343,10 +343,10 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
               similar live openings below.
             </p>
             <div className="expired-banner-actions">
-              <Link className="btn btn-primary btn-sm" href="/fresher-jobs">
+              <Link prefetch={false} className="btn btn-primary btn-sm" href="/fresher-jobs">
                 Browse Live Fresher Jobs
               </Link>
-              <Link className="btn btn-secondary btn-sm" href="/tech-jobs">
+              <Link prefetch={false} className="btn btn-secondary btn-sm" href="/tech-jobs">
                 Tech Jobs
               </Link>
             </div>
@@ -364,7 +364,7 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
               </span>
               <p className="opportunity-company" style={{ fontSize: 14 }}>
                 {company?.slug && !opportunity.is_internal ? (
-                  <Link href={`/companies/${company.slug}`} title={`More ${companyName} jobs for freshers`}>
+                  <Link prefetch={false} href={`/companies/${company.slug}`} title={`More ${companyName} jobs for freshers`}>
                     {companyName}
                   </Link>
                 ) : (
@@ -391,7 +391,7 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
             <div className="free-pick-detail-note">
               <strong>Free today</strong> —{" "}
               {user ? "apply details are unlocked for you, free." : "sign in with Google to see the apply details, free."}{" "}
-              <Link href="/opportunities">Want every opportunity like this? Unlock all &rarr;</Link>
+              <Link prefetch={false} href="/opportunities">Want every opportunity like this? Unlock all &rarr;</Link>
             </div>
           )}
 
@@ -411,7 +411,7 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
               {!canShowApply && (
                 <div className="apply-inline">
                   {isFreePick && !user ? (
-                    <Link
+                    <Link prefetch={false}
                       className="btn btn-primary apply-now"
                       href={`/login?next=${encodeURIComponent(`/opportunities/${id}`)}`}
                     >
@@ -459,7 +459,7 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
             </span>
             <p>
               <strong>Tailor your resume to the JD.</strong> That&apos;s what actually gets freshers shortlisted.{" "}
-              <Link href={`/resume-match?opportunityId=${id}`}>Check your resume&apos;s keyword match &rarr;</Link>
+              <Link prefetch={false} href={`/resume-match?opportunityId=${id}`}>Check your resume&apos;s keyword match &rarr;</Link>
             </p>
           </div>
         </header>
@@ -578,7 +578,7 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
                 <h2>Related Fresher Jobs &amp; Opportunities</h2>
                 <p>Explore more live openings matching your background and interests.</p>
               </div>
-              <Link href="/fresher-jobs">
+              <Link prefetch={false} href="/fresher-jobs">
                 View all jobs
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                   <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />

@@ -106,7 +106,7 @@ export default async function InternalOpeningsPage() {
 
       <div className="container">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
+          <Link prefetch={false} href="/">Home</Link>
           <span className="breadcrumbs-sep" aria-hidden="true">/</span>
           <span className="breadcrumbs-current" aria-current="page">Internal HR Openings</span>
         </nav>
@@ -432,7 +432,7 @@ export default async function InternalOpeningsPage() {
           // real, since there's nothing real to link to yet.
           <div className="internal-mystery-grid">
             {Array.from({ length: MYSTERY_SLOT_COUNT }).map((_, index) => (
-              <Link
+              <Link prefetch={false}
                 href="#unlock-internal-hr"
                 className="internal-mystery-card"
                 key={index}

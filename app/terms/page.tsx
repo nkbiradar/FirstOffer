@@ -51,7 +51,7 @@ export default function TermsPage() {
       <h2 style={{ marginTop: 32 }}>Listing accuracy</h2>
       <p style={{ marginTop: 12 }}>
         We curate every listing by hand and automatically remove it 48 hours after it&apos;s
-        published (see <Link href="/about">About</Link>), but we can&apos;t guarantee that every
+        published (see <Link prefetch={false} href="/about">About</Link>), but we can&apos;t guarantee that every
         listing is accurate, still open, or legitimate at the moment you view it — that&apos;s
         ultimately the posting company&apos;s information, not ours. Always verify details with the
         company directly before relying on them.
@@ -64,7 +64,7 @@ export default function TermsPage() {
         every opportunity on FirstOffer for your account, not just one, for the length of the plan
         you bought (for example, 3 months for Full Access). There&apos;s no auto-debit. The price is shown before you pay and may change over time. Payments are processed
         by Razorpay; we never see or store your card or UPI details. See our{" "}
-        <Link href="/refund-policy">Refund Policy</Link> for what happens if something goes wrong
+        <Link prefetch={false} href="/refund-policy">Refund Policy</Link> for what happens if something goes wrong
         with a payment.
       </p>
 

@@ -36,7 +36,7 @@ export default async function CareerKitPage() {
     <main className="page page-wide">
       <div className="container">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
+          <Link prefetch={false} href="/">Home</Link>
           <span className="breadcrumbs-sep" aria-hidden="true">/</span>
           <span className="breadcrumbs-current" aria-current="page">Career Kit 2027</span>
         </nav>

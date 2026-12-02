@@ -30,7 +30,7 @@ export default async function UnsubscribedPage({
             </p>
           </>
         )}
-        <Link className="btn btn-primary" href="/dashboard">
+        <Link prefetch={false} className="btn btn-primary" href="/dashboard">
           Go to Dashboard
         </Link>
       </div>

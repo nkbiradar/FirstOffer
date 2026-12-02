@@ -91,7 +91,7 @@ export default function FreePickCard({
         <div className="free-pick-apply">
           {!isSignedIn ? (
             <>
-              <Link className="free-pick-btn" href={loginHref}>
+              <Link prefetch={false} className="free-pick-btn" href={loginHref}>
                 {applyLabel}
                 <ExternalIcon />
               </Link>
@@ -113,7 +113,7 @@ export default function FreePickCard({
               {opportunity.hr_contact && <span className="free-pick-contact">{opportunity.hr_contact}</span>}
             </>
           )}
-          <Link className="free-pick-details" href={`/opportunities/${opportunity.id}`}>
+          <Link prefetch={false} className="free-pick-details" href={`/opportunities/${opportunity.id}`}>
             View details
           </Link>
         </div>
@@ -132,10 +132,10 @@ export default function FreePickCard({
             )}
           </p>
           <div className="free-pick-footer-actions">
-            <Link className="free-pick-btn free-pick-btn-dark" data-app-hide href="/opportunities">
+            <Link prefetch={false} className="free-pick-btn free-pick-btn-dark" data-app-hide href="/opportunities">
               Get Full Access · ₹{price} for 3 months
             </Link>
-            <Link className="free-pick-details" href="/opportunities">
+            <Link prefetch={false} className="free-pick-details" href="/opportunities">
               Browse all
             </Link>
           </div>

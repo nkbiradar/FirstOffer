@@ -95,7 +95,7 @@ export default function RefundPolicyPage() {
       </ul>
       <p style={{ marginTop: 12 }}>
         One refund per person. Your Full Access ends once the refund is processed. Accounts suspended
-        for sharing (see <Link href="/terms#personal-use">Personal use only</Link>) aren&apos;t eligible.
+        for sharing (see <Link prefetch={false} href="/terms#personal-use">Personal use only</Link>) aren&apos;t eligible.
       </p>
 
       <h2 style={{ marginTop: 32 }}>How to request a refund</h2>
@@ -112,8 +112,8 @@ export default function RefundPolicyPage() {
       </p>
 
       <p style={{ marginTop: 32 }}>
-        See also our <Link href="/terms">Terms of Service</Link> and{" "}
-        <Link href="/privacy">Privacy Policy</Link>.
+        See also our <Link prefetch={false} href="/terms">Terms of Service</Link> and{" "}
+        <Link prefetch={false} href="/privacy">Privacy Policy</Link>.
       </p>
 
       <p style={{ marginTop: 40, fontSize: 12.5, color: "var(--color-text-tertiary)" }}>

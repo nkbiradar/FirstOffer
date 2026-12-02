@@ -73,7 +73,7 @@ export default function OpportunityCard({
   const href = isSignedIn ? `/opportunities/${id}` : `/login?next=/opportunities/${id}`;
 
   return (
-    <Link
+    <Link prefetch={false}
       className="opportunity-card"
       href={href}
       style={{ ["--avatar-a" as string]: a, ["--avatar-b" as string]: b }}

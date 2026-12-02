@@ -25,7 +25,7 @@ export default function AppMembersOnlyNote({
       </span>
       <p className="unlock-contact-desc">{what}</p>
       {!isSignedIn && (
-        <Link className="btn btn-primary" href={`/login?next=${encodeURIComponent(next)}`}>
+        <Link prefetch={false} className="btn btn-primary" href={`/login?next=${encodeURIComponent(next)}`}>
           Already a member? Sign in
         </Link>
       )}

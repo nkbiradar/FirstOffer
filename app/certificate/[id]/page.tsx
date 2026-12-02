@@ -38,7 +38,7 @@ export default async function CertificatePage({ params }: { params: Promise<Para
             No FirstOffer certificate matches <strong>{id}</strong>. Check the ID and try again, or contact
             support@firstoffer.online.
           </p>
-          <Link className="btn btn-primary" href="/">
+          <Link prefetch={false} className="btn btn-primary" href="/">
             Go to FirstOffer
           </Link>
         </div>

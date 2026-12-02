@@ -70,9 +70,9 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
       <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article className="guide">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
+          <Link prefetch={false} href="/">Home</Link>
           <span className="breadcrumbs-sep" aria-hidden="true">/</span>
-          <Link href="/guides">Guides</Link>
+          <Link prefetch={false} href="/guides">Guides</Link>
         </nav>
         <h1>{guide.title}</h1>
         <p className="guide-meta">
@@ -110,7 +110,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
           <ul>
             {guide.related.map((r) => (
               <li key={r.href}>
-                <Link href={r.href}>{r.label} →</Link>
+                <Link prefetch={false} href={r.href}>{r.label} →</Link>
               </li>
             ))}
           </ul>
@@ -121,7 +121,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
           <ul>
             {others.map((g) => (
               <li key={g.slug}>
-                <Link href={`/guides/${g.slug}`}>{g.title}</Link>
+                <Link prefetch={false} href={`/guides/${g.slug}`}>{g.title}</Link>
               </li>
             ))}
           </ul>

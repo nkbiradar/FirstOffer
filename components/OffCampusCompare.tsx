@@ -87,7 +87,7 @@ export default function OffCampusCompare({ totalStartups = 0, totalInterviews = 
           {totalInterviews > 0 && (
             <p className="fp-compare-proof">🎤 {totalInterviews} students have already landed interview calls this way.</p>
           )}
-          <Link className="fp-cta fp-cta-primary" href={ctaHref}>
+          <Link prefetch={false} className="fp-cta fp-cta-primary" href={ctaHref}>
             Start applying off-campus
           </Link>
         </div>

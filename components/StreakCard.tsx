@@ -112,7 +112,7 @@ export default function StreakCard({ summary }: { summary: Summary }) {
             </>
           )}
         </p>
-        <Link className="sk-cta" href="/opportunities">
+        <Link prefetch={false} className="sk-cta" href="/opportunities">
           Apply to today&apos;s roles →
         </Link>
       </div>

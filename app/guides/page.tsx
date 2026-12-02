@@ -15,7 +15,7 @@ export default function GuidesPage() {
     <main className="page page-wide">
       <div className="container">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
+          <Link prefetch={false} href="/">Home</Link>
           <span className="breadcrumbs-sep" aria-hidden="true">/</span>
           <span className="breadcrumbs-current" aria-current="page">Guides</span>
         </nav>
@@ -29,7 +29,7 @@ export default function GuidesPage() {
         </header>
         <div className="guide-grid">
           {GUIDES.map((g) => (
-            <Link className="guide-card" href={`/guides/${g.slug}`} key={g.slug}>
+            <Link prefetch={false} className="guide-card" href={`/guides/${g.slug}`} key={g.slug}>
               <h2>{g.title}</h2>
               <p>{g.description}</p>
               <span className="guide-meta">{g.readMins} min read →</span>

@@ -98,7 +98,7 @@ function AuthActions({ user, isAdmin }: { user: NavUser; isAdmin: boolean }) {
 
   if (!user) {
     return (
-      <Link className="nav-admin-link" href="/login">
+      <Link prefetch={false} className="nav-admin-link" href="/login">
         Sign in
       </Link>
     );
@@ -131,11 +131,11 @@ function AuthActions({ user, isAdmin }: { user: NavUser; isAdmin: boolean }) {
       {open && (
         <div className="nav-account-menu" role="menu">
           {user.email && <p className="nav-account-email">{user.email}</p>}
-          <Link href="/dashboard" onClick={() => setOpen(false)} role="menuitem">
+          <Link prefetch={false} href="/dashboard" onClick={() => setOpen(false)} role="menuitem">
             Dashboard
           </Link>
           {isAdmin && (
-            <Link href="/admin" onClick={() => setOpen(false)} role="menuitem">
+            <Link prefetch={false} href="/admin" onClick={() => setOpen(false)} role="menuitem">
               Admin
             </Link>
           )}
@@ -177,14 +177,14 @@ function NavbarInner({ user, isAdmin }: { user: NavUser; isAdmin: boolean }) {
     <header className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
       <div className="container">
         <div className="navbar-inner">
-          <Link className="brand" href="/" onClick={() => setOpen(false)}>
+          <Link prefetch={false} className="brand" href="/" onClick={() => setOpen(false)}>
             <Image src="/images/brand-mark.png" alt="" width={30} height={30} className="brand-mark" priority />
             FirstOffer
           </Link>
 
           <nav className="nav-links" aria-label="Primary">
             {LINKS.map((link) => (
-              <Link
+              <Link prefetch={false}
                 key={link.label}
                 href={link.href}
                 className={[
@@ -225,7 +225,7 @@ function NavbarInner({ user, isAdmin }: { user: NavUser; isAdmin: boolean }) {
 
         <nav className={`mobile-menu ${open ? "open" : ""}`} aria-label="Mobile">
           {LINKS.map((link) => (
-            <Link
+            <Link prefetch={false}
               key={link.label}
               href={link.href}
               className={[
@@ -251,11 +251,11 @@ function NavbarInner({ user, isAdmin }: { user: NavUser; isAdmin: boolean }) {
                   {user.email}
                 </span>
               )}
-              <Link href="/dashboard" onClick={() => setOpen(false)}>
+              <Link prefetch={false} href="/dashboard" onClick={() => setOpen(false)}>
                 Dashboard
               </Link>
               {isAdmin && (
-                <Link href="/admin" onClick={() => setOpen(false)}>
+                <Link prefetch={false} href="/admin" onClick={() => setOpen(false)}>
                   Admin
                 </Link>
               )}
@@ -266,7 +266,7 @@ function NavbarInner({ user, isAdmin }: { user: NavUser; isAdmin: boolean }) {
               </form>
             </>
           ) : (
-            <Link href="/login" onClick={() => setOpen(false)}>
+            <Link prefetch={false} href="/login" onClick={() => setOpen(false)}>
               Sign in
             </Link>
           )}
@@ -292,7 +292,7 @@ function NavbarFallback({ user, isAdmin }: { user: NavUser; isAdmin: boolean }) 
           </span>
           <nav className="nav-links" aria-label="Primary">
             {LINKS.map((link) => (
-              <Link key={link.label} href={link.href} className={link.hot ? "nav-link-hot" : ""}>
+              <Link prefetch={false} key={link.label} href={link.href} className={link.hot ? "nav-link-hot" : ""}>
                 <NavIcon href={link.href} />
                 {link.label}
               </Link>

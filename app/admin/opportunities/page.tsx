@@ -30,10 +30,10 @@ export default async function AdminOpportunitiesPage({
         <div className="admin-page-header">
           <h1>Opportunities</h1>
           <div className="admin-header-actions">
-            <Link className="btn btn-secondary btn-sm" href="/admin/opportunities/import">
+            <Link prefetch={false} className="btn btn-secondary btn-sm" href="/admin/opportunities/import">
               Bulk Import
             </Link>
-            <Link className="btn btn-primary btn-sm" href="/admin/opportunities/new">
+            <Link prefetch={false} className="btn btn-primary btn-sm" href="/admin/opportunities/new">
               + Add Opportunity
             </Link>
           </div>
@@ -41,7 +41,7 @@ export default async function AdminOpportunitiesPage({
 
         <nav className="admin-tabs">
           {TABS.map((tab) => (
-            <Link
+            <Link prefetch={false}
               key={tab.value}
               className={activeTab === tab.value ? "active" : ""}
               href={tab.value === "all" ? "/admin/opportunities" : `/admin/opportunities?status=${tab.value}`}
@@ -87,7 +87,7 @@ export default async function AdminOpportunitiesPage({
                     </td>
                     <td>{new Date(opportunity.created_at).toLocaleDateString("en-IN")}</td>
                     <td className="admin-table-actions">
-                      <Link href={`/admin/opportunities/${opportunity.id}/edit`}>Edit</Link>
+                      <Link prefetch={false} href={`/admin/opportunities/${opportunity.id}/edit`}>Edit</Link>
                       {!opportunity.is_internal && opportunity.status === "published" ? (
                         <form
                           action={`/api/admin/opportunities/${opportunity.id}/free-pick`}

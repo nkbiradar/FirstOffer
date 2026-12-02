@@ -76,7 +76,7 @@ export default function ResumeMakeoverCard({
           We&apos;ll send your rebuilt, ATS-ready resume to <strong>{deliveryEmail || userEmail}</strong> within 24
           hours. Keep an eye on your inbox (and spam folder).
         </p>
-        <Link href="/opportunities" className="btn btn-secondary btn-sm">
+        <Link prefetch={false} href="/opportunities" className="btn btn-secondary btn-sm">
           Browse openings meanwhile
         </Link>
       </div>
@@ -114,7 +114,7 @@ export default function ResumeMakeoverCard({
   if (!isMember) {
     return (
       <div className="resume-form">
-        <Link
+        <Link prefetch={false}
           href={isSignedIn ? "/unlock" : `/login?next=${encodeURIComponent("/unlock")}`}
           className="btn btn-primary"
           onClick={() => track("resume_makeover_unlock_clicked")}

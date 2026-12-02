@@ -61,7 +61,7 @@ export default async function UnlockPage() {
           <div className="empty-state">
             <h3>Your full access is active ✅</h3>
             <p>Every apply detail on FirstOffer is unlocked for you.</p>
-            <Link className="btn btn-primary btn-sm" href="/opportunities">
+            <Link prefetch={false} className="btn btn-primary btn-sm" href="/opportunities">
               Browse live openings
             </Link>
           </div>

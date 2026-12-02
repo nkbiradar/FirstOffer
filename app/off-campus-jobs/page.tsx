@@ -81,9 +81,9 @@ export default async function OffCampusJobsLandingPage() {
 
       <div className="container">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
+          <Link prefetch={false} href="/">Home</Link>
           <span className="breadcrumbs-sep" aria-hidden="true">/</span>
-          <Link href="/fresher-jobs">Fresher Jobs</Link>
+          <Link prefetch={false} href="/fresher-jobs">Fresher Jobs</Link>
           <span className="breadcrumbs-sep" aria-hidden="true">/</span>
           <span className="breadcrumbs-current" aria-current="page">Off-Campus Jobs</span>
         </nav>
@@ -102,26 +102,26 @@ export default async function OffCampusJobsLandingPage() {
           </div>
 
           <div className="type-filters" style={{ marginTop: 16 }}>
-            <Link className="filter-pill" href="/fresher-jobs">
+            <Link prefetch={false} className="filter-pill" href="/fresher-jobs">
               All Fresher Jobs
             </Link>
-            <Link className="filter-pill" href="/tech-jobs">
+            <Link prefetch={false} className="filter-pill" href="/tech-jobs">
               Tech &amp; Software Jobs
             </Link>
-            <Link className="filter-pill active" href="/off-campus-jobs">
+            <Link prefetch={false} className="filter-pill active" href="/off-campus-jobs">
               Off-Campus Drives
             </Link>
-            <Link className="filter-pill" href="/jobs/internships-for-students">
+            <Link prefetch={false} className="filter-pill" href="/jobs/internships-for-students">
               Internships
             </Link>
-            <Link className="filter-pill" href="/opportunities?type=full_time">
+            <Link prefetch={false} className="filter-pill" href="/opportunities?type=full_time">
               Full-Time
             </Link>
           </div>
         </section>
 
         <div className="seo-categories-grid" style={{ marginBottom: 32 }}>
-          <Link href="/fresher-jobs" className="seo-category-card">
+          <Link prefetch={false} href="/fresher-jobs" className="seo-category-card">
             <div className="seo-category-card-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
@@ -137,7 +137,7 @@ export default async function OffCampusJobsLandingPage() {
             <p>Full catalog of entry-level positions open to 2026 batch and recent graduates.</p>
           </Link>
 
-          <Link href="/tech-jobs" className="seo-category-card">
+          <Link prefetch={false} href="/tech-jobs" className="seo-category-card">
             <div className="seo-category-card-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                 <polyline points="16 18 22 12 16 6" />
@@ -151,7 +151,7 @@ export default async function OffCampusJobsLandingPage() {
             <p>Software engineer, frontend, backend, QA, and cloud engineer roles for freshers.</p>
           </Link>
 
-          <Link href="/companies" className="seo-category-card">
+          <Link prefetch={false} href="/companies" className="seo-category-card">
             <div className="seo-category-card-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                 <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
@@ -174,7 +174,7 @@ export default async function OffCampusJobsLandingPage() {
           <div className="empty-state">
             <h3>No off-campus listings currently active</h3>
             <p>Fresh off-campus drives are curated each morning. Check back shortly!</p>
-            <Link className="btn btn-secondary btn-sm" href="/opportunities">
+            <Link prefetch={false} className="btn btn-secondary btn-sm" href="/opportunities">
               Browse All Opportunities
             </Link>
           </div>
@@ -188,7 +188,7 @@ export default async function OffCampusJobsLandingPage() {
 
         {total > opportunities.length && (
           <div style={{ textAlign: "center", marginTop: 32 }}>
-            <Link className="btn btn-secondary" href="/opportunities">
+            <Link prefetch={false} className="btn btn-secondary" href="/opportunities">
               View All {total} Live Opportunities &rarr;
             </Link>
           </div>

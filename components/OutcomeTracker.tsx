@@ -115,7 +115,7 @@ export default function OutcomeTracker({
       )}
 
       {canShareStory && !editing && (outcome === "interview" || outcome === "offer") && (
-        <Link href="/share-your-story" className="outcome-share-story">
+        <Link prefetch={false} href="/share-your-story" className="outcome-share-story">
           🎉 Share your story
         </Link>
       )}

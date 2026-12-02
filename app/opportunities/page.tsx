@@ -145,7 +145,7 @@ export default async function OpportunitiesPage({
       />
       <div className="container">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
+          <Link prefetch={false} href="/">Home</Link>
           <span className="breadcrumbs-sep" aria-hidden="true">/</span>
           <span className="breadcrumbs-current" aria-current="page">All Opportunities</span>
         </nav>
@@ -204,16 +204,16 @@ export default async function OpportunitiesPage({
             </form>
 
             <div className="type-filters">
-              <Link className={`filter-pill ${!type ? "active" : ""}`} href={buildHref({ type: undefined })}>
+              <Link prefetch={false} className={`filter-pill ${!type ? "active" : ""}`} href={buildHref({ type: undefined })}>
                 All
               </Link>
-              <Link
+              <Link prefetch={false}
                 className={`filter-pill ${type === "internship" ? "active" : ""}`}
                 href={buildHref({ type: "internship" })}
               >
                 Internships
               </Link>
-              <Link
+              <Link prefetch={false}
                 className={`filter-pill ${type === "full_time" ? "active" : ""}`}
                 href={buildHref({ type: "full_time" })}
               >
@@ -226,11 +226,11 @@ export default async function OpportunitiesPage({
             <div className="role-filters" role="group" aria-label="Filter by role">
               <span className="role-filters-label">Role</span>
               <div className="role-filters-scroll">
-                <Link className={`filter-pill ${!roleCategory ? "active" : ""}`} href={buildHref({ role: undefined })}>
+                <Link prefetch={false} className={`filter-pill ${!roleCategory ? "active" : ""}`} href={buildHref({ role: undefined })}>
                   All roles
                 </Link>
                 {roleCounts.map((c) => (
-                  <Link
+                  <Link prefetch={false}
                     className={`filter-pill ${roleCategory === c.slug ? "active" : ""}`}
                     href={buildHref({ role: c.slug })}
                     key={c.slug}
@@ -244,16 +244,16 @@ export default async function OpportunitiesPage({
 
           <div className="toolbar filter-bar-row-secondary">
             <div className="type-filters">
-              <Link className={`filter-pill ${!workMode ? "active" : ""}`} href={buildHref({ mode: undefined })}>
+              <Link prefetch={false} className={`filter-pill ${!workMode ? "active" : ""}`} href={buildHref({ mode: undefined })}>
                 Any Work Mode
               </Link>
-              <Link className={`filter-pill ${workMode === "remote" ? "active" : ""}`} href={buildHref({ mode: "remote" })}>
+              <Link prefetch={false} className={`filter-pill ${workMode === "remote" ? "active" : ""}`} href={buildHref({ mode: "remote" })}>
                 Remote
               </Link>
-              <Link className={`filter-pill ${workMode === "hybrid" ? "active" : ""}`} href={buildHref({ mode: "hybrid" })}>
+              <Link prefetch={false} className={`filter-pill ${workMode === "hybrid" ? "active" : ""}`} href={buildHref({ mode: "hybrid" })}>
                 Hybrid
               </Link>
-              <Link className={`filter-pill ${workMode === "onsite" ? "active" : ""}`} href={buildHref({ mode: "onsite" })}>
+              <Link prefetch={false} className={`filter-pill ${workMode === "onsite" ? "active" : ""}`} href={buildHref({ mode: "onsite" })}>
                 On-site
               </Link>
             </div>
@@ -291,7 +291,7 @@ export default async function OpportunitiesPage({
                 : "No opportunities are available right now — check back soon."}
             </p>
             {hasFilters && (
-              <Link className="btn btn-secondary btn-sm" href="/opportunities">
+              <Link prefetch={false} className="btn btn-secondary btn-sm" href="/opportunities">
                 Clear filters
               </Link>
             )}
@@ -307,7 +307,7 @@ export default async function OpportunitiesPage({
             {totalPages > 1 && (
               <nav aria-label="Pagination" className="pagination">
                 {page > 1 ? (
-                  <Link href={buildHref({ page: page - 1 })}>
+                  <Link prefetch={false} href={buildHref({ page: page - 1 })}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                       <path d="M15 6l-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
@@ -320,7 +320,7 @@ export default async function OpportunitiesPage({
                   Page {page} of {totalPages}
                 </span>
                 {page < totalPages ? (
-                  <Link href={buildHref({ page: page + 1 })}>
+                  <Link prefetch={false} href={buildHref({ page: page + 1 })}>
                     Next
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                       <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />

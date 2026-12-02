@@ -237,7 +237,7 @@ export default function PricingPlans({
 
                 {p.countdownEndsAt ? <OfferCountdown endsAt={p.countdownEndsAt} /> : <div className="fp-countdown-gap" />}
 
-                <Link className={`fp-cta${p.featured ? " fp-cta-primary" : ""}`} href={p.href}>
+                <Link prefetch={false} className={`fp-cta${p.featured ? " fp-cta-primary" : ""}`} href={p.href}>
                   {p.cta}
                 </Link>
 

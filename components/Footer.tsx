@@ -95,17 +95,17 @@ export default function Footer() {
             UDYAM-KR-03-0776630
           </span>
           <nav className="footer-links" aria-label="Footer">
-            <Link href="/fresher-jobs">Fresher Jobs</Link>
-            <Link href="/tech-jobs">Tech Jobs</Link>
-            <Link href="/off-campus-jobs">Off-Campus</Link>
-            <Link href="/opportunities">All Openings</Link>
-            <Link href="/companies">Companies</Link>
-            <Link href="/resume-match">Resume Matcher</Link>
-            <Link href="/guides">Career Guides</Link>
-            <Link href="/about">About</Link>
-            <Link href="/terms">Terms</Link>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/refund-policy">Refunds</Link>
+            <Link prefetch={false} href="/fresher-jobs">Fresher Jobs</Link>
+            <Link prefetch={false} href="/tech-jobs">Tech Jobs</Link>
+            <Link prefetch={false} href="/off-campus-jobs">Off-Campus</Link>
+            <Link prefetch={false} href="/opportunities">All Openings</Link>
+            <Link prefetch={false} href="/companies">Companies</Link>
+            <Link prefetch={false} href="/resume-match">Resume Matcher</Link>
+            <Link prefetch={false} href="/guides">Career Guides</Link>
+            <Link prefetch={false} href="/about">About</Link>
+            <Link prefetch={false} href="/terms">Terms</Link>
+            <Link prefetch={false} href="/privacy">Privacy</Link>
+            <Link prefetch={false} href="/refund-policy">Refunds</Link>
           </nav>
         </div>
       </div>

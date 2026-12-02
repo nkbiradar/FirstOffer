@@ -15,7 +15,7 @@ export default function StreakChip({ initial }: { initial: number }) {
   }, []);
   if (current < 1) return null;
   return (
-    <Link
+    <Link prefetch={false}
       aria-label={`${current}-day apply streak — open your dashboard`}
       className="streak-chip"
       href="/dashboard"

@@ -315,7 +315,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             </div>
 
             <div className="seo-categories-grid">
-              <Link href="/fresher-jobs" className="seo-category-card">
+              <Link prefetch={false} href="/fresher-jobs" className="seo-category-card">
                 <div className="seo-category-card-icon">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                     <circle cx="12" cy="12" r="10" />
@@ -329,7 +329,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 <p>Entry-level jobs and internships tailored for freshers and the 2026 batch.</p>
               </Link>
 
-              <Link href="/tech-jobs" className="seo-category-card">
+              <Link prefetch={false} href="/tech-jobs" className="seo-category-card">
                 <div className="seo-category-card-icon">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                     <polyline points="16 18 22 12 16 6" />
@@ -343,7 +343,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 <p>Software development, frontend, backend, QA, and data roles across India.</p>
               </Link>
 
-              <Link href="/off-campus-jobs" className="seo-category-card">
+              <Link prefetch={false} href="/off-campus-jobs" className="seo-category-card">
                 <div className="seo-category-card-icon">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                     <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
@@ -356,7 +356,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 <p>Open recruitment drives and direct application links with no placement cell queue.</p>
               </Link>
 
-              <Link href="/companies" className="seo-category-card">
+              <Link prefetch={false} href="/companies" className="seo-category-card">
                 <div className="seo-category-card-icon">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                     <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
@@ -395,7 +395,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               <div className="role-filters home-role-filters" role="group" aria-label="Filter by role">
                 <span className="role-filters-label">Role</span>
                 <div className="role-filters-scroll">
-                  <Link
+                  <Link prefetch={false}
                     className={`filter-pill ${!selectedRole ? "active" : ""}`}
                     href="/#todays-opportunities"
                     scroll={false}
@@ -403,7 +403,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                     All roles <span className="role-filter-count">{liveForRoles.length}</span>
                   </Link>
                   {homeRoleOptions.map((c) => (
-                    <Link
+                    <Link prefetch={false}
                       className={`filter-pill ${selectedRole === c.slug ? "active" : ""}`}
                       href={`/?role=${c.slug}#todays-opportunities`}
                       key={c.slug}
@@ -435,7 +435,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               <div className="empty-state">
                 <h3>No new {ROLE_CATEGORIES.find((c) => c.slug === selectedRole)?.label} roles today</h3>
                 <p>{earlierShown.length > 0 ? "See the earlier ones below, or browse all live roles." : "Browse all live roles for this category."}</p>
-                <Link className="btn btn-secondary btn-sm" href={`/opportunities?role=${selectedRole}`}>
+                <Link prefetch={false} className="btn btn-secondary btn-sm" href={`/opportunities?role=${selectedRole}`}>
                   View all {ROLE_CATEGORIES.find((c) => c.slug === selectedRole)?.label} jobs
                 </Link>
               </div>
@@ -448,7 +448,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 </span>
                 <h3>Nothing published today just yet</h3>
                 <p>Check back soon, or browse everything that&apos;s currently live.</p>
-                <Link className="btn btn-secondary btn-sm" href="/fresher-jobs">
+                <Link prefetch={false} className="btn btn-secondary btn-sm" href="/fresher-jobs">
                   View all fresher jobs
                 </Link>
               </div>
@@ -475,7 +475,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               </div>
               {earlierHidden > 0 && (
                 <div style={{ display: "flex", justifyContent: "center", marginTop: 24 }}>
-                  <Link className="btn btn-secondary" href="/opportunities">
+                  <Link prefetch={false} className="btn btn-secondary" href="/opportunities">
                     View all {liveForRoles.length} live openings
                   </Link>
                 </div>
@@ -505,7 +505,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 {topCompanies.map((company) => {
                   const { a, b } = avatarGradient(company.name);
                   return (
-                    <Link
+                    <Link prefetch={false}
                       key={company.id}
                       href={`/opportunities?q=${encodeURIComponent(company.name)}`}
                       className="company-chip"
@@ -622,7 +622,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                   No account walls, no stale listings, no guessing whether a posting is still open. Just every live
                   fresher opportunity, in one place, for as long as it&apos;s actually hiring.
                 </p>
-                <Link className="btn btn-primary" href="/fresher-jobs">
+                <Link prefetch={false} className="btn btn-primary" href="/fresher-jobs">
                   Find Fresher Jobs
                 </Link>
               </div>
