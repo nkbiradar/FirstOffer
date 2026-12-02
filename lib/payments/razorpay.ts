@@ -42,7 +42,8 @@ export const CONTACT_UNLOCK_PRICE_PAISE = CONTACT_UNLOCK_PRICE_INR * 100;
 // 19 Nov 2026: regular price ₹299; offer price ₹149 (was ₹99) until 25 Nov,
 // then ₹299 automatically.
 // 23 Nov 2026: offer ₹99 (struck ₹199) until 25 Nov; regular price ₹199 from 26 Nov.
-export const MONTHLY_PRICE_INR = 199;
+// 2 Dec 2026: regular price ₹99 for 3 months; offer, strike-through and timers removed.
+export const MONTHLY_PRICE_INR = 99;
 export const MONTHLY_PRICE_PAISE = MONTHLY_PRICE_INR * 100;
 
 // ── Dasara offer (Oct 2026): full access ₹49 instead of ₹99, same 3 months.
@@ -70,7 +71,9 @@ export function isDasaraSaleActive(now: number = Date.now()): boolean {
 export const FULL_ACCESS_SALE_PRICE_INR = 149;
 /** Struck-through price shown beside the offer price = the real price after the offer. */
 export const FULL_ACCESS_SALE_MRP_INR = MONTHLY_PRICE_INR;
-export const FULL_ACCESS_SALE_ENDS_AT = "2026-12-03T23:59:59+05:30";
+// 2 Dec 2026: offer ended early on purpose (date in the past) so every
+// strike-through, offer badge and countdown timer switches off.
+export const FULL_ACCESS_SALE_ENDS_AT = "2026-12-02T00:00:00+05:30";
 /** Last day of the offer ("till 3 Dec"). */
 export const FULL_ACCESS_SALE_END_LABEL = "3 Dec";
 /** First day after the offer. */
@@ -146,7 +149,8 @@ export function getMonthlyPlanId(): string {
 // 25 Oct 2026: raised from ₹149 to ₹299 for 3 months.
 // 3 Nov 2026: raised to ₹499 for 3 months.
 // 8 Nov 2026: lowered to ₹399 for 3 months.
-export const INTERNAL_PRICE_INR = 399;
+// 2 Dec 2026: regular price ₹299 for 3 months (no offer/timer).
+export const INTERNAL_PRICE_INR = 299;
 export const INTERNAL_PRICE_PAISE = INTERNAL_PRICE_INR * 100;
 
 // November Hiring Offer for Internal HR: ₹299 is CHARGED during the offer
