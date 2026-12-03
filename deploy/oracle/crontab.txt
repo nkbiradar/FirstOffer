@@ -1,0 +1,7 @@
+# Install as the ubuntu user:  crontab /opt/firstoffer/app/deploy/oracle/crontab.txt
+# Server timezone is Asia/Kolkata (set by server-setup.sh).
+# Same times as vercel.json (04:30 UTC = 10:00 IST, 20:30 UTC = 02:00 IST).
+0 10 * * * bash /opt/firstoffer/app/deploy/oracle/cron.sh email-digest >> /var/log/firstoffer/cron.log 2>&1
+0 2 * * * bash /opt/firstoffer/app/deploy/oracle/cron.sh google-indexing >> /var/log/firstoffer/cron.log 2>&1
+# Auto-deploy: every 5 minutes, rebuild only if main has new commits.
+*/5 * * * * flock -n /tmp/fo-deploy.lock bash /opt/firstoffer/app/deploy/oracle/deploy.sh --if-changed >> /var/log/firstoffer/deploy.log 2>&1

@@ -105,7 +105,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           {children}
           <Footer />
         </div>
-        <Analytics />
+        {/* Vercel Analytics only works on Vercel; skipped on the Oracle server. */}
+        {process.env.VERCEL ? <Analytics /> : null}
         <PushNotificationPrompt />
         <SuccessPopup testimonials={testimonials} />
         {streak && (

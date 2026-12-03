@@ -1,0 +1,9 @@
+# /etc/caddy/Caddyfile — HTTPS certificates are issued automatically once DNS points here.
+firstoffer.online {
+	redir https://www.firstoffer.online{uri} permanent
+}
+
+www.firstoffer.online {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000
+}
