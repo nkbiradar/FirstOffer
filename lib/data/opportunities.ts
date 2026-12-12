@@ -1,4 +1,5 @@
-import { createClient, createPublicClient } from "@/lib/supabase/server";
+import { unstable_cache } from "next/cache";
+import { createPublicClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Opportunity, OpportunityType, WorkMode } from "@/types/supabase";
 import { categorizeRole, ROLE_CATEGORIES } from "@/lib/roles";
@@ -42,7 +43,31 @@ export type ListOpportunitiesResult = {
   pageSize: number;
 };
 
-const OPPORTUNITY_SELECT = "*, company:companies(id, name, slug, logo_url, website)";
+// ── Keeping Supabase egress low ──────────────────────────────────────────
+// The free Supabase plan allows 5 GB of egress (data sent out of the
+// database) per month, and the old project got blocked for going over it.
+// Two things keep usage low here:
+//  1. Never `select("*")` on public pages. `source_text` (the full original
+//     Telegram post) is the biggest column and no public page shows it, so
+//     it is never fetched. List pages fetch only what a card shows.
+//  2. Every public read is wrapped in unstable_cache (shared across
+//     visitors and Google's crawler), so a page view normally costs zero
+//     database reads. Admin changes call refreshPublicData()
+//     (lib/data/cached.ts), which clears PUBLIC_TAG, so new listings still
+//     show up immediately.
+const COMPANY_EMBED = "company:companies(id, name, slug, logo_url, website)";
+
+/** Everything the opportunity detail page needs (no source_text / admin-only columns). */
+const OPPORTUNITY_DETAIL_SELECT = `id, company_id, role, opportunity_type, batch, degree, branches, stipend, salary, location, work_mode, skills, responsibilities, requirements, eligibility, additional_details, application_url, google_form_url, hr_email, hr_contact, how_to_apply, premium_group_hint, deadline, status, is_internal, is_free_pick, is_immediate_hiring, published_at, expires_at, created_at, updated_at, ${COMPANY_EMBED}`;
+
+/** Just what OpportunityCard, feeds and JSON-LD lists use — for every list page. */
+const OPPORTUNITY_CARD_SELECT = `id, company_id, role, opportunity_type, batch, stipend, salary, location, work_mode, skills, deadline, status, is_internal, is_free_pick, is_immediate_hiring, published_at, expires_at, created_at, updated_at, ${COMPANY_EMBED}`;
+
+const PUBLIC_TAG = "public-data";
+/** Lists refresh at least every 10 min (admin edits clear the cache instantly). */
+const LIST_CACHE_SECONDS = 10 * 60;
+/** One opportunity's detail page data. */
+const DETAIL_CACHE_SECONDS = 30 * 60;
 
 /**
  * Removes characters that would otherwise break a PostgREST filter
@@ -78,7 +103,7 @@ type QueryBuilder = any;
  * "python" matching a stored skill of "Python".
  */
 async function buildSearchFilter(
-  supabase: Awaited<ReturnType<typeof createClient>>,
+  supabase: Awaited<ReturnType<typeof createPublicClient>>,
   rawTerm: string,
 ): Promise<string | null> {
   const term = sanitizeSearchTerm(rawTerm);
@@ -164,10 +189,10 @@ function applyInternalFilter(builder: QueryBuilder): QueryBuilder {
 }
 
 /** Latest published, non-expired opportunities — used on the homepage. */
-export async function getLatestOpportunities(limit = 6): Promise<OpportunityWithCompany[]> {
-  const supabase = await createClient();
+async function loadLatestOpportunities(limit = 6): Promise<OpportunityWithCompany[]> {
+  const supabase = await createPublicClient();
   const builder = applyPublishedFilter(
-    supabase.from("opportunities").select(OPPORTUNITY_SELECT),
+    supabase.from("opportunities").select(OPPORTUNITY_CARD_SELECT),
   );
 
   const { data, error } = await builder
@@ -182,6 +207,11 @@ export async function getLatestOpportunities(limit = 6): Promise<OpportunityWith
   return (data ?? []) as OpportunityWithCompany[];
 }
 
+export const getLatestOpportunities = unstable_cache(loadLatestOpportunities, ["latest-opportunities-v2"], {
+  revalidate: LIST_CACHE_SECONDS,
+  tags: [PUBLIC_TAG],
+});
+
 /**
  * Today's FREE opportunity — the one public, live opportunity the admin
  * has flagged `is_free_pick`. Its apply details are shown to every visitor
@@ -191,7 +221,7 @@ export async function getLatestOpportunities(limit = 6): Promise<OpportunityWith
 export async function getFreePickOpportunity(): Promise<OpportunityWithCompany | null> {
   const supabase = await createPublicClient();
   const { data, error } = await applyPublishedFilter(
-    supabase.from("opportunities").select(OPPORTUNITY_SELECT),
+    supabase.from("opportunities").select(OPPORTUNITY_DETAIL_SELECT),
   )
     .eq("is_free_pick", true)
     .order("published_at", { ascending: false })
@@ -236,7 +266,7 @@ export type HomepageOpportunities = {
 export async function getHomepageOpportunities(limit = 30): Promise<HomepageOpportunities> {
   const supabase = await createPublicClient();
   const builder = applyPublishedFilter(
-    supabase.from("opportunities").select(OPPORTUNITY_SELECT),
+    supabase.from("opportunities").select(OPPORTUNITY_CARD_SELECT),
   );
 
   const todayDateLabel = new Date().toLocaleDateString("en-IN", {
@@ -249,10 +279,12 @@ export async function getHomepageOpportunities(limit = 30): Promise<HomepageOppo
 
   const [{ data, error }, todayCountResult] = await Promise.all([
     builder.order("published_at", { ascending: false }).limit(limit),
-    // Separate, uncapped lookup just for the accurate "published today"
-    // count — cheap (only the published_at column, and the live table is
-    // small), and never truncated by `limit` the way the display query is.
-    applyPublishedFilter(supabase.from("opportunities").select("published_at")),
+    // Separate lookup just for the accurate "published today" count, never
+    // truncated by `limit` the way the display query is. Head-only count:
+    // the database returns just the number, no rows.
+    applyPublishedFilter(
+      supabase.from("opportunities").select("id", { count: "exact", head: true }),
+    ).gte("published_at", new Date(`${todayKey}T00:00:00+05:30`).toISOString()),
   ]);
 
   if (error) {
@@ -269,9 +301,7 @@ export async function getHomepageOpportunities(limit = 30): Promise<HomepageOppo
   if (todayCountResult.error) {
     console.error("getHomepageOpportunities (todayCount) failed:", todayCountResult.error.message);
   } else {
-    todayCount = ((todayCountResult.data ?? []) as { published_at: string | null }[]).filter(
-      (row) => row.published_at && istDateKey(row.published_at) === todayKey,
-    ).length;
+    todayCount = todayCountResult.count ?? todayCount;
   }
 
   return { today, earlier, todayDateLabel, todayCount };
@@ -307,6 +337,21 @@ export type SiteStats = {
  */
 async function countLifetimeHiringCompanies(): Promise<number> {
   const admin = createAdminClient();
+
+  // Preferred: let Postgres count companies that have at least one
+  // opportunity (inner join, head-only) — returns one number, no rows.
+  const joined = await admin
+    .from("companies")
+    .select("id, opportunities!inner(id)", { count: "exact", head: true });
+  if (!joined.error && typeof joined.count === "number") {
+    return joined.count;
+  }
+  if (joined.error) {
+    console.error("countLifetimeHiringCompanies (join count) failed, falling back:", joined.error.message);
+  }
+
+  // Fallback: page through company_id values (heavier — only used if the
+  // join count above ever fails; getSiteStats is cached for an hour).
   const companyIds = new Set<string>();
   const PAGE_SIZE = 1000;
 
@@ -425,8 +470,8 @@ export async function getSiteStats(): Promise<SiteStats> {
 export type LiveRoleRow = { id: string; role: string; company_id: string | null; categories: string[] };
 
 /** Every live public opportunity's id, title, company and role categories. */
-export async function getLiveRoleIndex(): Promise<LiveRoleRow[]> {
-  const supabase = await createClient();
+async function loadLiveRoleIndex(): Promise<LiveRoleRow[]> {
+  const supabase = await createPublicClient();
   const { data, error } = await applyPublishedFilter(
     supabase.from("opportunities").select("id, role, company_id"),
   ).limit(2000);
@@ -439,6 +484,11 @@ export async function getLiveRoleIndex(): Promise<LiveRoleRow[]> {
     categories: categorizeRole(row.role),
   }));
 }
+
+export const getLiveRoleIndex = unstable_cache(loadLiveRoleIndex, ["live-role-index-v2"], {
+  revalidate: LIST_CACHE_SECONDS,
+  tags: [PUBLIC_TAG],
+});
 
 /** Live opportunity count per role category (only categories with jobs). */
 export async function getRoleCategoryCounts(): Promise<{ slug: string; label: string; count: number }[]> {
@@ -454,16 +504,16 @@ export async function getRoleCategoryCounts(): Promise<{ slug: string; label: st
  * Published, non-expired opportunities with optional search/type filters
  * and simple offset pagination — used on the /opportunities listing page.
  */
-export async function getPublishedOpportunities(
+async function loadPublishedOpportunities(
   options: ListOpportunitiesOptions = {},
 ): Promise<ListOpportunitiesResult> {
   const page = Math.max(1, options.page ?? 1);
   const pageSize = options.pageSize ?? 12;
-  const supabase = await createClient();
+  const supabase = await createPublicClient();
 
   let builder: QueryBuilder = supabase
     .from("opportunities")
-    .select(OPPORTUNITY_SELECT, { count: "exact" });
+    .select(OPPORTUNITY_CARD_SELECT, { count: "exact" });
   builder = applyPublishedFilter(builder);
 
   if (options.type) {
@@ -545,6 +595,12 @@ export async function getPublishedOpportunities(
   };
 }
 
+/** Cached per distinct set of filters (search, city, role, page...). */
+export const getPublishedOpportunities = unstable_cache(loadPublishedOpportunities, ["published-opportunities-v2"], {
+  revalidate: LIST_CACHE_SECONDS,
+  tags: [PUBLIC_TAG],
+});
+
 export type InternalOpportunitiesResult = {
   opportunities: OpportunityWithCompany[];
   total: number;
@@ -559,10 +615,10 @@ export type InternalOpportunitiesResult = {
  * unlocking a specific opportunity's apply details does (see
  * hasInternalAccess in lib/data/subscriptions.ts).
  */
-export async function getInternalOpportunities(limit = 50): Promise<InternalOpportunitiesResult> {
-  const supabase = await createClient();
+async function loadInternalOpportunities(limit = 50): Promise<InternalOpportunitiesResult> {
+  const supabase = await createPublicClient();
   const builder = applyInternalFilter(
-    supabase.from("opportunities").select(OPPORTUNITY_SELECT, { count: "exact" }),
+    supabase.from("opportunities").select(OPPORTUNITY_CARD_SELECT, { count: "exact" }),
   );
 
   const { data, count, error } = await builder
@@ -577,6 +633,11 @@ export async function getInternalOpportunities(limit = 50): Promise<InternalOppo
   return { opportunities: (data ?? []) as OpportunityWithCompany[], total: count ?? 0 };
 }
 
+export const getInternalOpportunities = unstable_cache(loadInternalOpportunities, ["internal-opportunities-v2"], {
+  revalidate: LIST_CACHE_SECONDS,
+  tags: [PUBLIC_TAG],
+});
+
 /**
  * A single opportunity by id, for the public detail page. Uses the normal
  * (RLS-scoped) client on purpose: there's no explicit status/expiry filter
@@ -584,11 +645,11 @@ export async function getInternalOpportunities(limit = 50): Promise<InternalOppo
  * RLS policy already enforces that — a direct hit on a draft or expired
  * opportunity's id correctly gets no row back, not just a client-side check.
  */
-export async function getOpportunityById(id: string): Promise<OpportunityWithCompany | null> {
-  const supabase = await createClient();
+async function loadOpportunityById(id: string): Promise<OpportunityWithCompany | null> {
+  const supabase = await createPublicClient();
   const { data, error } = await supabase
     .from("opportunities")
-    .select(OPPORTUNITY_SELECT)
+    .select(OPPORTUNITY_DETAIL_SELECT)
     .eq("id", id)
     .maybeSingle();
 
@@ -600,6 +661,11 @@ export async function getOpportunityById(id: string): Promise<OpportunityWithCom
   return data as OpportunityWithCompany | null;
 }
 
+export const getOpportunityById = unstable_cache(loadOpportunityById, ["opportunity-by-id-v2"], {
+  revalidate: DETAIL_CACHE_SECONDS,
+  tags: [PUBLIC_TAG],
+});
+
 export type OpportunitySitemapEntry = { id: string; updated_at: string };
 
 /**
@@ -607,8 +673,8 @@ export type OpportunitySitemapEntry = { id: string; updated_at: string };
  * app/sitemap.ts. A dedicated lightweight query (no company join, no full
  * row) so the sitemap doesn't pull down every field for every opportunity.
  */
-export async function getAllPublishedOpportunityIds(): Promise<OpportunitySitemapEntry[]> {
-  const supabase = await createClient();
+async function loadAllPublishedOpportunityIds(): Promise<OpportunitySitemapEntry[]> {
+  const supabase = await createPublicClient();
   const builder = applyPublishedFilter(
     supabase.from("opportunities").select("id, updated_at"),
   );
@@ -625,6 +691,11 @@ export async function getAllPublishedOpportunityIds(): Promise<OpportunitySitema
   return (data ?? []) as OpportunitySitemapEntry[];
 }
 
+export const getAllPublishedOpportunityIds = unstable_cache(loadAllPublishedOpportunityIds, ["sitemap-opportunity-ids-v2"], {
+  revalidate: LIST_CACHE_SECONDS,
+  tags: [PUBLIC_TAG],
+});
+
 export type OpportunityDetailResult = {
   opportunity: OpportunityWithCompany | null;
   isExpired: boolean;
@@ -636,8 +707,12 @@ export type OpportunityDetailResult = {
  * to show a polite 'Expired' notice and related active jobs instead of an abrupt 404,
  * while preventing active Google Jobs schema from remaining attached.
  */
-export async function getOpportunityWithExpiryStatus(id: string): Promise<OpportunityDetailResult> {
-  const active = await getOpportunityById(id);
+async function loadOpportunityWithExpiryStatus(id: string): Promise<OpportunityDetailResult> {
+  // Reject junk ids (crawlers, typos) before touching the database.
+  if (!/^[0-9a-f-]{36}$/i.test(id)) {
+    return { opportunity: null, isExpired: false };
+  }
+  const active = await loadOpportunityById(id);
   if (active) {
     return { opportunity: active, isExpired: false };
   }
@@ -648,7 +723,7 @@ export async function getOpportunityWithExpiryStatus(id: string): Promise<Opport
     const admin = createAdminClient();
     const { data, error } = await admin
       .from("opportunities")
-      .select(OPPORTUNITY_SELECT)
+      .select(OPPORTUNITY_DETAIL_SELECT)
       .eq("id", id)
       .maybeSingle();
 
@@ -656,7 +731,7 @@ export async function getOpportunityWithExpiryStatus(id: string): Promise<Opport
       return { opportunity: null, isExpired: false };
     }
 
-    const row = data as OpportunityWithCompany;
+    const row = data as unknown as OpportunityWithCompany;
     if (row.status === "draft") {
       return { opportunity: null, isExpired: false };
     }
@@ -674,20 +749,27 @@ export async function getOpportunityWithExpiryStatus(id: string): Promise<Opport
   }
 }
 
+/** Cached per id: Google re-crawls old job pages a lot, and each visit used to hit the database 2-3 times. */
+export const getOpportunityWithExpiryStatus = unstable_cache(loadOpportunityWithExpiryStatus, ["opportunity-detail-v2"], {
+  revalidate: DETAIL_CACHE_SECONDS,
+  tags: [PUBLIC_TAG],
+});
+
 /**
  * Fetches real related opportunities for an opportunity detail page.
  * Prioritizes active jobs in similar roles or same opportunity type.
  */
-export async function getRelatedOpportunities(
-  current: OpportunityWithCompany,
-  limit = 3,
+async function loadRelatedOpportunities(
+  currentId: string,
+  opportunityType: string | null,
+  limit: number,
 ): Promise<OpportunityWithCompany[]> {
-  const supabase = await createClient();
-  let builder = applyPublishedFilter(supabase.from("opportunities").select(OPPORTUNITY_SELECT));
-  builder = builder.neq("id", current.id);
+  const supabase = await createPublicClient();
+  let builder = applyPublishedFilter(supabase.from("opportunities").select(OPPORTUNITY_CARD_SELECT));
+  builder = builder.neq("id", currentId);
 
-  if (current.opportunity_type) {
-    builder = builder.eq("opportunity_type", current.opportunity_type);
+  if (opportunityType) {
+    builder = builder.eq("opportunity_type", opportunityType);
   }
 
   const { data, error } = await builder
@@ -695,21 +777,33 @@ export async function getRelatedOpportunities(
     .limit(limit);
 
   if (error || !data || data.length === 0) {
-    return getLatestOpportunities(limit);
+    return loadLatestOpportunities(limit);
   }
 
   return (data ?? []) as OpportunityWithCompany[];
+}
+
+const getRelatedOpportunitiesCached = unstable_cache(loadRelatedOpportunities, ["related-opportunities-v2"], {
+  revalidate: LIST_CACHE_SECONDS,
+  tags: [PUBLIC_TAG],
+});
+
+export async function getRelatedOpportunities(
+  current: OpportunityWithCompany,
+  limit = 3,
+): Promise<OpportunityWithCompany[]> {
+  return getRelatedOpportunitiesCached(current.id, current.opportunity_type, limit);
 }
 
 /**
  * Queries real jobs for /tech-jobs SEO landing page.
  * Targets software engineering, web development, data and IT fresher openings.
  */
-export async function getTechOpportunities(limit = 24): Promise<{
+async function loadTechOpportunities(limit = 24): Promise<{
   opportunities: OpportunityWithCompany[];
   total: number;
 }> {
-  const supabase = await createClient();
+  const supabase = await createPublicClient();
   const techKeywords = [
     "developer",
     "engineer",
@@ -725,7 +819,7 @@ export async function getTechOpportunities(limit = 24): Promise<{
   ];
 
   let builder = applyPublishedFilter(
-    supabase.from("opportunities").select(OPPORTUNITY_SELECT, { count: "exact" }),
+    supabase.from("opportunities").select(OPPORTUNITY_CARD_SELECT, { count: "exact" }),
   );
 
   const orFilter = techKeywords.map((k) => `role.ilike.%${k}%`).join(",");
@@ -750,13 +844,13 @@ export async function getTechOpportunities(limit = 24): Promise<{
  * Queries real jobs for /off-campus-jobs SEO landing page.
  * Targets off-campus fresher drives with direct application URLs or forms.
  */
-export async function getOffCampusOpportunities(limit = 24): Promise<{
+async function loadOffCampusOpportunities(limit = 24): Promise<{
   opportunities: OpportunityWithCompany[];
   total: number;
 }> {
-  const supabase = await createClient();
+  const supabase = await createPublicClient();
   let builder = applyPublishedFilter(
-    supabase.from("opportunities").select(OPPORTUNITY_SELECT, { count: "exact" }),
+    supabase.from("opportunities").select(OPPORTUNITY_CARD_SELECT, { count: "exact" }),
   );
 
   // Focus on listings with direct application routes
@@ -777,3 +871,12 @@ export async function getOffCampusOpportunities(limit = 24): Promise<{
   };
 }
 
+export const getTechOpportunities = unstable_cache(loadTechOpportunities, ["tech-opportunities-v2"], {
+  revalidate: LIST_CACHE_SECONDS,
+  tags: [PUBLIC_TAG],
+});
+
+export const getOffCampusOpportunities = unstable_cache(loadOffCampusOpportunities, ["off-campus-opportunities-v2"], {
+  revalidate: LIST_CACHE_SECONDS,
+  tags: [PUBLIC_TAG],
+});

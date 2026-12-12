@@ -6,23 +6,15 @@ export type CompanyWithOpportunityCount = Company & {
   publishedOpportunityCount: number;
 };
 
-/** Companies with a count of their published, non-expired opportunities. */
+/**
+ * Companies that currently have published, non-expired opportunities, with
+ * that count. Every caller (homepage, /companies) only ever showed companies
+ * with a count above zero, so only those are fetched now — and only the
+ * columns the pages use — instead of every company row with select("*"),
+ * which was a big share of the site's Supabase egress.
+ */
 export async function getCompaniesWithPublishedCounts(): Promise<CompanyWithOpportunityCount[]> {
   const supabase = await createPublicClient();
-
-  const { data: companies, error: companiesError } = await supabase
-    .from("companies")
-    .select("*")
-    .order("name", { ascending: true });
-
-  if (companiesError) {
-    console.error("getCompaniesWithPublishedCounts failed:", companiesError.message);
-    return [];
-  }
-
-  if (!companies || companies.length === 0) {
-    return [];
-  }
 
   const { data: opportunities, error: opportunitiesError } = await supabase
     .from("opportunities")
@@ -40,6 +32,24 @@ export async function getCompaniesWithPublishedCounts(): Promise<CompanyWithOppo
     if (!row.company_id) continue;
     counts.set(row.company_id, (counts.get(row.company_id) ?? 0) + 1);
   }
+
+  const ids = [...counts.keys()];
+  if (ids.length === 0) return [];
+
+  const companies: Company[] = [];
+  for (let i = 0; i < ids.length; i += 200) {
+    const { data, error } = await supabase
+      .from("companies")
+      .select("id, name, slug, logo_url, website")
+      .in("id", ids.slice(i, i + 200))
+      .order("name", { ascending: true });
+    if (error) {
+      console.error("getCompaniesWithPublishedCounts failed:", error.message);
+      return [];
+    }
+    companies.push(...((data ?? []) as Company[]));
+  }
+  companies.sort((a, b) => a.name.localeCompare(b.name));
 
   return companies.map((company) => ({
     ...company,
