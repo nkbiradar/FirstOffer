@@ -229,10 +229,14 @@ export default async function InternalOpeningsPage() {
             <h2>
               ⭐ SDE Premium group — {premiumOpenings.length} referral opening{premiumOpenings.length === 1 ? "" : "s"}
             </h2>
-            <div className="sde-premium-answer">
-              These referral forms ask <strong>&quot;Where did you get this form? (Name of source)&quot;</strong> or{" "}
-              <strong>&quot;Premium group name&quot;</strong>. Write exactly: <strong>{SDE_PREMIUM_ANSWER}</strong>
-            </div>
+            {/* The form answer is a paid-members-only detail: never render it
+                for locked visitors. */}
+            {isUnlocked && user && (
+              <div className="sde-premium-answer">
+                These referral forms ask <strong>&quot;Where did you get this form? (Name of source)&quot;</strong> or{" "}
+                <strong>&quot;Premium group name&quot;</strong>. Write exactly: <strong>{SDE_PREMIUM_ANSWER}</strong>
+              </div>
+            )}
             {renderOpenings(premiumOpenings)}
             {!isUnlocked && (
               <a className="btn btn-secondary referral-locked-cta" href="#unlock-internal-hr">
