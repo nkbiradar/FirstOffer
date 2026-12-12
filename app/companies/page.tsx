@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getCompaniesWithPublishedCounts } from "@/lib/data/companies";
+import { getCompaniesWithPublishedCountsCached } from "@/lib/data/cached";
 import { getLiveRoleIndex } from "@/lib/data/opportunities";
 import { ROLE_CATEGORIES, ROLE_LABELS, isRoleSlug } from "@/lib/roles";
 import { avatarGradient, initials } from "@/lib/ui-format";
@@ -11,7 +11,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
   const roleParam = Array.isArray(params.role) ? params.role[0] : params.role;
   const role = isRoleSlug(roleParam) ? roleParam : undefined;
 
-  const [allCompanies, roleIndex] = await Promise.all([getCompaniesWithPublishedCounts(), getLiveRoleIndex()]);
+  const [allCompanies, roleIndex] = await Promise.all([getCompaniesWithPublishedCountsCached(), getLiveRoleIndex()]);
 
   // Which role categories each company is hiring for right now, and how many
   // live openings it has in the selected role.

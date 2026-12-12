@@ -1213,3 +1213,24 @@ alter table public.coupons add constraint coupons_product_check
   check (product in ('full_access', 'internal_hr', 'career_kit', 'sde_premium', 'all'));
 alter table public.referral_openings
   add column if not exists is_premium boolean not null default false;
+
+-- ── site_visits_unique_count (cuts Supabase egress) ─────────────────────
+-- /admin's "Total Visitors" tile used to download every visitor_id row
+-- just to count distinct ones. This function counts inside Postgres and
+-- returns a single number (see lib/data/site-visits.ts). Only the
+-- service role may call it.
+--
+-- NOTE: additive and safe to run on its own against the live database.
+create or replace function public.site_visits_unique_count()
+returns bigint
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select count(distinct visitor_id) from public.site_visits;
+$$;
+
+revoke all on function public.site_visits_unique_count() from public, anon, authenticated;
+grant execute on function public.site_visits_unique_count() to service_role;
+

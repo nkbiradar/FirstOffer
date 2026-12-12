@@ -54,12 +54,30 @@ export type SiteVisitStats = {
  * on a single fetch, so "Total Visitors" keeps growing correctly no matter
  * how many rows the table has.
  */
-// All-time DISTINCT visitors: every page fetched IN PARALLEL (previously one
-// page after another — 26+ sequential round trips made /admin slow), and
-// cached for 10 minutes since this number doesn't need to be live.
+// All-time DISTINCT visitors.
+//
+// Preferred path: the site_visits_unique_count() SQL function (see the
+// "site_visits_unique_count" block at the end of supabase/schema.sql), which
+// counts inside Postgres and sends back ONE number. The old way downloaded
+// every visitor_id row (hundreds of thousands, megabytes each time) just to
+// count them, which was a real chunk of the free plan's 5 GB/month egress.
+//
+// If that function hasn't been created yet, it falls back to the old paged
+// scan — but cached for 6 hours instead of 10 minutes, since this is only an
+// admin dashboard number.
 const getAllTimeVisitors = unstable_cache(
   async (): Promise<number> => {
     const admin = createAdminClient();
+
+    const rpc = await admin.rpc("site_visits_unique_count");
+    if (!rpc.error && rpc.data !== null && rpc.data !== undefined) {
+      return Number(rpc.data);
+    }
+    console.error(
+      "site_visits_unique_count() not available, falling back to a full scan:",
+      rpc.error?.message,
+    );
+
     const { count } = await admin.from("site_visits").select("visitor_id", { count: "exact", head: true });
     const PAGE_SIZE = 1000;
     const pages = Math.ceil((count ?? 0) / PAGE_SIZE);
@@ -82,8 +100,8 @@ const getAllTimeVisitors = unstable_cache(
     }
     return ids.size;
   },
-  ["site-visits-all-time-v2"],
-  { revalidate: 600 },
+  ["site-visits-all-time-v3"],
+  { revalidate: 6 * 60 * 60 },
 );
 
 export async function getSiteVisitStats(): Promise<SiteVisitStats> {

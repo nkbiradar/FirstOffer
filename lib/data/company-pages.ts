@@ -123,6 +123,8 @@ async function loadIndexableCompanies(): Promise<{ slug: string; lastPublished: 
 }
 
 export const getIndexableCompaniesCached = unstable_cache(loadIndexableCompanies, ["indexable-companies-v1"], {
-  revalidate: 60 * 60,
+  // Only the sitemap uses this, and it scans every opportunity ever posted,
+  // so once a day is plenty.
+  revalidate: 24 * 60 * 60,
   tags: ["public-data"],
 });
