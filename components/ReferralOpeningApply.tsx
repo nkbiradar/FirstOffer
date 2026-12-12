@@ -75,7 +75,39 @@ export type ReferralOpeningCard = {
   apply_url: string | null;
   applicant_note: string | null;
   fields: ReferralFields;
+  is_premium?: boolean;
 };
+
+// Same text as SDE_PREMIUM_ANSWER in lib/data/referral-openings.ts (that file
+// is server-only, so it isn't imported into this client component).
+const SDE_PREMIUM_ANSWER = "SDE Premium group";
+
+function PremiumAnswerNote() {
+  const [copied, setCopied] = useState(false);
+  return (
+    <div className="referral-opening-premium">
+      <span>
+        ⭐ In the form, for <strong>&quot;Where did you get this form? (Name of source)&quot;</strong> or{" "}
+        <strong>&quot;Premium group name&quot;</strong>, write exactly: <strong>{SDE_PREMIUM_ANSWER}</strong>
+      </span>
+      <button
+        className="btn btn-secondary btn-sm"
+        onClick={() => {
+          navigator.clipboard?.writeText(SDE_PREMIUM_ANSWER).then(
+            () => {
+              setCopied(true);
+              setTimeout(() => setCopied(false), 2000);
+            },
+            () => setCopied(false),
+          );
+        }}
+        type="button"
+      >
+        {copied ? "Copied ✓" : "Copy answer"}
+      </button>
+    </div>
+  );
+}
 
 export default function ReferralOpeningApply({
   opening,
@@ -185,6 +217,7 @@ export default function ReferralOpeningApply({
       {opening.details && (
         <p className="referral-opening-details">{opening.details}</p>
       )}
+      {opening.is_premium && <PremiumAnswerNote />}
       {opening.applicant_note && (
         <p className="referral-opening-note">
           <span aria-hidden="true">📝</span> {opening.applicant_note}

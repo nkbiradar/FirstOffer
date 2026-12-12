@@ -4,7 +4,12 @@ import OpportunityCard from "@/components/OpportunityCard";
 import UnlockContactCard from "@/components/UnlockContactCard";
 import ReferralOpeningApply from "@/components/ReferralOpeningApply";
 import ReferralOpeningPreview, { toPublicOpening } from "@/components/ReferralOpeningPreview";
-import { getActiveReferralOpenings, getMyReferralApplications } from "@/lib/data/referral-openings";
+import {
+  getActiveReferralOpenings,
+  getMyReferralApplications,
+  SDE_PREMIUM_ANSWER,
+  type ReferralOpening,
+} from "@/lib/data/referral-openings";
 import AppMembersOnlyNote from "@/components/AppMembersOnlyNote";
 import { isAppRequest } from "@/lib/nativeAppServer";
 import { getInternalOpportunities } from "@/lib/data/opportunities";
@@ -82,7 +87,11 @@ export default async function InternalOpeningsPage() {
   const { opportunities, total } = await getInternalOpportunities(isUnlocked ? 50 : 1);
   // Referral companies added at /admin/referral-openings. Locked visitors
   // only see how many there are, never the company names.
-  const referralOpenings = await getActiveReferralOpenings();
+  const allReferralOpenings = await getActiveReferralOpenings();
+  // Openings whose referral form asks "Where did you get this form?" /
+  // "Premium group name" get their own "SDE Premium group" section.
+  const premiumOpenings = allReferralOpenings.filter((o) => o.is_premium);
+  const referralOpenings = allReferralOpenings.filter((o) => !o.is_premium);
   const myReferralApps = isUnlocked && user ? await getMyReferralApplications(user.id) : {};
   const meta = (user?.user_metadata ?? {}) as Record<string, unknown>;
   const referralDefaults: Record<string, string> = {
@@ -94,6 +103,23 @@ export default async function InternalOpeningsPage() {
   }
 
   const breadcrumbsJsonLd = buildLandingBreadcrumbsJsonLd("Internal HR Openings", "/internal-openings");
+
+  // Members get the apply card; locked visitors only get company details
+  // (contact/apply fields are stripped server-side by toPublicOpening()).
+  const renderOpenings = (list: ReferralOpening[]) => (
+    <div className="referral-openings-list">
+      {isUnlocked && user
+        ? list.map((o) => (
+            <ReferralOpeningApply
+              appliedAt={myReferralApps[o.id] ?? null}
+              defaults={referralDefaults}
+              key={o.id}
+              opening={o}
+            />
+          ))
+        : list.map((o) => <ReferralOpeningPreview key={o.id} opening={toPublicOpening(o)} />)}
+    </div>
+  );
 
   return (
     <main className="page page-wide">
@@ -190,6 +216,32 @@ export default async function InternalOpeningsPage() {
           )}
         </section>
 
+        {/* SDE Premium group: referral openings whose Google Form asks
+            "Where did you get this form? (NAME OF SOURCE)" or "Premium group
+            name". Admin marks them with "Move to SDE Premium" on
+            /admin/referral-openings (referral_openings.is_premium). */}
+        {premiumOpenings.length > 0 && (
+          <section
+            className={`referral-openings sde-premium-group ${isUnlocked ? "is-unlocked" : "is-locked"}`}
+            id="sde-premium-group"
+          >
+            <span className="interview-kit-eyebrow">SDE Premium group · Members only</span>
+            <h2>
+              ⭐ SDE Premium group — {premiumOpenings.length} referral opening{premiumOpenings.length === 1 ? "" : "s"}
+            </h2>
+            <div className="sde-premium-answer">
+              These referral forms ask <strong>&quot;Where did you get this form? (Name of source)&quot;</strong> or{" "}
+              <strong>&quot;Premium group name&quot;</strong>. Write exactly: <strong>{SDE_PREMIUM_ANSWER}</strong>
+            </div>
+            {renderOpenings(premiumOpenings)}
+            {!isUnlocked && (
+              <a className="btn btn-secondary referral-locked-cta" href="#unlock-internal-hr">
+                🔒 Unlock Internal HR to apply
+              </a>
+            )}
+          </section>
+        )}
+
         {/* Referrals: always shown. Company-wise referrals are posted by the
             admin at /admin/referral-openings (lib/data/referral-openings.ts →
             components/ReferralOpeningApply.tsx). Members see each company's
@@ -208,30 +260,11 @@ export default async function InternalOpeningsPage() {
             We post referral openings here company-wise. Share your resume, email, mobile and the details each company
             asks for — our employees will refer you and we&apos;ll reach out on your email or mobile.
           </p>
-          {isUnlocked && user ? (
-            referralOpenings.length > 0 ? (
-              <div className="referral-openings-list">
-                {referralOpenings.map((o) => (
-                  <ReferralOpeningApply
-                    appliedAt={myReferralApps[o.id] ?? null}
-                    defaults={referralDefaults}
-                    key={o.id}
-                    opening={o}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="referral-openings-empty">
-                No referral openings right now. New companies will appear here as soon as we post them — check back soon.
-              </div>
-            )
-          ) : referralOpenings.length > 0 ? (
-            // Locked: company details only — contact/apply fields are stripped
-            // server-side by toPublicOpening() and never sent to the browser.
-            <div className="referral-openings-list">
-              {referralOpenings.map((o) => (
-                <ReferralOpeningPreview key={o.id} opening={toPublicOpening(o)} />
-              ))}
+          {referralOpenings.length > 0 ? (
+            renderOpenings(referralOpenings)
+          ) : isUnlocked && user ? (
+            <div className="referral-openings-empty">
+              No referral openings right now. New companies will appear here as soon as we post them — check back soon.
             </div>
           ) : (
             <a className="btn btn-secondary referral-locked-cta" href="#unlock-internal-hr">

@@ -8699,3 +8699,9 @@ body:has(main.home-dark) .streak-chip { color: #fdba74; }
 .kit-new-badge, .kit-list-text .kit-new-badge { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 2px 8px; border-radius: 999px; background: #ef4444; color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; line-height: 1.4; }
 .interview-kit-eyebrow .kit-new-badge { margin: 0 6px 0 0; }
 .kit-list-new { border: 2px solid #ef4444; box-shadow: 0 6px 24px rgba(239, 68, 68, 0.12); }
+
+/* SDE Premium group section on /internal-openings (referral forms that ask
+   "Where did you get this form?" / "Premium group name"). */
+.sde-premium-group { border-color: #c4b5fd; background: #f5f3ff; }
+.sde-premium-answer { padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid #c4b5fd; font-size: 14px; line-height: 1.55; color: #2e1065; }
+.referral-opening-premium { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 0; padding: 10px 12px; border-radius: 10px; background: #f5f3ff; border: 1px solid #c4b5fd; font-size: 14px; line-height: 1.5; color: #2e1065; }

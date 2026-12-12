@@ -6,7 +6,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 type RouteContext = { params: Promise<{ id: string }> };
 
 // Form target for the per-company buttons on /admin/referral-openings:
-// action=close | reopen | delete.
+// action=close | reopen | premium_on | premium_off | delete.
 export async function POST(request: NextRequest, context: RouteContext) {
   const adminUser = await getAdminUser();
   if (!adminUser) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -18,6 +18,11 @@ export async function POST(request: NextRequest, context: RouteContext) {
   let error: { message: string } | null = null;
   if (action === "close" || action === "reopen") {
     ({ error } = await admin.from("referral_openings").update({ is_active: action === "reopen" }).eq("id", id));
+  } else if (action === "premium_on" || action === "premium_off") {
+    ({ error } = await admin
+      .from("referral_openings")
+      .update({ is_premium: action === "premium_on" })
+      .eq("id", id));
   } else if (action === "delete") {
     ({ error } = await admin.from("referral_openings").delete().eq("id", id));
   } else {

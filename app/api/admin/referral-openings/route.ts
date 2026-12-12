@@ -44,6 +44,7 @@ export async function POST(request: NextRequest) {
     apply_url: applyUrl || null,
     applicant_note: text("applicant_note", 300) || null,
     fields,
+    is_premium: fd.get("is_premium") === "on",
   });
   if (error) return back(`error=${encodeURIComponent(error.message)}`);
 

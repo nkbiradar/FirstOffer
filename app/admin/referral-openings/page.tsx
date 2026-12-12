@@ -87,6 +87,14 @@ export default async function AdminReferralOpeningsPage({ searchParams }: { sear
             />
             <span className="hint">Shown in a box right above the Apply button. Clear it if not needed.</span>
           </label>
+          <label style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            <input name="is_premium" type="checkbox" />
+            SDE Premium group — the form asks &quot;Where did you get this form?&quot; / &quot;Premium group name&quot;
+          </label>
+          <span className="hint" style={{ marginTop: -8 }}>
+            Ticked openings are listed under the &quot;SDE Premium group&quot; section and show members to answer
+            &quot;SDE Premium group&quot;.
+          </span>
           <label>
             Details for members (optional)
             <textarea
@@ -139,7 +147,8 @@ export default async function AdminReferralOpeningsPage({ searchParams }: { sear
                       <strong style={{ fontSize: 16 }}>{o.company}</strong>{" "}
                       <span className={`referral-admin-status ${o.is_active ? "is-live" : "is-closed"}`}>
                         {o.is_active ? "Live" : "Closed"}
-                      </span>
+                      </span>{" "}
+                      {o.is_premium && <span className="referral-admin-status is-live">⭐ SDE Premium group</span>}
                       <div className="hint">
                         {[
                           o.role,
@@ -175,6 +184,14 @@ export default async function AdminReferralOpeningsPage({ searchParams }: { sear
                           Reopen
                         </button>
                       )}
+                      <button
+                        className="btn btn-secondary btn-sm"
+                        name="action"
+                        type="submit"
+                        value={o.is_premium ? "premium_off" : "premium_on"}
+                      >
+                        {o.is_premium ? "Remove from SDE Premium" : "Move to SDE Premium"}
+                      </button>
                       <button className="btn btn-secondary btn-sm" name="action" type="submit" value="delete">
                         Delete
                       </button>

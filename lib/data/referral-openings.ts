@@ -32,6 +32,8 @@ export type ReferralOpening = {
   apply_url: string | null;
   applicant_note: string | null;
   fields: ReferralFields;
+  /** Shown in the "SDE Premium group" section: its form asks where you got it. */
+  is_premium: boolean;
   is_active: boolean;
   created_at: string;
 };
@@ -46,7 +48,14 @@ export type ReferralApplication = {
 };
 
 const COLUMNS =
-  "id, company, role, location, details, apply_by, batch, ctc, job_id, jd_url, apply_url, applicant_note, fields, is_active, created_at";
+  "id, company, role, location, details, apply_by, batch, ctc, job_id, jd_url, apply_url, applicant_note, fields, is_premium, is_active, created_at";
+
+/**
+ * What members type in referral forms that ask "Where did you get this form?
+ * (NAME OF SOURCE)" or "Premium group name". Openings with is_premium = true
+ * are grouped under the "SDE Premium group" section on /internal-openings.
+ */
+export const SDE_PREMIUM_ANSWER = "SDE Premium group";
 
 /** Active openings whose apply-by date (if any) hasn't passed, newest first. */
 export async function getActiveReferralOpenings(): Promise<ReferralOpening[]> {
