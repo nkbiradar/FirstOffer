@@ -7,6 +7,11 @@ import { isIndexable, liveCount } from "@/lib/seo/thin-content";
 import { GUIDES } from "@/lib/guides";
 import { getIndexableCompaniesCached } from "@/lib/data/company-pages";
 
+// Built on request, not at deploy time: the data it reads is already cached
+// (lib/data/opportunities.ts), and prerendering it would need the database
+// during `next build`.
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
 
