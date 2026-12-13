@@ -7562,6 +7562,13 @@ button.tg-link { font-family: inherit; cursor: pointer; }
 .referral-opening-details { margin: 0; font-size: 14px; line-height: 1.55; white-space: pre-line; color: var(--color-text-secondary); }
 .referral-opening-note { margin: 0; padding: 10px 12px; border-radius: 10px; background: #eef2ff; border: 1px solid #c7d2fe; font-size: 14px; font-weight: 700; color: #1e1b4b; }
 .referral-opening-alert { font-size: 15px; font-weight: 800; color: #b91c1c; }
+.referral-opening-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.referral-opening-brand > div { display: grid; gap: 2px; min-width: 0; }
+.referral-opening-brand-name { font-size: 17px; font-weight: 700; color: var(--color-text); overflow-wrap: anywhere; }
+.company-logo { flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: #fff; border: 1px solid var(--color-border, #e5e7eb); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); overflow: hidden; padding: 6px; box-sizing: border-box; }
+.company-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.company-logo-initials { font-size: 15px; font-weight: 800; color: #4338ca; letter-spacing: 0.02em; }
+.company-logo:has(.company-logo-initials) { background: linear-gradient(135deg, #eef2ff, #e0e7ff); border-color: #c7d2fe; }
 .referral-opening-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
 .referral-opening-facts dt { font-weight: 700; color: var(--color-text); }
 .referral-opening-facts dt::after { content: " -"; }

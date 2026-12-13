@@ -1,4 +1,5 @@
 import type { ReferralOpening } from "@/lib/data/referral-openings";
+import CompanyLogo from "@/components/CompanyLogo";
 
 // Locked preview of a referral opening for visitors WITHOUT Internal HR:
 // company, role, batch, CTC, location, job ID, deadline and the description
@@ -33,7 +34,6 @@ export function toPublicOpening(o: ReferralOpening): ReferralOpeningPublic {
 
 export default function ReferralOpeningPreview({ opening }: { opening: ReferralOpeningPublic }) {
   const rows: [string, string | null][] = [
-    ["Company", opening.company],
     ["Role", opening.role],
     ["Batch", opening.batch],
     ["CTC", opening.ctc],
@@ -46,7 +46,13 @@ export default function ReferralOpeningPreview({ opening }: { opening: ReferralO
   return (
     <div className="referral-opening referral-opening-locked">
       <div className="referral-opening-head">
-        <strong className="referral-opening-alert">🚨 Referral Alert 🚨</strong>
+        <div className="referral-opening-brand">
+          <CompanyLogo company={opening.company} />
+          <div>
+            <strong className="referral-opening-alert">🚨 Referral Alert 🚨</strong>
+            <span className="referral-opening-brand-name">{opening.company}</span>
+          </div>
+        </div>
         {applyBy && <span className="referral-opening-deadline">Apply by {applyBy}</span>}
       </div>
       <dl className="referral-opening-facts">
