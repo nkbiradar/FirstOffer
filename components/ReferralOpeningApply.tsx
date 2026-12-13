@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import CompanyLogo from "@/components/CompanyLogo";
 import type { ReferralFields } from "@/lib/data/referral-openings";
 
 // Field list is duplicated (labels only) from lib/data/referral-openings so this
@@ -165,14 +166,18 @@ export default function ReferralOpeningApply({
   return (
     <div className="referral-opening">
       <div className="referral-opening-head">
-        <strong className="referral-opening-alert">🚨 Referral Alert 🚨</strong>
+        <div className="referral-opening-brand">
+          <CompanyLogo company={opening.company} />
+          <div>
+            <strong className="referral-opening-alert">🚨 Referral Alert 🚨</strong>
+            <span className="referral-opening-brand-name">{opening.company}</span>
+          </div>
+        </div>
         {applyBy && (
           <span className="referral-opening-deadline">Apply by {applyBy}</span>
         )}
       </div>
       <dl className="referral-opening-facts">
-        <dt>Company</dt>
-        <dd>{opening.company}</dd>
         {opening.role && (
           <>
             <dt>Role</dt>
