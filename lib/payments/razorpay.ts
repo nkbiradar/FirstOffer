@@ -44,7 +44,8 @@ export const CONTACT_UNLOCK_PRICE_PAISE = CONTACT_UNLOCK_PRICE_INR * 100;
 // 23 Nov 2026: offer ₹99 (struck ₹199) until 25 Nov; regular price ₹199 from 26 Nov.
 // 2 Dec 2026: regular price ₹99 for 3 months; offer, strike-through and timers removed.
 // 6 Dec 2026: regular price ₹149 for 3 months (no offer/timer).
-export const MONTHLY_PRICE_INR = 149;
+// 14 Dec 2026: raised to ₹299 for 3 months (includes Resume Makeover).
+export const MONTHLY_PRICE_INR = 299;
 export const MONTHLY_PRICE_PAISE = MONTHLY_PRICE_INR * 100;
 
 // ── Dasara offer (Oct 2026): full access ₹49 instead of ₹99, same 3 months.
