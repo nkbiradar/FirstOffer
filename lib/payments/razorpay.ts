@@ -151,7 +151,8 @@ export function getMonthlyPlanId(): string {
 // 3 Nov 2026: raised to ₹499 for 3 months.
 // 8 Nov 2026: lowered to ₹399 for 3 months.
 // 2 Dec 2026: regular price ₹299 for 3 months (no offer/timer).
-export const INTERNAL_PRICE_INR = 299;
+// 14 Dec 2026: ₹349 for 3 months (Resume Makeover now included).
+export const INTERNAL_PRICE_INR = 349;
 export const INTERNAL_PRICE_PAISE = INTERNAL_PRICE_INR * 100;
 
 // November Hiring Offer for Internal HR: ₹299 is CHARGED during the offer
