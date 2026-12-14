@@ -16,7 +16,7 @@ import {
 } from "@/lib/payments/razorpay";
 
 // Dark, three-plan pricing section on the homepage: Full Access (featured),
-// Internal HR Openings (Career Kit 2027 included; Resume Makeover is part of Full Access). All prices come from
+// Internal HR Openings (Career Kit 2027 and Resume Makeover included). All prices come from
 // lib/payments/razorpay.ts, so a sale switching on/off updates this too.
 // Strike-through prices are only shown when the plan's REAL regular price
 // is higher than what's charged today.
@@ -53,13 +53,13 @@ const FULL_FEATURES: Feature[] = [
   { text: "3,900+ verified fresher jobs & internships" },
   { text: "New fresher roles added daily" },
   { text: "Fresh listings only — every role live 48 hrs" },
-  { text: "📄 Resume review by top MNC HRs + 90% ATS-friendly resume built by our team", highlight: true },
   { text: "Resume Keyword Matcher — tailor your resume to each job" },
   { text: "💬 WhatsApp support — real humans, fast replies" },
 ];
 
 const INTERNAL_FEATURES: Feature[] = [
   { text: "🤝 Get referred at Accenture, IBM, Deloitte, Capgemini, Cognizant & more", highlight: true },
+  { text: "📄 Resume review by top MNC HRs + 90% ATS-friendly resume built by our team", highlight: true },
   { text: "Openings shared directly by HRs" },
   { text: "Low-competition internal roles" },
   { text: "Early access to fresh roles" },

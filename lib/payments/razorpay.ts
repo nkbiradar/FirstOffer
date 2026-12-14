@@ -44,8 +44,7 @@ export const CONTACT_UNLOCK_PRICE_PAISE = CONTACT_UNLOCK_PRICE_INR * 100;
 // 23 Nov 2026: offer ₹99 (struck ₹199) until 25 Nov; regular price ₹199 from 26 Nov.
 // 2 Dec 2026: regular price ₹99 for 3 months; offer, strike-through and timers removed.
 // 6 Dec 2026: regular price ₹149 for 3 months (no offer/timer).
-// 14 Dec 2026: raised to ₹299 for 3 months (includes Resume Makeover).
-export const MONTHLY_PRICE_INR = 299;
+export const MONTHLY_PRICE_INR = 149;
 export const MONTHLY_PRICE_PAISE = MONTHLY_PRICE_INR * 100;
 
 // ── Dasara offer (Oct 2026): full access ₹49 instead of ₹99, same 3 months.
@@ -308,7 +307,7 @@ export function getAccessPeriodMs(product: string | null | undefined): number {
 }
 
 // ── Resume Makeover — no longer sold separately (included with Full Access
-// since 13 Nov 2026, see app/api/resume-review/member). Kept for old orders.
+// since 13 Nov 2026; moved to Internal HR on 14 Dec 2026, see app/api/resume-review/member). Kept for old orders.
 // A one-off human service, not a subscription: the student pays once,
 // uploads their current resume, and the team rewrites it. Lives in its own
 // `resume_orders` table (supabase/schema.sql) — never touches

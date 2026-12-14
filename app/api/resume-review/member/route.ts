@@ -2,13 +2,13 @@ import { randomUUID } from "crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { getUser } from "@/lib/supabase/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { hasFullAccess } from "@/lib/data/opportunity-unlocks";
+import { hasInternalAccess } from "@/lib/data/subscriptions";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { notifyAdmins } from "@/lib/email/admin-notify";
 import { FULL_ACCESS_PERIOD_MS } from "@/lib/payments/razorpay";
 
-// Resume Makeover for Full Access members (included in the Full Access plan since
-// 13 Nov 2026 — the separate ₹199 purchase is gone). One request carries the
+// Resume Makeover for Internal HR members (moved from Full Access to the ₹299
+// Internal HR plan on 14 Dec 2026; the separate ₹199 purchase is gone since 13 Nov 2026). One request carries the
 // details + resume; the resume is emailed to the admin and never stored.
 // The order is recorded in resume_orders with amount 0 and a "member_…"
 // order id so the 1-makeover-per-3-month-plan limit can be enforced.
@@ -28,7 +28,7 @@ const clip = (v: FormDataEntryValue | null, max: number) => String(v ?? "").trim
 export async function POST(request: NextRequest) {
   const user = await getUser();
   if (!user) return bad("Please sign in first.", 401);
-  if (!(await hasFullAccess(user.id))) return bad("Resume Makeover is included with Full Access.", 403);
+  if (!(await hasInternalAccess(user.id))) return bad("Resume Makeover is included with the Internal HR plan.", 403);
 
   const { allowed } = await checkRateLimit(`resume-review-member:${user.id}`, { windowSeconds: 600, maxHits: 6 });
   if (!allowed) return bad("Too many attempts. Please wait a few minutes.", 429);
@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
 
   const safeName = fullName.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "") || "resume";
   const sent = await notifyAdmins(
-    `📄 New Resume Makeover (Full Access): ${fullName} — ${targetRole}`,
+    `📄 New Resume Makeover (Internal HR): ${fullName} — ${targetRole}`,
     [
       ["Name", fullName],
       ["Send resume to", email],
@@ -82,7 +82,7 @@ export async function POST(request: NextRequest) {
       ["Target role", targetRole],
       ["Experience", experienceLevel],
       ["Notes", notes],
-      ["Plan", "Full Access (included)"],
+      ["Plan", "Internal HR (included)"],
     ],
     "/admin",
     "Open admin",

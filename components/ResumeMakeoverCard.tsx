@@ -4,11 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
 
-// Resume Makeover (app/resume/page.tsx) — included with Full Access since
-// 13 Nov 2026; there is no separate payment any more.
-//   • Full Access member → fills details + resume → POST /api/resume-review/member
+// Resume Makeover (app/resume/page.tsx) — included with the Internal HR plan
+// since 14 Dec 2026 (was Full Access); there is no separate payment any more.
+//   • Internal HR member → fills details + resume → POST /api/resume-review/member
 //     (1 makeover per 3-month plan).
-//   • Everyone else → "Included with Full Access" → /unlock.
+//   • Everyone else → "Get Internal HR" → /internal-openings#unlock-internal-hr.
 //   • An old paid ₹199 order still waiting for its file (pendingOrderId) keeps
 //     its upload step → POST /api/resume-review/upload.
 
@@ -20,7 +20,7 @@ export default function ResumeMakeoverCard({
   isMember,
   usedAt,
   userEmail,
-  fullAccessPrice,
+  planPrice,
   pendingOrderId,
 }: {
   isSignedIn: boolean;
@@ -28,7 +28,7 @@ export default function ResumeMakeoverCard({
   /** When this member last used their makeover in the current plan (null = available). */
   usedAt: string | null;
   userEmail: string | null;
-  fullAccessPrice: number;
+  planPrice: number;
   pendingOrderId: string | null;
 }) {
   const [done, setDone] = useState(false);
@@ -115,15 +115,15 @@ export default function ResumeMakeoverCard({
     return (
       <div className="resume-form">
         <Link prefetch={false}
-          href={isSignedIn ? "/unlock" : `/login?next=${encodeURIComponent("/unlock")}`}
+          href={isSignedIn ? "/internal-openings#unlock-internal-hr" : `/login?next=${encodeURIComponent("/internal-openings#unlock-internal-hr")}`}
           className="btn btn-primary"
           onClick={() => track("resume_makeover_unlock_clicked")}
         >
-          Get Full Access — ₹{fullAccessPrice}
+          Get Internal HR — ₹{planPrice}
         </Link>
         <p className="resume-form-note">
-          Resume review by top MNC HRs and a 90% ATS-friendly resume built by our team are included free with Full
-          Access (₹{fullAccessPrice} for 3 months), along with HR emails, recruiter numbers and apply links.
+          Resume review by top MNC HRs and a 90% ATS-friendly resume built by our team are included free with the
+          Internal HR plan (₹{planPrice} for 3 months), along with referrals, internal HR openings and the Career Kit.
         </p>
       </div>
     );
@@ -152,7 +152,7 @@ export default function ResumeMakeoverCard({
         void send("/api/resume-review/member", fd);
       }}
     >
-      <p className="resume-form-note">✅ Included in your Full Access plan — no payment needed.</p>
+      <p className="resume-form-note">✅ Included in your Internal HR plan — no payment needed.</p>
       <div className="resume-form-grid">
         <label>
           Full name *

@@ -153,8 +153,8 @@ export default async function DashboardPage({
           </div>
         )}
 
-        {/* Full Access perk: Resume Makeover (app/resume → /api/resume-review/member). */}
-        {hasFullAccess && (
+        {/* Internal HR perk: Resume Makeover (app/resume → /api/resume-review/member). */}
+        {internalActive && (
           <section className="member-resume-card" aria-labelledby="member-resume-title">
             <span className="member-resume-icon" aria-hidden="true">📄</span>
             <div className="member-resume-text">

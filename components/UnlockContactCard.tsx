@@ -49,7 +49,7 @@ const PRODUCT_COPY: Record<
       "Most freshers waste weeks applying through crowded portals and hoping someone notices. For less than the price of an auto ride, unlock the direct HR email, official Google Form, or application link on this opportunity — and every opportunity on FirstOffer, including new ones added regularly.",
     highlightTitle: "One membership, every opportunity, unlocked",
     highlightBody:
-      "direct HR emails, official Google Forms, and application links, updated as new roles go live — plus a resume review by top MNC HRs and a 90% ATS-friendly resume built by our team. Skip straight to applying instead of guessing.",
+      "direct HR emails, official Google Forms, and application links, updated as new roles go live. Skip straight to applying instead of guessing.",
     checkoutDescription: "3-month membership — full site access",
     unlockLabel: (price) => `Unlock everything — ₹${price} for 3 months`,
     fallbackRedirect: (opportunityId) => (opportunityId ? `/opportunities/${opportunityId}` : "/opportunities"),
@@ -62,7 +62,7 @@ const PRODUCT_COPY: Record<
       "This role was shared directly by an HR or recruiter — it isn't posted on the regular job portals, so competition is far lower than a public listing. Unlock it (and every other internal opening as it comes in) for less than the price of an auto ride.",
     highlightTitle: "Direct HR access, before everyone else",
     highlightBody:
-      "internal, HR-shared roles with significantly lower competition, company-wise referrals, interview kits — plus the full Career Kit 2027 (3,100+ HR contacts, 500+ career links).",
+      "internal, HR-shared roles with significantly lower competition, company-wise referrals, interview kits, a resume review by top MNC HRs with a 90% ATS-friendly resume built by our team — plus the full Career Kit 2027 (3,100+ HR contacts, 500+ career links).",
     checkoutDescription: "Internal HR Openings membership",
     unlockLabel: (price) => `Unlock Internal Openings — ₹${price} for 3 months`,
     fallbackRedirect: () => "/internal-openings",
