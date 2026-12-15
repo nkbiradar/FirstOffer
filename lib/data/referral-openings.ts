@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 // Referral openings — companies where our employees can refer Internal HR
 // members. See the "Referral openings" block in supabase/schema.sql.
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -58,7 +59,7 @@ const COLUMNS =
 export const SDE_PREMIUM_ANSWER = "SDE Premium group";
 
 /** Active openings whose apply-by date (if any) hasn't passed, newest first. */
-export async function getActiveReferralOpenings(): Promise<ReferralOpening[]> {
+async function loadActiveReferralOpenings(): Promise<ReferralOpening[]> {
   const admin = createAdminClient();
   const today = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10); // IST date
   const { data, error } = await admin
@@ -73,6 +74,14 @@ export async function getActiveReferralOpenings(): Promise<ReferralOpening[]> {
   }
   return (data ?? []) as ReferralOpening[];
 }
+
+// Same list for every visitor, so it's cached across requests (10 min) instead
+// of re-downloading every referral opening on each /internal-openings view.
+// Admin changes clear it at once via refreshPublicData() ("public-data" tag).
+export const getActiveReferralOpenings = unstable_cache(loadActiveReferralOpenings, ["active-referral-openings-v1"], {
+  revalidate: 600,
+  tags: ["public-data"],
+});
 
 export async function getReferralOpening(id: string): Promise<ReferralOpening | null> {
   const admin = createAdminClient();

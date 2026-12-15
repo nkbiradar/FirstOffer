@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { revalidatePath } from "next/cache";
 import { getAdminUser } from "@/lib/supabase/auth";
+import { refreshPublicData } from "@/lib/data/cached";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 type RouteContext = { params: Promise<{ id: string }> };
@@ -32,5 +33,6 @@ export async function POST(request: NextRequest, context: RouteContext) {
   const q = error ? `error=${encodeURIComponent(error.message)}` : "updated=1";
   revalidatePath("/admin/referral-openings");
   revalidatePath("/internal-openings");
+  refreshPublicData();
   return NextResponse.redirect(new URL(`/admin/referral-openings?${q}`, request.url), 303);
 }

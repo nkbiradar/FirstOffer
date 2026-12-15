@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { revalidatePath } from "next/cache";
 import { getAdminUser } from "@/lib/supabase/auth";
+import { refreshPublicData } from "@/lib/data/cached";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { REFERRAL_EXTRA_FIELDS, cleanUrl, type ReferralFields } from "@/lib/data/referral-openings";
 
@@ -50,5 +51,6 @@ export async function POST(request: NextRequest) {
 
   revalidatePath("/admin/referral-openings");
   revalidatePath("/internal-openings");
+  refreshPublicData();
   return back("added=1");
 }

@@ -29,13 +29,10 @@ function liveTag(expiresAt: string | null, publishedAt: string | null): { text: 
 
 // Links by id (schema has no opportunity slug, only companies do).
 //
-// Signed-out visitors get sent to sign in first: the card links to
-// /login?next=/opportunities/{id} instead of the opportunity page itself,
-// so Google sign-in returns them straight to the listing they clicked. This
-// only gates the click — the opportunity URL itself is untouched, so
-// Googlebot (and anyone with a direct/shared link) can still reach and
-// index it; see app/opportunities/[id]/page.tsx's SEO comments for why that
-// matters here.
+// Every visitor -- signed in or not -- opens the listing page directly.
+// Sign-in is only asked for at checkout (the Unlock button on that page),
+// so people who just browse never create a session or hit Supabase Auth.
+// `isSignedIn` is kept in the props so existing callers don't change.
 export default function OpportunityCard({
   opportunity,
   isSignedIn,
@@ -70,7 +67,8 @@ export default function OpportunityCard({
   const companyName = company?.name ?? "";
   const { a, b } = avatarGradient(companyName || role);
 
-  const href = isSignedIn ? `/opportunities/${id}` : `/login?next=/opportunities/${id}`;
+  void isSignedIn;
+  const href = `/opportunities/${id}`;
 
   return (
     <Link prefetch={false}

@@ -14,7 +14,7 @@ import { getSiteUrl } from "@/lib/site-url";
 import { getUser, isAdminEmail } from "@/lib/supabase/auth";
 import { isOpportunityApplied } from "@/lib/data/user-applications";
 import { hasFullAccess } from "@/lib/data/opportunity-unlocks";
-import { hasInternalAccess, hasLegacyFullAccessPricing } from "@/lib/data/subscriptions";
+import { hasInternalAccess } from "@/lib/data/subscriptions";
 import {
   FULL_ACCESS_SALE_END_LABEL,
   FULL_ACCESS_SALE_MRP_INR,
@@ -214,16 +214,6 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
   // Android app: no prices or purchase buttons (Google Play policy).
   const inApp = await isAppRequest();
 
-  // Only the full_access product has two price tiers (₹99 regular, ₹49 for
-  // founding members) — see hasLegacyFullAccessPricing()'s doc comment.
-  // Skipped whenever the unlock card won't actually render, so a visitor
-  // who's already unlocked or viewing an internal opening never triggers
-  // this extra lookup.
-  const isLegacyFullAccessUser =
-    user && hasApplyContent && !applyUnlocked && !opportunity.is_internal
-      ? await hasLegacyFullAccessPricing(user.id)
-      : false;
-  void isLegacyFullAccessUser;
   const fullAccessPrice = getFullAccessPriceInr();
   const fullAccessPriceNote = isFullAccessSaleActive()
     ? `${OFFER_BADGE}: ₹${FULL_ACCESS_SALE_MRP_INR} → ₹${fullAccessPrice} for 3 months, till ${FULL_ACCESS_SALE_END_LABEL}. Back to ₹${FULL_ACCESS_SALE_MRP_INR} from ${FULL_ACCESS_SALE_BACK_LABEL}.`
