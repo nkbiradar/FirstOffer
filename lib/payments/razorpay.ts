@@ -69,19 +69,21 @@ export function isDasaraSaleActive(now: number = Date.now()): boolean {
 // Internal HR ₹299 (regular ₹399). Real deadline: at FULL_ACCESS_SALE_ENDS_AT
 // both prices go back to the regular price automatically — do NOT extend.
 // 28 Nov 2026: offer price raised from ₹99 to ₹149 (still struck against ₹199), till 3 Dec.
-export const FULL_ACCESS_SALE_PRICE_INR = 149;
+// ── Christmas Offer (16–25 Dec 2026): Full Access ₹99 (regular ₹149),
+// Internal HR ₹249 (regular ₹349). Ends by itself at FULL_ACCESS_SALE_ENDS_AT.
+export const FULL_ACCESS_SALE_PRICE_INR = 99;
 /** Struck-through price shown beside the offer price = the real price after the offer. */
 export const FULL_ACCESS_SALE_MRP_INR = MONTHLY_PRICE_INR;
 // 2 Dec 2026: offer ended early on purpose (date in the past) so every
 // strike-through, offer badge and countdown timer switches off.
-export const FULL_ACCESS_SALE_ENDS_AT = "2026-12-02T00:00:00+05:30";
+export const FULL_ACCESS_SALE_ENDS_AT = "2026-12-26T00:00:00+05:30";
 /** Last day of the offer ("till 3 Dec"). */
-export const FULL_ACCESS_SALE_END_LABEL = "3 Dec";
+export const FULL_ACCESS_SALE_END_LABEL = "25 Dec";
 /** First day after the offer. */
-export const FULL_ACCESS_SALE_BACK_LABEL = "4 Dec";
-export const FULL_ACCESS_SALE_TITLE = "November Hiring Offer";
+export const FULL_ACCESS_SALE_BACK_LABEL = "26 Dec";
+export const FULL_ACCESS_SALE_TITLE = "Christmas Offer";
 /** Short badge used across the site while the offer runs. */
-export const OFFER_BADGE = "🔥 November Hiring Offer";
+export const OFFER_BADGE = "🎄 Christmas Offer";
 
 export function isFullAccessSaleActive(now: number = Date.now()): boolean {
   return now < Date.parse(FULL_ACCESS_SALE_ENDS_AT);
@@ -158,7 +160,7 @@ export const INTERNAL_PRICE_PAISE = INTERNAL_PRICE_INR * 100;
 // November Hiring Offer for Internal HR: ₹299 is CHARGED during the offer
 // window (getInternalPriceInr below); the struck-through price is the real
 // regular price, INTERNAL_PRICE_INR.
-export const INTERNAL_SALE_PRICE_INR = 299;
+export const INTERNAL_SALE_PRICE_INR = 249;
 export const INTERNAL_SALE_MRP_INR = INTERNAL_PRICE_INR;
 
 /** True while the current offer window runs (shared by Full Access and Internal HR). */
