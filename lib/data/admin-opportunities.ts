@@ -196,7 +196,7 @@ export async function setFreePick(id: string): Promise<void> {
   const existing = await getOpportunityByIdForAdmin(id);
   if (!existing) throw new Error("Opportunity not found.");
   if (existing.is_internal) throw new Error("Internal HR openings can't be the free opportunity.");
-  // The free pick stays up for 2 days from the moment it's picked, then
+  // The free pick stays up for 3 days from the moment it's picked, then
   // expires like any other listing (expires_at drives every public read).
   const { error } = await createAdminClient()
     .from("opportunities")
@@ -214,8 +214,12 @@ export async function clearFreePick(id: string): Promise<void> {
 
 // ── Auto-expiry ──────────────────────────────────────────────────────────
 
-/** Every opportunity is only shown for this long after it's first published, regardless of its own `deadline`. */
-const LISTING_VISIBILITY_MS = 2 * 24 * 60 * 60 * 1000; // 2 days
+/** Every public opportunity is only shown for this long after it's first published, regardless of its own `deadline`. */
+const LISTING_VISIBILITY_MS = 3 * 24 * 60 * 60 * 1000; // 3 days
+/** Internal HR openings keep their own 2-day window. */
+const INTERNAL_VISIBILITY_MS = 2 * 24 * 60 * 60 * 1000; // 2 days
+const visibilityMs = (isInternal: boolean | null | undefined) =>
+  isInternal ? INTERNAL_VISIBILITY_MS : LISTING_VISIBILITY_MS;
 
 /** yyyy-mm-dd in IST — matches how `deadline` is entered/compared elsewhere. */
 function todayDateKey() {
@@ -227,9 +231,9 @@ function todayDateKey() {
  * either of two independent clocks runs out:
  *  - `deadline` (date, admin-entered — the job's own application deadline)
  *    has passed, or
- *  - `expires_at` (timestamp, set automatically to `published_at` + 2 days
+ *  - `expires_at` (timestamp, set automatically to `published_at` + 3 days (2 for Internal HR)
  *    by createOpportunity()/updateOpportunity() below) has passed — the
- *    site's own "don't show anything older than 2 days" freshness policy,
+ *    site's own "don't show anything older than 3 days" freshness policy,
  *    which applies even if `deadline` is further out or unset.
  * There's no cron/scheduled job in this project, so this runs inline
  * whenever an admin loads a page that needs an accurate picture (the
@@ -351,9 +355,9 @@ export async function createOpportunity(input: OpportunityFormInput): Promise<Op
     company_id: companyId,
     status: input.status,
     published_at: publishedAt ? publishedAt.toISOString() : null,
-    // 2-day listing-visibility window, starting the moment this goes live —
+    // 3-day listing-visibility window (2 days for Internal HR), starting the moment this goes live —
     // see the LISTING_VISIBILITY_MS note above sweepExpiredOpportunities().
-    expires_at: publishedAt ? new Date(publishedAt.getTime() + LISTING_VISIBILITY_MS).toISOString() : null,
+    expires_at: publishedAt ? new Date(publishedAt.getTime() + visibilityMs(input.isInternal)).toISOString() : null,
   };
 
   const { data, error } = await admin.from("opportunities").insert(payload).select("*").single();
@@ -379,7 +383,7 @@ export async function updateOpportunity(
   // an edit that keeps it published, or that unpublishes/republishes it,
   // shouldn't keep resetting when it was "originally" published. A genuine
   // re-publish (draft/expired -> published again) does reset both
-  // published_at and expires_at, restarting the 2-day visibility window —
+  // published_at and expires_at, restarting the visibility window —
   // same as a brand-new upload, which matches how the admin would think
   // about "putting it back up." Also the signal the caller uses to decide
   // whether to fire a "new opportunity" push notification — an edit that
@@ -397,9 +401,9 @@ export async function updateOpportunity(
   if (publishingNow) {
     const publishedAt = new Date();
     payload.published_at = publishedAt.toISOString();
-    payload.expires_at = new Date(publishedAt.getTime() + LISTING_VISIBILITY_MS).toISOString();
+    payload.expires_at = new Date(publishedAt.getTime() + visibilityMs(input.isInternal)).toISOString();
   } else if (payload.is_free_pick && !existing.is_free_pick && input.status === "published") {
-    // Newly made today's free pick: show it for 2 days from now, then expire.
+    // Newly made today's free pick: show it for 3 days from now, then expire.
     payload.expires_at = new Date(Date.now() + LISTING_VISIBILITY_MS).toISOString();
   }
 

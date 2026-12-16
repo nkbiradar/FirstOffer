@@ -30,7 +30,7 @@ export const CITY_PAGES: CityPage[] = [
       },
       {
         q: "Are Bangalore fresher jobs on FirstOffer verified?",
-        a: "Every listing is hand-checked before it goes live and links to the company's own application form, careers page or HR contact. Listings are removed after 48 hours so you never apply to stale openings.",
+        a: "Every listing is hand-checked before it goes live and links to the company's own application form, careers page or HR contact. Listings are removed after 3 days so you never apply to stale openings.",
       },
     ],
   },
@@ -64,7 +64,7 @@ export const CITY_PAGES: CityPage[] = [
       },
       {
         q: "How often are new Pune openings added?",
-        a: "New opportunities are added daily as companies publish them, and each listing stays live for up to 48 hours.",
+        a: "New opportunities are added daily as companies publish them, and each listing stays live for up to 3 days.",
       },
     ],
   },
@@ -251,7 +251,7 @@ export const CITY_PAGES: CityPage[] = [
       },
       {
         q: "How often are new Coimbatore openings added?",
-        a: "New openings are added daily as companies publish them, and each listing stays live for up to 48 hours.",
+        a: "New openings are added daily as companies publish them, and each listing stays live for up to 3 days.",
       },
     ],
   },

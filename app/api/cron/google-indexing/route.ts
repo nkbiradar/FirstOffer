@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { notifyGoogleJobs } from "@/lib/seo/google-indexing";
 
-// Daily (vercel.json). Every listing auto-expires 48h after publishing, or
+// Daily (vercel.json). Every listing auto-expires 3 days after publishing, or
 // earlier on its deadline. The detail page then turns noindex and drops its
 // JobPosting schema — this tells Google to recrawl those pages right away so
 // expired jobs leave Google Jobs quickly instead of lingering for days

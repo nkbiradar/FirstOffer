@@ -4,7 +4,7 @@ import { getSiteUrl } from "@/lib/site-url";
 export const metadata: Metadata = {
   title: "About FirstOffer — Fresher Jobs With Direct HR Contacts",
   description:
-    "FirstOffer is a job platform for freshers in India: verified internships, full-time and off-campus roles with direct apply links, posted daily and removed after 48 hours.",
+    "FirstOffer is a job platform for freshers in India: verified internships, full-time and off-campus roles with direct apply links, posted daily and removed after 3 days.",
   alternates: { canonical: `${getSiteUrl()}/about` },
 };
 
@@ -22,9 +22,9 @@ export default function AboutPage() {
         find an opportunity and apply directly, on the company&apos;s own terms.
       </p>
 
-      <h2 style={{ marginTop: 32 }}>The 48-hour promise</h2>
+      <h2 style={{ marginTop: 32 }}>The 3-day promise</h2>
       <p style={{ marginTop: 12 }}>
-        Every opportunity we publish comes down automatically 48 hours after it goes live —
+        Every opportunity we publish comes down automatically 3 days after it goes live —
         whether or not it&apos;s still open. That&apos;s deliberate: companies close their hiring
         windows fast, and a listing that&apos;s still up after the role is filled just wastes your
         time. If it&apos;s on FirstOffer, it&apos;s recent. If it&apos;s not here anymore, we&apos;ve

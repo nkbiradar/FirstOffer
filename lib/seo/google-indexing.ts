@@ -6,7 +6,7 @@ import { notifyIndexNow } from "@/lib/seo/indexnow";
 // updated or taken down, instead of waiting days for a normal crawl. Google
 // supports this API specifically for pages with JobPosting structured data
 // (https://developers.google.com/search/apis/indexing-api/v3/quickstart),
-// and it matters a lot here: every listing auto-expires after 48 hours, so
+// and it matters a lot here: every listing auto-expires after 3 days, so
 // without it most jobs disappear before Google ever finds them.
 //
 // Setup (one-time, see the delivery notes):

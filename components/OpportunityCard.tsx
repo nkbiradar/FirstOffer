@@ -13,9 +13,9 @@ const WORK_MODE_LABELS: Record<string, string> = {
   onsite: "On-site",
 };
 
-// Every listing is live for 2 days (expires_at = published_at + 2 days, see
+// Every listing is live for 3 days (expires_at = published_at + 3 days, see
 // lib/data/admin-opportunities.ts). This tag shows the real time left.
-const LISTING_MS = 2 * 24 * 60 * 60 * 1000;
+const LISTING_MS = 3 * 24 * 60 * 60 * 1000;
 function liveTag(expiresAt: string | null, publishedAt: string | null): { text: string; last: boolean } | null {
   const end = expiresAt ? Date.parse(expiresAt) : publishedAt ? Date.parse(publishedAt) + LISTING_MS : NaN;
   if (Number.isNaN(end)) return null;
@@ -24,7 +24,7 @@ function liveTag(expiresAt: string | null, publishedAt: string | null): { text: 
   const h = Math.floor(ms / 3_600_000);
   if (h < 1) return { text: "🔥 Closing soon", last: true };
   if (h < 24) return { text: `🔥 Last day · ${h}h left`, last: true };
-  return { text: `⏳ Live 2 days only · ${Math.floor(h / 24)}d ${h % 24}h left`, last: false };
+  return { text: `⏳ Live 3 days only · ${Math.floor(h / 24)}d ${h % 24}h left`, last: false };
 }
 
 // Links by id (schema has no opportunity slug, only companies do).

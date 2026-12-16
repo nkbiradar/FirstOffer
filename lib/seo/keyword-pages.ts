@@ -71,7 +71,7 @@ export const KEYWORD_PAGES: KeywordPage[] = [
       },
       {
         q: "How often are new IT openings added?",
-        a: "New roles are added every day, and each listing stays live for 2 days so you only see fresh openings. Apply early — the first applicants usually get the most attention.",
+        a: "New roles are added every day, and each listing stays live for 3 days so you only see fresh openings. Apply early — the first applicants usually get the most attention.",
       },
     ],
   },
@@ -296,11 +296,11 @@ export const KEYWORD_PAGES: KeywordPage[] = [
     heading: "Companies Hiring Freshers Right Now",
     filter: {},
     intro:
-      "Every company actively hiring freshers on FirstOffer today — startups, product companies and MNCs. All listings are live (each one expires 48 hours after posting) and link straight to the company's careers page, Google Form or HR email.",
+      "Every company actively hiring freshers on FirstOffer today — startups, product companies and MNCs. All listings are live (each one expires 3 days after posting) and link straight to the company's careers page, Google Form or HR email.",
     faqs: [
       {
         q: "Which companies are hiring freshers right now?",
-        a: "This page lists every company with a live fresher opening on FirstOffer today. New companies are added daily, and closed roles disappear automatically after 48 hours.",
+        a: "This page lists every company with a live fresher opening on FirstOffer today. New companies are added daily, and closed roles disappear automatically after 3 days.",
       },
       {
         q: "How do I apply directly to the company?",

@@ -102,7 +102,7 @@ function copyFor(product: Product, firstName: string) {
     benefits: [
       ["Direct HR emails & recruiter numbers", "Reach the person who shortlists — not a portal inbox."],
       ["Official Google Forms & apply links", "The company's own route on every opening."],
-      ["New fresher jobs & internships daily", "Fresh roles only — each live for 48 hours."],
+      ["New fresher jobs & internships daily", "Fresh roles only — each live for 3 days."],
       ["Resume Keyword Matcher", "Check your fit before you apply."],
     ],
     cta: `Grab my ₹${price} access →`,

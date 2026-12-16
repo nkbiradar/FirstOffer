@@ -127,7 +127,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     hasInternal,
     inApp,
   ] = await Promise.all([
-    // Every live opportunity (they expire after 48h, so this stays small) —
+    // Every live opportunity (they expire after 3 days, so this stays small) —
     // the role counts and filters must cover all of them, not just the newest 30.
     getHomepageOpportunitiesCached(500),
     getSiteStatsCached(),

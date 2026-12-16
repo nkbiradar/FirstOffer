@@ -39,7 +39,7 @@ const OFF_CAMPUS_FAQS = [
   },
   {
     q: "How does FirstOffer help with off-campus jobs?",
-    a: "FirstOffer collects live off-campus openings from across India and links directly to each company's application form or careers portal, automatically pulling down closed listings after 48 hours.",
+    a: "FirstOffer collects live off-campus openings from across India and links directly to each company's application form or careers portal, automatically pulling down closed listings after 3 days.",
   },
 ];
 

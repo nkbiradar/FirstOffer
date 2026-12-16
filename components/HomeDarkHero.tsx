@@ -122,7 +122,7 @@ export default function HomeDarkHero({ todayCount, dateLabel, stats, openings, t
               <span aria-hidden="true">📈</span> <strong>50+ new opportunities</strong> added every day
             </p>
             <p className="dh-note dh-in" style={{ animationDelay: "0.26s" }}>
-              ⏱ Every listing expires in 2 days as companies close hiring — apply fast.
+              ⏱ Every listing expires in 3 days as companies close hiring — apply fast.
             </p>
 
             <div className="dh-actions dh-in" style={{ animationDelay: "0.32s" }}>
@@ -136,7 +136,7 @@ export default function HomeDarkHero({ todayCount, dateLabel, stats, openings, t
 
             <ul className="dh-points dh-in" style={{ animationDelay: "0.36s" }}>
               <li>
-                <span aria-hidden="true">⏱</span> Live for 48 hours, then gone — no closed roles
+                <span aria-hidden="true">⏱</span> Live for 3 days, then gone — no closed roles
               </li>
               <li>
                 <span aria-hidden="true">↗</span> Straight to the source — no middlemen

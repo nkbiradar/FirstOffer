@@ -50,7 +50,7 @@ export default function TermsPage() {
 
       <h2 style={{ marginTop: 32 }}>Listing accuracy</h2>
       <p style={{ marginTop: 12 }}>
-        We curate every listing by hand and automatically remove it 48 hours after it&apos;s
+        We curate every listing by hand and automatically remove it 3 days after it&apos;s
         published (see <Link prefetch={false} href="/about">About</Link>), but we can&apos;t guarantee that every
         listing is accurate, still open, or legitimate at the moment you view it — that&apos;s
         ultimately the posting company&apos;s information, not ours. Always verify details with the

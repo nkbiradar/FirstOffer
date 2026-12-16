@@ -145,12 +145,12 @@ function todayDateKey() {
  * an opportunity must clear BOTH to stay visible:
  *  - `expires_at` (timestamp) — set automatically by
  *    createOpportunity()/updateOpportunity() in lib/data/admin-opportunities.ts
- *    to `published_at` + 2 days. This is the site's own "nothing stays
- *    listed for more than 2 days" freshness policy, independent of the
+ *    to `published_at` + 3 days. This is the site's own "nothing stays
+ *    listed for more than 3 days" freshness policy, independent of the
  *    job's own deadline.
  *  - `deadline` (date) — the job's own application deadline, entered by
  *    the admin via the form/bulk import. A published opportunity whose
- *    deadline has passed is excluded even if it's still within its 2-day
+ *    deadline has passed is excluded even if it's still within its 3-day
  *    window.
  * Either one passing is enough to hide it from every public read here,
  * even before the lazy admin-side sweep (see sweepExpiredOpportunities in
@@ -703,7 +703,7 @@ export type OpportunityDetailResult = {
 
 /**
  * Loads an opportunity and checks whether it is active or expired.
- * If expired (passed 48hr window or deadline passed), allows the detail page
+ * If expired (passed 3-day window or deadline passed), allows the detail page
  * to show a polite 'Expired' notice and related active jobs instead of an abrupt 404,
  * while preventing active Google Jobs schema from remaining attached.
  */

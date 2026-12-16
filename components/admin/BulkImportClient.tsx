@@ -315,7 +315,7 @@ export default function BulkImportClient() {
   }
 
   // "Publish again" on an "Already exists" item: updates the existing
-  // listing with this item's details and puts it back live (fresh 2-day
+  // listing with this item's details and puts it back live (fresh 3-day
   // window, notifications as for a new upload) instead of adding a copy.
   const [republishingId, setRepublishingId] = useState<string | null>(null);
   async function handlePublishAgain(target: EditableItem) {

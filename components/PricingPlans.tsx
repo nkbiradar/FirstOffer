@@ -52,7 +52,7 @@ const FULL_FEATURES: Feature[] = [
   { text: "Official Google Forms & apply links" },
   { text: "3,900+ verified fresher jobs & internships" },
   { text: "New fresher roles added daily" },
-  { text: "Fresh listings only — every role live 48 hrs" },
+  { text: "Fresh listings only — every role live 3 days" },
   { text: "Resume Keyword Matcher — tailor your resume to each job" },
   { text: "💬 WhatsApp support — real humans, fast replies" },
 ];

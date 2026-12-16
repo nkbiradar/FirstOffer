@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "How can 2026 batch freshers find verified off-campus jobs?",
-    a: "Check FirstOffer daily for curated fresher listings that link straight to company application portals, Google forms, and official HR channels. Older listings are cleared within 48 hours so you never apply to closed roles.",
+    a: "Check FirstOffer daily for curated fresher listings that link straight to company application portals, Google forms, and official HR channels. Older listings are cleared within 3 days so you never apply to closed roles.",
   },
   {
     q: "Are these fresher jobs available across India?",
