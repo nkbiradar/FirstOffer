@@ -76,7 +76,9 @@ export const FULL_ACCESS_SALE_PRICE_INR = 99;
 export const FULL_ACCESS_SALE_MRP_INR = MONTHLY_PRICE_INR;
 // 2 Dec 2026: offer ended early on purpose (date in the past) so every
 // strike-through, offer badge and countdown timer switches off.
-export const FULL_ACCESS_SALE_ENDS_AT = "2026-12-26T00:00:00+05:30";
+// 18 Dec 2026: Christmas Offer ended early on purpose (date in the past) —
+// back to regular ₹149 / ₹349, all offer badges and timers off.
+export const FULL_ACCESS_SALE_ENDS_AT = "2026-12-18T00:00:00+05:30";
 /** Last day of the offer ("till 3 Dec"). */
 export const FULL_ACCESS_SALE_END_LABEL = "25 Dec";
 /** First day after the offer. */
