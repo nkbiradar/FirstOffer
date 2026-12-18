@@ -6,6 +6,7 @@ import OffCampusCompare from "@/components/OffCampusCompare";
 import { getSiteStatsCached } from "@/lib/data/cached";
 import { formatStudentCount } from "@/lib/student-count";
 import SafePay from "@/components/SafePay";
+import WhyThisPrice from "@/components/WhyThisPrice";
 import { getUser } from "@/lib/supabase/auth";
 import { hasFullAccess } from "@/lib/data/opportunity-unlocks";
 import { isAppRequest } from "@/lib/nativeAppServer";
@@ -88,6 +89,7 @@ export default async function UnlockPage() {
         )}
 
         {!unlocked && !inApp && <SafePay light />}
+        {!unlocked && !inApp && !saleActive && <WhyThisPrice price={price} totalInterviews={stats.totalInterviews} />}
 
       </div>
       {!unlocked && !inApp && (
