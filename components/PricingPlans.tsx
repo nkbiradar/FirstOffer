@@ -48,12 +48,11 @@ type Plan = {
 // Only list things that actually exist on the site (lib/career-kit.ts,
 // app/api/internal/interview-kit/route.ts).
 const FULL_FEATURES: Feature[] = [
-  { text: "Direct HR emails & recruiter numbers" },
-  { text: "Official Google Forms & apply links" },
-  { text: "3,900+ verified fresher jobs & internships" },
-  { text: "New fresher roles added daily" },
-  { text: "Fresh listings only — every role live 3 days" },
-  { text: "Resume Keyword Matcher — tailor your resume to each job" },
+  { text: "🚀 50–100 fresh jobs, live every day — new fresher roles & internships, ready to apply", highlight: true },
+  { text: "📬 Direct HR access — HR emails & recruiter numbers, straight from the source" },
+  { text: "📝 Official apply links — Google Forms & career-page links, no middlemen" },
+  { text: "⏳ Only live openings — every role stays live for just 3 days, so you apply while they're hiring" },
+  { text: "🎯 Resume Keyword Matcher — tailor your resume to every job and get shortlisted faster" },
   { text: "💬 WhatsApp support — real humans, fast replies" },
 ];
 
