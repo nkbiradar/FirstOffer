@@ -453,8 +453,19 @@ export async function getSiteStats(): Promise<SiteStats> {
 
   // listUsers()'s error-path return type (`{ users: [] }`) has no `total`
   // field at all, so `?.` alone doesn't satisfy TS here — narrow with `in`.
-  const totalSubscribers =
+  let totalSubscribers =
     usersResult.data && "total" in usersResult.data ? usersResult.data.total : 0;
+  // 19 Dec 2026: listUsers() came back with no total and the homepage showed
+  // "0 students". Every sign-in also creates a profiles row (same count, checked
+  // live: 4,784 = 4,784), so fall back to a head-only count on profiles.
+  if (!totalSubscribers) {
+    const profilesCount = await admin.from("profiles").select("user_id", { count: "exact", head: true });
+    if (profilesCount.error) {
+      console.error("getSiteStats (profiles count) failed:", profilesCount.error.message);
+    } else {
+      totalSubscribers = profilesCount.count ?? 0;
+    }
+  }
 
   return {
     totalOpportunities: totalResult.count ?? 0,

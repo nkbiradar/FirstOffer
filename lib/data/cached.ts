@@ -40,7 +40,7 @@ export const getActiveAnnouncementCached = unstable_cache(() => getActiveAnnounc
   revalidate: 10 * MINUTE,
   tags: [PUBLIC_TAG],
 });
-export const getSiteStatsCached = unstable_cache(() => getSiteStats(), ["site-stats-v1"], { revalidate: HOUR, tags: [PUBLIC_TAG] });
+export const getSiteStatsCached = unstable_cache(() => getSiteStats(), ["site-stats-v2"], { revalidate: HOUR, tags: [PUBLIC_TAG] });
 export const getCompaniesWithPublishedCountsCached = unstable_cache(
   () => getCompaniesWithPublishedCounts(),
   ["companies-counts-v2"],
