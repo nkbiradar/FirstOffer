@@ -8,21 +8,18 @@ const RESULTS = [
     src: "/images/results/result-interview-full.webp",
     chip: "Shortlisted · Round 1 interview",
     role: "Forward Deployed Engineer Intern",
-    when: "Dec 18",
     tone: "green",
   },
   {
     src: "/images/results/result-shortlist-full.webp",
     chip: "Shortlisted · next round",
     role: "Product Internship · Bengaluru",
-    when: "Dec 3",
     tone: "blue",
   },
   {
     src: "/images/results/result-assignment-full.webp",
     chip: "Shortlisted · assignment round",
     role: "SDE Intern · ₹25k/mo + ₹6 LPA PPO",
-    when: "Nov 17",
     tone: "amber",
   },
 ] as const;
@@ -48,7 +45,6 @@ export default function ResultsInbox() {
             <span className="dh-res-bar">
               <span className={`dh-res-chip dh-res-${r.tone}`}>{r.chip}</span>
               <span className="dh-res-role">{r.role}</span>
-              <span className="dh-res-when">{r.when}</span>
             </span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img alt={`Real email (personal details hidden): ${r.chip}, ${r.role}`} loading="lazy" src={r.src} />
