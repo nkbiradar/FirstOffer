@@ -46,7 +46,8 @@ export const CONTACT_UNLOCK_PRICE_PAISE = CONTACT_UNLOCK_PRICE_INR * 100;
 // 6 Dec 2026: regular price ₹149 for 3 months (no offer/timer).
 // 18 Dec 2026 (night): regular price ₹249 for 3 months.
 // 19 Dec 2026: lowered to ₹199 for 3 months (no buyers at ₹249).
-export const MONTHLY_PRICE_INR = 199;
+// 21 Dec 2026: lowered to ₹149 for 3 months (students asked for a lower price).
+export const MONTHLY_PRICE_INR = 149;
 export const MONTHLY_PRICE_PAISE = MONTHLY_PRICE_INR * 100;
 
 // ── Dasara offer (Oct 2026): full access ₹49 instead of ₹99, same 3 months.
@@ -158,7 +159,8 @@ export function getMonthlyPlanId(): string {
 // 8 Nov 2026: lowered to ₹399 for 3 months.
 // 2 Dec 2026: regular price ₹299 for 3 months (no offer/timer).
 // 14 Dec 2026: ₹349 for 3 months (Resume Makeover now included).
-export const INTERNAL_PRICE_INR = 349;
+// 21 Dec 2026: lowered from ₹349 to ₹299 for 3 months.
+export const INTERNAL_PRICE_INR = 299;
 export const INTERNAL_PRICE_PAISE = INTERNAL_PRICE_INR * 100;
 
 // November Hiring Offer for Internal HR: ₹299 is CHARGED during the offer
