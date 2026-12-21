@@ -33,7 +33,6 @@ export default function ResultsInbox() {
       <p className="dh-res-head">
         <span className="dh-live-dot" />
         Real shortlist emails · applied the FirstOffer way
-        <span className="dh-res-lock">🔒 Personal details redacted</span>
       </p>
       <div className="dh-res-stack">
         {RESULTS.map((r, i) => (
