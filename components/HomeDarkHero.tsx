@@ -3,6 +3,7 @@ import CountUp from "@/components/CountUp";
 import WhatsAppChannelLink from "@/components/WhatsAppChannelLink";
 import WhatsAppHelpLine from "@/components/WhatsAppHelpLine";
 import HiredCompanies from "@/components/HiredCompanies";
+import ResultsInbox from "@/components/ResultsInbox";
 import type { Testimonial } from "@/types/supabase";
 
 // Dark, animated top of the homepage: hero copy + a live "Today's openings"
@@ -153,6 +154,7 @@ export default function HomeDarkHero({ todayCount, dateLabel, stats, openings, t
           </div>
 
           <div className="dh-card-wrap dh-in" style={{ animationDelay: "0.25s" }}>
+            <ResultsInbox />
             <div className="dh-card">
               <div className="dh-card-top">
                 <div>
