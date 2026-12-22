@@ -5,6 +5,12 @@
 // These are the founder's own emails — the header says so on purpose.
 const RESULTS = [
   {
+    src: "/images/results/result-interview-booked-full.webp",
+    chip: "Interview booked",
+    role: "Product Intern · startup",
+    tone: "green",
+  },
+  {
     src: "/images/results/result-interview-full.webp",
     chip: "Shortlisted · Round 1 interview",
     role: "Forward Deployed Engineer Intern",
