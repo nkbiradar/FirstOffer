@@ -4,24 +4,26 @@ import { getSiteUrl } from "@/lib/site-url";
 import { getUser } from "@/lib/supabase/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isAppRequest } from "@/lib/nativeAppServer";
-import { FULL_ACCESS_PERIOD_MS, getInternalPriceInr } from "@/lib/payments/razorpay";
+import { FULL_ACCESS_PERIOD_MS, getFullAccessPriceInr } from "@/lib/payments/razorpay";
 import { hasInternalAccess } from "@/lib/data/subscriptions";
+import { hasFullAccess } from "@/lib/data/opportunity-unlocks";
 import ResumeMakeoverCard from "@/components/ResumeMakeoverCard";
 
-// Resume Makeover is included with the Internal HR plan (since 14 Dec 2026; was Full Access) — no separate price.
-const PLAN_PRICE = getInternalPriceInr();
+// Resume Makeover is included with Full Access again (22 Dec 2026) and stays
+// included with Internal HR — no separate price.
+const PLAN_PRICE = getFullAccessPriceInr();
 
 export const metadata: Metadata = {
   title: "Resume Help for Freshers — Free ATS Resume Template & Resume Makeover",
   description:
-    "Getting no interview calls? Download a free one-page ATS-friendly resume template, or get your resume rebuilt professionally for the role you want — included with the FirstOffer Internal HR plan.",
+    "Getting no interview calls? Download a free one-page ATS-friendly resume template, or get your resume rebuilt professionally for the role you want — included with FirstOffer Full Access.",
   alternates: { canonical: `${getSiteUrl()}/resume` },
-  // Resume makeover is now part of the Internal HR plan, so this page is only
+  // Resume makeover is part of the paid plans, so this page is only
   // the members' upload page (opened from the dashboard): kept out of search.
   robots: { index: false, follow: true },
   openGraph: {
     title: "Getting no interview calls? Fix your resume | FirstOffer",
-    description: "Free ATS-friendly resume template, or a full resume makeover included with the Internal HR plan.",
+    description: "Free ATS-friendly resume template, or a full resume makeover included with Full Access.",
     url: `${getSiteUrl()}/resume`,
     type: "website",
   },
@@ -45,7 +47,7 @@ const MAKEOVER_POINTS = [
 
 const STEPS = [
   { title: "Share your details", body: "Tell us the role you want and attach your current resume — any format, even a rough one." },
-  { title: "Included with Internal HR", body: `No extra payment — 1 makeover with every ₹${PLAN_PRICE} Internal HR plan (3 months).` },
+  { title: "Included with Full Access", body: `No extra payment — 1 makeover with every ₹${PLAN_PRICE} Full Access plan (3 months). Also included with Internal HR.` },
   { title: "Get your new resume", body: "We rebuild it and email the ATS-ready version to your sign-in email — within 24 hours." },
 ];
 
@@ -74,7 +76,7 @@ export default async function ResumePage() {
         .order("paid_at", { ascending: false })
         .limit(1)
         .maybeSingle(),
-      hasInternalAccess(user.id),
+      Promise.all([hasFullAccess(user.id), hasInternalAccess(user.id)]).then(([f, i]) => f || i),
       admin
         .from("resume_orders")
         .select("created_at")
@@ -146,13 +148,13 @@ export default async function ResumePage() {
               <span className="resume-badge resume-badge-paid">Done for you</span>
               <h2>Get your resume reviewed by top MNC HRs — and a 90% ATS-friendly resume built by our team</h2>
               <div className="resume-price">
-                <strong>Included in Internal HR</strong>
+                <strong>Included in Full Access</strong>
                 <span className="resume-price-note">₹{PLAN_PRICE} for 3 months · 1 makeover per plan</span>
               </div>
               <p className="resume-value">
                 <span aria-hidden="true">💡</span> A professional resume writer charges <strong>₹3,000–₹5,000</strong> and
-                takes days. With the Internal HR plan it&apos;s <strong>included</strong> — delivered within{" "}
-                <strong>24 hours</strong>, along with referrals, internal HR openings and the Career Kit.
+                takes days. With Full Access it&apos;s <strong>included</strong> — delivered within{" "}
+                <strong>24 hours</strong>, along with HR emails, recruiter numbers and apply links on every opening.
               </p>
               <ul className="resume-checklist">
                 {MAKEOVER_POINTS.map((p) => (

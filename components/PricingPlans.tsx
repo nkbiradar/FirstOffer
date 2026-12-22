@@ -52,6 +52,7 @@ const FULL_FEATURES: Feature[] = [
   { text: "📬 Direct HR access — HR emails & recruiter numbers, straight from the source" },
   { text: "📝 Official apply links — Google Forms & career-page links, no middlemen" },
   { text: "⏳ Only live openings — every role stays live for just 3 days, so you apply while they're hiring" },
+  { text: "📄 Resume Makeover — reviewed by top MNC HRs, 90% ATS-friendly resume built by our team", highlight: true },
   { text: "🎯 Resume Keyword Matcher — tailor your resume to every job and get shortlisted faster" },
   { text: "💬 WhatsApp support — real humans, fast replies" },
 ];

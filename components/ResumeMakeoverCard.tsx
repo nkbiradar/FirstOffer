@@ -115,15 +115,15 @@ export default function ResumeMakeoverCard({
     return (
       <div className="resume-form">
         <Link prefetch={false}
-          href={isSignedIn ? "/internal-openings#unlock-internal-hr" : `/login?next=${encodeURIComponent("/internal-openings#unlock-internal-hr")}`}
+          href={isSignedIn ? "/unlock" : `/login?next=${encodeURIComponent("/unlock")}`}
           className="btn btn-primary"
           onClick={() => track("resume_makeover_unlock_clicked")}
         >
-          Get Internal HR — ₹{planPrice}
+          Get Full Access — ₹{planPrice}
         </Link>
         <p className="resume-form-note">
-          Resume review by top MNC HRs and a 90% ATS-friendly resume built by our team are included free with the
-          Internal HR plan (₹{planPrice} for 3 months), along with referrals, internal HR openings and the Career Kit.
+          Resume review by top MNC HRs and a 90% ATS-friendly resume built by our team are included free with Full
+          Access (₹{planPrice} for 3 months), along with HR emails, recruiter numbers and apply links. Also included with Internal HR.
         </p>
       </div>
     );
@@ -152,7 +152,7 @@ export default function ResumeMakeoverCard({
         void send("/api/resume-review/member", fd);
       }}
     >
-      <p className="resume-form-note">✅ Included in your Internal HR plan — no payment needed.</p>
+      <p className="resume-form-note">✅ Included in your plan — no payment needed.</p>
       <div className="resume-form-grid">
         <label>
           Full name *

@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getUser } from "@/lib/supabase/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { hasInternalAccess } from "@/lib/data/subscriptions";
+import { hasFullAccess } from "@/lib/data/opportunity-unlocks";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { notifyAdmins } from "@/lib/email/admin-notify";
 import { FULL_ACCESS_PERIOD_MS } from "@/lib/payments/razorpay";
@@ -28,7 +29,9 @@ const clip = (v: FormDataEntryValue | null, max: number) => String(v ?? "").trim
 export async function POST(request: NextRequest) {
   const user = await getUser();
   if (!user) return bad("Please sign in first.", 401);
-  if (!(await hasInternalAccess(user.id))) return bad("Resume Makeover is included with the Internal HR plan.", 403);
+  // 22 Dec 2026: included with Full Access again (and still with Internal HR).
+  const [full, internal] = await Promise.all([hasFullAccess(user.id), hasInternalAccess(user.id)]);
+  if (!full && !internal) return bad("Resume Makeover is included with Full Access.", 403);
 
   const { allowed } = await checkRateLimit(`resume-review-member:${user.id}`, { windowSeconds: 600, maxHits: 6 });
   if (!allowed) return bad("Too many attempts. Please wait a few minutes.", 429);
@@ -73,7 +76,7 @@ export async function POST(request: NextRequest) {
 
   const safeName = fullName.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "") || "resume";
   const sent = await notifyAdmins(
-    `📄 New Resume Makeover (Internal HR): ${fullName} — ${targetRole}`,
+    `📄 New Resume Makeover (${full ? "Full Access" : "Internal HR"}): ${fullName} — ${targetRole}`,
     [
       ["Name", fullName],
       ["Send resume to", email],
@@ -82,7 +85,7 @@ export async function POST(request: NextRequest) {
       ["Target role", targetRole],
       ["Experience", experienceLevel],
       ["Notes", notes],
-      ["Plan", "Internal HR (included)"],
+      ["Plan", full ? "Full Access (included)" : "Internal HR (included)"],
     ],
     "/admin",
     "Open admin",
