@@ -33,8 +33,12 @@ import {
   getFullAccessPriceInr,
   getInternalPriceInr,
   isFullAccessSaleActive,
+  CHRISTMAS_BONUS_END_LABEL,
+  CHRISTMAS_BONUS_ENDS_AT,
+  isChristmasBonusActive,
 } from "@/lib/payments/razorpay";
 import DiwaliOfferPopup from "@/components/DiwaliOfferPopup";
+import ChristmasOfferPopup from "@/components/ChristmasOfferPopup";
 import { hasInternalAccess } from "@/lib/data/subscriptions";
 import { isAppRequest } from "@/lib/nativeAppServer";
 
@@ -179,6 +183,17 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           },
         ]),
   ];
+  // Christmas bonus popup (prices unchanged, +1 month free till 25 Dec).
+  const xmasPlans = diwaliPlans.map((p) => ({
+    name: p.name === "Full Access" ? "Full Access" : "Internal HR + Referrals",
+    tagline: p.name === "Full Access" ? "HR emails, apply links + Resume Makeover" : "Referrals, internal HR openings + Interview Kit",
+    price: p.price,
+    href: p.href,
+    cta: p.cta,
+    featured: p.featured,
+    badge: p.badge,
+  }));
+  const showXmasPopup = isChristmasBonusActive() && !inApp && xmasPlans.length > 0;
   // Diwali-themed popup retired after Diwali (no extra popups during the November offer).
   const showDiwaliPopup = false && isFullAccessSaleActive() && !inApp && diwaliPlans.length > 0;
 
@@ -243,6 +258,9 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   return (
     <main className="home-dark">
+      {showXmasPopup && (
+        <ChristmasOfferPopup endLabel={CHRISTMAS_BONUS_END_LABEL} endsAt={CHRISTMAS_BONUS_ENDS_AT} plans={xmasPlans} />
+      )}
       {showDiwaliPopup && (
         <DiwaliOfferPopup endLabel={FULL_ACCESS_SALE_END_LABEL} endsAt={FULL_ACCESS_SALE_ENDS_AT} plans={diwaliPlans} />
       )}
