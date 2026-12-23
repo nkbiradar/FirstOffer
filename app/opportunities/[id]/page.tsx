@@ -104,6 +104,10 @@ function formatDate(value: string | null) {
   });
 }
 
+function clip155(s: string) {
+  return s.length <= 155 ? s : `${s.slice(0, 152).replace(/\s+\S*$/, "")}…`;
+}
+
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { id } = await params;
   const { opportunity, isExpired } = await getCachedOpportunityDetail(id);
@@ -116,9 +120,17 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const is2026Batch = opportunity.batch?.some((b) => b.includes("2026"));
   const batchKeyword = is2026Batch ? "2026 Batch" : "Freshers";
 
-  const title = companyName
+  // Kept short so Google shows it whole (~60 chars); the batch keyword moves
+  // into the description when the full title would be too long.
+  const longTitle = companyName
     ? `${opportunity.role} at ${companyName} — Fresher Jobs ${is2026Batch ? "2026 " : ""}| FirstOffer`
     : `${opportunity.role} — Fresher Jobs in India | FirstOffer`;
+  const title =
+    longTitle.length <= 65
+      ? longTitle
+      : companyName && `${opportunity.role} at ${companyName} | FirstOffer`.length <= 65
+        ? `${opportunity.role} at ${companyName} | FirstOffer`
+        : `${opportunity.role} | FirstOffer`;
 
   const descriptionParts = [
     opportunity.opportunity_type && TYPE_LABELS[opportunity.opportunity_type],
@@ -130,7 +142,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
   const description =
     descriptionParts.length > 0
-      ? `${opportunity.role} ${descriptionParts.join(" · ")} — find fresher jobs, tech jobs, and off-campus opportunities on FirstOffer.`
+      ? clip155(`${opportunity.role} ${descriptionParts.join(" · ")} — apply directly to the HR on FirstOffer.`)
       : "Find internships, full-time tech roles and off-campus opportunities for freshers on FirstOffer.";
 
   const url = `${getSiteUrl()}/opportunities/${id}`;

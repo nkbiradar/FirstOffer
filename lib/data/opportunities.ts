@@ -159,10 +159,17 @@ function todayDateKey() {
  * applyInternalFilter below — everything about "is this live" is
  * identical between the two products; only is_internal differs.
  */
+// A published row with no expires_at (old imports) counts as expired once
+// it is older than LEGACY_LIVE_MS — otherwise it stays "live" forever and
+// Google Jobs keeps getting a stale JobPosting (SEO fix, 23 Dec 2026).
+const LEGACY_LIVE_MS = 3 * 24 * 60 * 60 * 1000;
+
 function applyStatusAndExpiryFilter(builder: QueryBuilder): QueryBuilder {
+  const now = new Date();
+  const legacyCutoff = new Date(now.getTime() - LEGACY_LIVE_MS).toISOString();
   return builder
     .eq("status", "published")
-    .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
+    .or(`expires_at.gt.${now.toISOString()},and(expires_at.is.null,published_at.gt.${legacyCutoff})`)
     .or(`deadline.is.null,deadline.gte.${todayDateKey()}`);
 }
 
@@ -747,7 +754,11 @@ async function loadOpportunityWithExpiryStatus(id: string): Promise<OpportunityD
       return { opportunity: null, isExpired: false };
     }
 
-    const isPastExpires = row.expires_at ? new Date(row.expires_at) <= new Date() : false;
+    const isPastExpires = row.expires_at
+      ? new Date(row.expires_at) <= new Date()
+      : row.published_at
+        ? Date.now() - Date.parse(row.published_at) > LEGACY_LIVE_MS
+        : false;
     const isPastDeadline = row.deadline ? row.deadline < todayDateKey() : false;
     const isExpired = row.status === "expired" || isPastExpires || isPastDeadline;
 

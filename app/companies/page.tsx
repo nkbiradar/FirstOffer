@@ -1,8 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { getSiteUrl } from "@/lib/site-url";
 import { getCompaniesWithPublishedCountsCached } from "@/lib/data/cached";
 import { getLiveRoleIndex } from "@/lib/data/opportunities";
 import { ROLE_CATEGORIES, ROLE_LABELS, isRoleSlug } from "@/lib/roles";
 import { avatarGradient, initials } from "@/lib/ui-format";
+
+export const metadata: Metadata = {
+  title: { absolute: "Companies Hiring Freshers in India 2026 | FirstOffer" },
+  description:
+    "Startups and MNCs hiring freshers right now — see live openings by company and apply directly to the HR, Google Form or official link.",
+  alternates: { canonical: `${getSiteUrl()}/companies` },
+  openGraph: {
+    title: "Companies Hiring Freshers in India 2026 | FirstOffer",
+    description: "See which companies are hiring freshers right now and apply directly.",
+    url: `${getSiteUrl()}/companies`,
+    type: "website",
+  },
+};
 
 type SearchParams = { [key: string]: string | string[] | undefined };
 
