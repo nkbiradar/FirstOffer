@@ -10,6 +10,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { LEGACY_MONTHLY_PRICE_PAISE, type SubscriptionProduct } from "@/lib/payments/razorpay";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getUser, isAdminEmail } from "@/lib/supabase/auth";
 
 export type UserSubscription = {
   status: "created" | "authenticated" | "active" | "pending" | "halted" | "cancelled" | "completed" | "expired";
@@ -75,6 +76,11 @@ export async function hasActiveSubscription(
   userId: string,
   product: SubscriptionProduct = "full_access",
 ): Promise<boolean> {
+  // Admins (ADMIN_EMAILS) see every paid feature without paying — for demos
+  // and interviews. Only when the signed-in user is the one being checked.
+  const me = await getUser();
+  if (me?.id === userId && isAdminEmail(me.email)) return true;
+
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("subscriptions")

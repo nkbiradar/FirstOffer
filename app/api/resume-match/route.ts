@@ -3,6 +3,7 @@ import { getOpportunityById } from "@/lib/data/opportunities";
 import { extractResumeText } from "@/lib/resume-match/extract-text";
 import { buildJdKeywords, matchResumeToJd } from "@/lib/resume-match/match-engine";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { getAdminUser } from "@/lib/supabase/auth";
 
 // No sign-in required (matches the site's "browsing never requires an
 // account" stance), so rate limiting here is IP-keyed rather than
@@ -21,10 +22,14 @@ function clientIp(request: NextRequest): string {
 // its extracted text exist only for the duration of this request and are
 // never written to disk, Supabase Storage, or any table.
 export async function POST(request: NextRequest) {
-  const { allowed } = await checkRateLimit(`resume-match:${clientIp(request)}`, {
-    windowSeconds: 60,
-    maxHits: 8,
-  });
+  // Admins skip the rate limit (demos); everyone else: 8 per minute per IP.
+  const isAdmin = Boolean(await getAdminUser());
+  const { allowed } = isAdmin
+    ? { allowed: true }
+    : await checkRateLimit(`resume-match:${clientIp(request)}`, {
+        windowSeconds: 60,
+        maxHits: 8,
+      });
   if (!allowed) {
     return NextResponse.json(
       { error: "Too many requests. Please wait a moment and try again." },
