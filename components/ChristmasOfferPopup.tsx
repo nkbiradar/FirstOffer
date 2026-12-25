@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-// Homepage Christmas popup (23–25 Dec 2026). Prices do NOT change: the
+// Homepage Christmas popup (23–28 Dec 2026). Prices do NOT change: the
 // offer is a real bonus month — anything bought before CHRISTMAS_BONUS_ENDS_AT
 // gets 4 months of access instead of 3 (lib/payments/razorpay.ts
 // getAccessPeriodMs). Reuses the .dw-* popup layout from DiwaliOfferPopup;

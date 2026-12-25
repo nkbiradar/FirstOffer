@@ -310,11 +310,12 @@ export const FULL_ACCESS_PERIOD_MS = 90 * 24 * 60 * 60 * 1000;
 
 /** How long one payment for `product` unlocks access. Since Oct 2026
  * both products (full access ₹99, Internal HR ₹149) buy 3 months. */
-// ── Christmas bonus (23–25 Dec 2026): prices unchanged; any Full Access or
+// ── Christmas bonus (23–28 Dec 2026): prices unchanged; any Full Access or
 // Internal HR payment made before CHRISTMAS_BONUS_ENDS_AT gets
 // CHRISTMAS_BONUS_DAYS extra (4 months instead of 3). Switches itself off.
-export const CHRISTMAS_BONUS_ENDS_AT = "2026-12-26T00:00:00+05:30";
-export const CHRISTMAS_BONUS_END_LABEL = "25 Dec";
+// 25 Dec 2026: extended to 28 Dec (end of day IST).
+export const CHRISTMAS_BONUS_ENDS_AT = "2026-12-29T00:00:00+05:30";
+export const CHRISTMAS_BONUS_END_LABEL = "28 Dec";
 export const CHRISTMAS_BONUS_DAYS = 30;
 export function isChristmasBonusActive(now: number = Date.now()): boolean {
   return now < Date.parse(CHRISTMAS_BONUS_ENDS_AT);

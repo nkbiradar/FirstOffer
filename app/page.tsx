@@ -183,7 +183,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           },
         ]),
   ];
-  // Christmas bonus popup (prices unchanged, +1 month free till 25 Dec).
+  // Christmas bonus popup (prices unchanged, +1 month free till 28 Dec).
   const xmasPlans = diwaliPlans.map((p) => ({
     name: p.name === "Full Access" ? "Full Access" : "Internal HR + Referrals",
     tagline: p.name === "Full Access" ? "HR emails, apply links + Resume Makeover" : "Referrals, internal HR openings + Interview Kit",
