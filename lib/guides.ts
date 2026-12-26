@@ -557,6 +557,243 @@ export const GUIDES: Guide[] = [
       { href: "/fresher-jobs", label: "Fresher jobs hiring now" },
     ],
   },
+  {
+    slug: "how-to-get-interview-calls",
+    title: "How to Get Interview Calls as a Fresher (2026): 9 Fixes That Work",
+    description:
+      "Applying everywhere but getting no interview calls? 9 practical fixes for freshers: where to apply, how to reach HR directly, resume keywords, referrals and timing.",
+    updated: "2026-12-26",
+    readMins: 7,
+    intro:
+      "Most freshers don't get interview calls for a simple reason: their resume never reaches a real person. It goes into a crowded portal, gets filtered by keywords, or arrives after the role is already full. The good news is that every one of these problems has a fix. Here are the 9 changes that make the biggest difference.",
+    sections: [
+      {
+        h: "1. Apply in the first 48 hours",
+        p: [
+          "Most fresher roles get the bulk of their applications in the first two or three days. Recruiters often shortlist from that first batch and stop looking. Applying on day five to a role that opened on day one is one of the most common reasons for silence.",
+          "Check new openings every morning and apply the same day.",
+        ],
+      },
+      {
+        h: "2. Reach the HR directly, not just the portal",
+        p: [
+          "When a job post includes an HR email, a recruiter's number or a Google Form, use it. A short, specific email lands in a person's inbox instead of a list of thousands of portal applications.",
+          "FirstOffer lists the HR email, Google Form or official apply link with every opening for exactly this reason.",
+        ],
+      },
+      {
+        h: "3. Match your resume to the job's keywords",
+        p: [
+          "Many companies scan resumes for the skills named in the job description. If the job asks for SQL, Power BI and Excel and your resume says 'data tools', you may be filtered out even if you know them.",
+          "Copy the exact skill names from the job description into your skills and project bullets — only the ones you really have.",
+        ],
+      },
+      {
+        h: "4. Use a clean, one-page ATS-friendly resume",
+        list: [
+          "Single column, no tables, no photos, no graphics",
+          "Standard headings: Education, Experience, Projects, Skills",
+          "Each bullet starts with what you did and ends with a result or tool",
+          "Saved as PDF unless the post asks for Word",
+        ],
+      },
+      {
+        h: "5. Ask for referrals the right way",
+        p: [
+          "A referral puts your resume in front of the recruiter with a name attached. Find employees on LinkedIn, read the job description first, and send a short message with the Job ID and your resume. Keep it under five lines.",
+        ],
+      },
+      {
+        h: "6. Apply to roles you actually fit",
+        p: [
+          "Ten targeted applications beat a hundred random ones. Check the batch, degree and skills before you apply. Applying to roles that need 3+ years of experience only fills your sent folder.",
+        ],
+      },
+      {
+        h: "7. Follow up once, politely",
+        p: [
+          "If you emailed an HR and heard nothing in 5–7 days, send one short follow-up in the same thread. One follow-up is professional; three is spam.",
+        ],
+      },
+      {
+        h: "8. Look beyond big brands",
+        p: [
+          "Startups and mid-size companies hire freshers all year and reply faster. A first role at a growing startup often teaches more than waiting months for a big-name call.",
+        ],
+      },
+      {
+        h: "9. Track what you send",
+        p: [
+          "Keep a simple sheet: company, role, date, how you applied, and any reply. In two weeks you'll see which channel actually gets you calls — and you can do more of that.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why am I not getting interview calls even after applying a lot?", a: "Usually it's late applications, a resume missing the job's keywords, or applying only through crowded portals. Apply early, match keywords, and reach the HR directly where you can." },
+      { q: "How many jobs should a fresher apply to per day?", a: "Quality matters more than count. 5–10 well-matched applications a day, sent early and to the HR directly where possible, works better than 50 random ones." },
+      { q: "Do referrals really help freshers?", a: "Yes. A referral gets your resume seen by a recruiter with a name attached, which is far more than most portal applications get." },
+      { q: "How long does it take to get the first interview call?", a: "It varies, but freshers who apply daily to fresh openings and contact HRs directly usually start hearing back within a few weeks." },
+    ],
+    related: [
+      { href: "/guides/not-getting-interview-calls", label: "Not getting interview calls? 7 reasons" },
+      { href: "/guides/how-to-write-email-to-hr-for-job", label: "How to write an email to HR" },
+      { href: "/guides/how-to-get-job-referral", label: "How to get a job referral" },
+      { href: "/fresher-jobs", label: "Fresher jobs hiring now" },
+    ],
+  },
+  {
+    slug: "not-getting-interview-calls",
+    title: "Not Getting Interview Calls? 7 Reasons and How to Fix Them (Freshers)",
+    description:
+      "Applied to 100+ jobs and still no calls? The 7 most common reasons freshers get ignored — and a quick fix for each one.",
+    updated: "2026-12-26",
+    readMins: 6,
+    intro:
+      "If you've applied to dozens of jobs and heard nothing back, it's not because you're not good enough. It's almost always one of a few fixable problems. Go through this list honestly — most freshers find two or three that apply to them.",
+    sections: [
+      {
+        h: "Reason 1: You're applying too late",
+        p: ["Fix: apply within 48 hours of a role going live. Check new openings every morning."],
+      },
+      {
+        h: "Reason 2: Your resume doesn't use the job's words",
+        p: ["Fix: read the job description and use the same skill names in your resume, where they're true for you."],
+      },
+      {
+        h: "Reason 3: Your resume is hard to read",
+        p: ["Fix: one page, one column, clear headings, short bullets that start with what you did. Remove photos, tables and fancy templates."],
+      },
+      {
+        h: "Reason 4: You only apply through crowded portals",
+        p: ["Fix: use the HR's email, Google Form or a referral whenever the post gives one. A person reading your mail beats a filter reading your PDF."],
+      },
+      {
+        h: "Reason 5: You're applying to the wrong roles",
+        p: ["Fix: check batch, degree and experience before applying. Skip roles that ask for years of experience you don't have."],
+      },
+      {
+        h: "Reason 6: Your email to HR is too long or too vague",
+        p: ["Fix: subject line with the role and your name, under 150 words, three quick reasons you fit, resume attached. See our email-to-HR template."],
+      },
+      {
+        h: "Reason 7: Your projects don't show results",
+        p: ["Fix: for each project, say what you built, the tech you used and one outcome — users, accuracy, speed, anything concrete."],
+      },
+    ],
+    faqs: [
+      { q: "Is it normal for freshers to get no replies?", a: "Very common, but not permanent. Most freshers start getting calls once they apply earlier, fix their resume keywords and contact HRs directly." },
+      { q: "Should I change my resume for every job?", a: "Keep one strong base resume and adjust the skills and top project for each role so it matches the job description's keywords." },
+      { q: "Does CGPA stop me from getting calls?", a: "Some companies have cut-offs, but many startups and mid-size companies care more about skills and projects. Apply widely to roles that match your profile." },
+    ],
+    related: [
+      { href: "/guides/how-to-get-interview-calls", label: "How to get interview calls (9 fixes)" },
+      { href: "/guides/ats-friendly-resume-for-freshers", label: "ATS-friendly resume for freshers" },
+      { href: "/resume-match", label: "Check your resume against a job's keywords" },
+    ],
+  },
+  {
+    slug: "how-to-get-a-job-as-a-fresher",
+    title: "How to Get a Job as a Fresher in India (2026 Step-by-Step Guide)",
+    description:
+      "A step-by-step plan for freshers in India to land the first job: choosing a role, building a resume, finding openings, reaching HRs, referrals and interview prep.",
+    updated: "2026-12-26",
+    readMins: 8,
+    intro:
+      "Getting your first job feels harder than it should — most advice is either too generic or assumes you have connections. This is a practical, step-by-step plan that works for freshers from any college.",
+    sections: [
+      {
+        h: "Step 1: Pick 1–2 target roles",
+        p: ["Software developer, data analyst, QA, business analyst, support, sales — choose one or two roles that match your skills. A focused search makes every other step easier."],
+      },
+      {
+        h: "Step 2: Build one strong resume for those roles",
+        p: ["One page, ATS-friendly, with your best 2–3 projects or internships written as results. Use the skill names that appear in job descriptions for your target role."],
+      },
+      {
+        h: "Step 3: Find fresh openings every day",
+        p: ["Check a few reliable sources daily — company career pages, LinkedIn and fresher job boards like FirstOffer that list the HR email or official apply link with each role. Fresh openings matter more than many openings."],
+      },
+      {
+        h: "Step 4: Apply early and directly",
+        p: ["Apply within 48 hours. Where an HR email or Google Form is given, use it with a short, specific note."],
+      },
+      {
+        h: "Step 5: Ask for referrals",
+        p: ["Message employees at companies you like with the Job ID and your resume. Keep it short and specific."],
+      },
+      {
+        h: "Step 6: Prepare for the interview while you apply",
+        list: [
+          "Revise core subjects for your role (DSA and DBMS for developers, SQL and Excel for analysts)",
+          "Practise explaining your projects in 2 minutes",
+          "Prepare answers for 'Tell me about yourself' and 'Why this company?'",
+          "Do one mock interview a week with a friend",
+        ],
+      },
+      {
+        h: "Step 7: Track, learn, repeat",
+        p: ["Keep a simple tracker of where you applied and what worked. Double down on the channels that get replies."],
+      },
+    ],
+    faqs: [
+      { q: "How can a fresher get a job without experience?", a: "Show skills through projects and internships, apply early to fresher roles, contact HRs directly and use referrals. Many companies hire freshers specifically for training." },
+      { q: "Which is the best website for fresher jobs?", a: "Use a mix: company career pages, LinkedIn and fresher-focused boards that list direct HR contacts or official apply links, so you can apply early and directly." },
+      { q: "Is off-campus hiring good for freshers?", a: "Yes. Many companies hire freshers through off-campus drives all year, especially startups and mid-size companies." },
+    ],
+    related: [
+      { href: "/guides/how-to-get-interview-calls", label: "How to get interview calls" },
+      { href: "/guides/off-campus-placement-guide", label: "Off-campus placement guide" },
+      { href: "/guides/fresher-interview-preparation", label: "Fresher interview preparation" },
+      { href: "/fresher-jobs", label: "Fresher jobs hiring now" },
+    ],
+  },
+  {
+    slug: "how-to-find-hr-email-for-job",
+    title: "How to Find HR Email IDs for Job Applications (Freshers, 2026)",
+    description:
+      "Legit ways freshers can find the right HR or recruiter email for a job — from the job post, company sites and LinkedIn — plus what to send once you find it.",
+    updated: "2026-12-26",
+    readMins: 5,
+    intro:
+      "Emailing the right HR can get your resume read when a portal application wouldn't. But guessing addresses or mass-mailing random IDs does more harm than good. Here's how to find genuine, relevant HR contacts — and use them well.",
+    sections: [
+      {
+        h: "1. Check the job post first",
+        p: ["Many fresher posts — on LinkedIn, company pages and job boards — include the HR's email or a Google Form. FirstOffer shows the HR email, recruiter number or official form with each opening when the company shares one."],
+      },
+      {
+        h: "2. The company's careers or contact page",
+        p: ["Some companies list a careers@ or hr@ address. It's less personal than a named recruiter, but it's official and safe to use."],
+      },
+      {
+        h: "3. Recruiters' LinkedIn posts",
+        p: ["Recruiters often post openings with 'send your resume to…' in the post. Follow recruiters at companies you like so these show up in your feed."],
+      },
+      {
+        h: "4. Don't guess or buy email lists",
+        p: ["Guessed addresses bounce, and mass-mailing scraped lists can get your email marked as spam. One relevant, well-written mail beats a hundred random ones."],
+      },
+      {
+        h: "What to send once you have the email",
+        list: [
+          "Subject: Application for [Role] – [Your Name]",
+          "Under 150 words: who you are, the role, 2–3 reasons you fit",
+          "Resume attached as PDF, named Firstname_Lastname_Resume.pdf",
+          "One polite follow-up after 5–7 days if there's no reply",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Is it okay to email HR directly for a job?", a: "Yes, when the email is genuine and relevant to the role. Keep it short, specific and professional." },
+      { q: "Should I email HR if I already applied on the portal?", a: "Yes — a short note mentioning the role and that you've applied can get your application noticed." },
+      { q: "What if HR doesn't reply?", a: "Send one polite follow-up after a week, then move on. Keep applying to fresh openings." },
+    ],
+    related: [
+      { href: "/guides/how-to-write-email-to-hr-for-job", label: "Email to HR: templates" },
+      { href: "/guides/how-to-get-interview-calls", label: "How to get interview calls" },
+      { href: "/opportunities", label: "Openings with HR contacts" },
+    ],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {

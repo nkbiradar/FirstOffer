@@ -65,7 +65,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = getSiteUrl();
   const title = "Find Your First Offer Faster | FirstOffer";
   // Kept under ~155 characters so Google shows it without truncation.
-  const description = `${jobs}+ fresher jobs, internships & off-campus drives from ${companies}+ companies across India. 2025–2027 batch. Apply directly to HRs. New openings daily.`;
+  const description = `${jobs}+ fresher jobs, internships & off-campus drives from ${companies}+ companies across India. Apply directly to HRs and get interview calls faster. New openings daily.`;
   const socialDescription = `${jobs}+ fresher jobs & internships from ${companies}+ companies.${interviews ? ` ${interviews} students got interview calls.` : ""} New openings daily.`;
   const imageAlt = "FirstOffer — fresher jobs, internships and off-campus drives in India";
 
