@@ -1,9 +1,15 @@
 // Real result emails (names, emails, company names and links blacked out),
 // shown as a small "inbox" stack above the hero's "Today's openings" card.
-// The three cards take turns at the front (CSS-only, .dh-res-* in
+// The cards take turns at the front (CSS-only, .dh-res-* in
 // globals.css); hover pauses it, a click opens the full redacted email.
 // These are the founder's own emails — the header says so on purpose.
 const RESULTS = [
+  {
+    src: "/images/results/result-referral2-full.webp",
+    chip: "Referred · MNC",
+    role: "Quality Engineer – Automation",
+    tone: "blue",
+  },
   {
     src: "/images/results/result-referral-full.webp",
     chip: "Referred · Big Tech",
