@@ -7,6 +7,7 @@ import SuccessStories from "@/components/SuccessStories";
 import FreePickCard from "@/components/FreePickCard";
 import DirectFlow from "@/components/DirectFlow";
 import HomeDarkHero from "@/components/HomeDarkHero";
+import HiringSeasonBanner from "@/components/HiringSeasonBanner";
 import { formatStudentCount } from "@/lib/student-count";
 import { ROLE_CATEGORIES, categorizeRole, isRoleSlug } from "@/lib/roles";
 import { avatarGradient, initials, todayShortLabel } from "@/lib/ui-format";
@@ -280,6 +281,9 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         testimonials={testimonials}
         companies={companies}
       />
+
+      {/* January hiring-season band (hides itself after January). */}
+      <HiringSeasonBanner hasFullAccess={alreadyHasFullAccess} />
 
       {/* Pricing right after the hero, so the offer is the first thing
           visitors see when they scroll. */}
