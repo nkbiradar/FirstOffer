@@ -13,6 +13,8 @@ import {
   isDiwaliOfferActive,
   INTERNAL_SALE_MRP_INR,
   isFullAccessSaleActive, OFFER_BADGE,
+  CHRISTMAS_BONUS_ENDS_AT,
+  isChristmasBonusActive,
 } from "@/lib/payments/razorpay";
 
 // Dark, three-plan pricing section on the homepage: Full Access (featured),
@@ -42,6 +44,8 @@ type Plan = {
   tag?: string;
   rating?: { avg: number; count: number };
   features: Feature[];
+  /** Small line under the button (social proof / payback). */
+  proof?: string;
 };
 
 // TUF-style long feature list: each card lists only what it includes (✓).
@@ -115,6 +119,7 @@ export default function PricingPlans({
   const fullSale = isFullAccessSaleActive();
   const internalSale = isDasaraSaleActive();
   const internalDiwali = isDiwaliOfferActive();
+  const xmas = isChristmasBonusActive();
 
   const plans: Plan[] = [
     {
@@ -124,8 +129,9 @@ export default function PricingPlans({
       price: getInternalPriceInr(),
       was: internalDiwali ? INTERNAL_SALE_MRP_INR : internalSale ? INTERNAL_PRICE_INR : undefined,
       note: internalDiwali ? `${OFFER_BADGE} · ends ${FULL_ACCESS_SALE_END_LABEL}` : undefined,
-      countdownEndsAt: internalDiwali ? FULL_ACCESS_SALE_ENDS_AT : undefined,
-      cta: "Get Internal HR",
+      countdownEndsAt: internalDiwali ? FULL_ACCESS_SALE_ENDS_AT : xmas ? CHRISTMAS_BONUS_ENDS_AT : undefined,
+      cta: "Get Internal HR →",
+      proof: "🤝 Referrals + Interview Kit + Resume Makeover, all in one",
       href: "/internal-openings",
       ribbon: "⭐ Best for interviews",
       tag: "Everything in one plan",
@@ -139,8 +145,11 @@ export default function PricingPlans({
       price: getFullAccessPriceInr(),
       was: fullSale ? FULL_ACCESS_SALE_MRP_INR : undefined,
       featured: true,
-      countdownEndsAt: fullSale ? FULL_ACCESS_SALE_ENDS_AT : undefined,
-      cta: hasFullAccess ? "Your access is active ✓" : "Get Full Access",
+      countdownEndsAt: fullSale ? FULL_ACCESS_SALE_ENDS_AT : xmas ? CHRISTMAS_BONUS_ENDS_AT : undefined,
+      cta: hasFullAccess ? "Your access is active ✓" : "Get Full Access →",
+      proof: interviewCount && interviewCount > 0
+        ? `📞 ${interviewCount.toLocaleString("en-IN")} interview calls landed by members so far`
+        : "📞 One interview call is worth far more than ₹149",
       href: hasFullAccess ? "/dashboard" : "/unlock",
       note: fullSale ? `${OFFER_BADGE} · ends ${FULL_ACCESS_SALE_END_LABEL}` : undefined,
       features: FULL_FEATURES,
@@ -220,7 +229,10 @@ export default function PricingPlans({
                     )}
                   </div>
                 )}
-                <span className="fp-period">{p.period}</span>
+                <div className="fp-period-row">
+                  <span className="fp-period">{p.period}</span>
+                  {xmas && <span className="fp-bonus">🎁 +1 month FREE today</span>}
+                </div>
 
                 <div className="fp-price">₹{p.price.toLocaleString("en-IN")}</div>
                 <div className="fp-was-row">
@@ -230,16 +242,26 @@ export default function PricingPlans({
                       <span className="fp-off">{off}% OFF</span>
                     </>
                   ) : (
-                    <span className="fp-was-spacer">Best value for freshers</span>
+                    <span className="fp-dayprice">
+                      = just <b>₹{(p.price / 90).toFixed(2)}/day</b> · less than a cup of chai ☕
+                    </span>
                   )}
                 </div>
                 {p.note && <p className="fp-note">{p.note}</p>}
 
-                {p.countdownEndsAt ? <OfferCountdown endsAt={p.countdownEndsAt} /> : <div className="fp-countdown-gap" />}
+                {p.countdownEndsAt ? (
+                  <OfferCountdown
+                    endsAt={p.countdownEndsAt}
+                    label={!fullSale && !internalDiwali && xmas ? "Bonus ends in" : "Offer ends in"}
+                  />
+                ) : (
+                  <div className="fp-countdown-gap" />
+                )}
 
                 <Link prefetch={false} className={`fp-cta${p.featured ? " fp-cta-primary" : ""}`} href={p.href}>
                   {p.cta}
                 </Link>
+                {p.proof && <p className="fp-proof">{p.proof}</p>}
 
                 <ul className="fp-features">
                   {p.features.map((f) => (

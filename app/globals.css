@@ -8832,3 +8832,25 @@ body:has(main.home-dark) .streak-chip { color: #fdba74; }
   .hs-btn { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .hs-glow, .hs-grad, .hs-dot, .hs-point { animation: none; } }
+
+/* Pricing "temptation" polish: per-day price, bonus pill, proof line, glowing featured card, shimmering CTA */
+.fp-period-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.fp-period-row .fp-period { margin-top: 0; }
+.fp-bonus { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; color: #052e16; background: linear-gradient(90deg, #4ade80, #a3e635); box-shadow: 0 0 0 0 rgba(74,222,128,.55); animation: fpBonusPulse 1.8s infinite; }
+@keyframes fpBonusPulse { 70% { box-shadow: 0 0 0 10px rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }
+.fp-dayprice { font-size: 14px; color: var(--fp-dim); }
+.fp-dayprice b { color: #4ade80; font-weight: 800; }
+.fp-card-featured .fp-price { background: linear-gradient(90deg, #fff 0%, #93c5fd 50%, #fff 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: fpPriceShine 4s linear infinite; }
+@keyframes fpPriceShine { to { background-position: -200% 0; } }
+.fp-card-featured { isolation: isolate; }
+.fp-card-featured::before { content: ""; position: absolute; inset: -3px; z-index: -1; border-radius: 25px; background: conic-gradient(from var(--fp-ang, 0deg), #2563eb, #7c3aed, #ec4899, #f59e0b, #2563eb); filter: blur(10px); opacity: .55; animation: fpSpin 6s linear infinite; pointer-events: none; }
+@property --fp-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes fpSpin { to { --fp-ang: 360deg; } }
+.fp-card { transition: transform .25s ease; }
+.fp-card:hover { transform: translateY(-4px); }
+.fp-cta { position: relative; overflow: hidden; }
+.fp-cta-primary::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); animation: fpShimmer 2.8s ease-in-out infinite; pointer-events: none; }
+@keyframes fpShimmer { 0% { left: -60%; } 60%, 100% { left: 130%; } }
+.fp-proof { margin: 10px 0 0; text-align: center; font-size: 13px; font-weight: 600; color: #bfdbfe; }
+.fp-card-gold .fp-proof { color: #fde68a; }
+@media (prefers-reduced-motion: reduce) { .fp-bonus, .fp-card-featured .fp-price, .fp-card-featured::before, .fp-cta-primary::after { animation: none; } }
