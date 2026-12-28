@@ -391,6 +391,20 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 </h3>
                 <p>Browse active companies with live, verified openings on FirstOffer.</p>
               </Link>
+
+              <Link prefetch={false} href="/hr-email-list" className="seo-category-card">
+                <div className="seo-category-card-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-10 6L2 7" />
+                  </svg>
+                </div>
+                <h3>
+                  HR Email List
+                  <span>&rarr;</span>
+                </h3>
+                <p>Verified HR email IDs of companies hiring freshers now. Send your resume straight to HR.</p>
+              </Link>
             </div>
           </section>
         </Reveal>

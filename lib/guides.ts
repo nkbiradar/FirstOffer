@@ -86,6 +86,7 @@ export const GUIDES: Guide[] = [
       { q: "What if I don't know the HR's name?", a: "Use \"Hi Hiring Team,\" — it is polite and better than \"Dear Sir/Madam\"." },
     ],
     related: [
+      { href: "/hr-email-list", label: "HR email list (updated daily)" },
       { href: "/fresher-jobs", label: "Live fresher jobs with direct HR emails" },
       { href: "/guides/how-to-get-job-referral", label: "How to get a job referral as a fresher" },
       { href: "/guides/ats-friendly-resume-for-freshers", label: "ATS-friendly resume for freshers" },
@@ -789,6 +790,7 @@ export const GUIDES: Guide[] = [
       { q: "What if HR doesn't reply?", a: "Send one polite follow-up after a week, then move on. Keep applying to fresh openings." },
     ],
     related: [
+      { href: "/hr-email-list", label: "HR email list (updated daily)" },
       { href: "/guides/how-to-write-email-to-hr-for-job", label: "Email to HR: templates" },
       { href: "/guides/how-to-get-interview-calls", label: "How to get interview calls" },
       { href: "/opportunities", label: "Openings with HR contacts" },

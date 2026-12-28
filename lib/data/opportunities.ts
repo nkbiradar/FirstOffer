@@ -902,3 +902,38 @@ export const getOffCampusOpportunities = unstable_cache(loadOffCampusOpportuniti
   revalidate: LIST_CACHE_SECONDS,
   tags: [PUBLIC_TAG],
 });
+
+/**
+ * Live listings that come with a direct HR email, for the /hr-email-list
+ * SEO page. Only card columns are fetched: the email itself is never sent to
+ * the page (it stays behind the unlock on each opportunity), and `sharedTotal`
+ * is how many listings with an HR email have ever been published.
+ */
+async function loadHrEmailOpportunities(limit = 24): Promise<{
+  opportunities: OpportunityWithCompany[];
+  total: number;
+  sharedTotal: number;
+}> {
+  const supabase = await createPublicClient();
+  const live = applyPublishedFilter(
+    supabase.from("opportunities").select(OPPORTUNITY_CARD_SELECT, { count: "exact" }),
+  ).not("hr_email", "is", null);
+
+  const [{ data, count, error }, shared] = await Promise.all([
+    live.order("published_at", { ascending: false }).limit(limit),
+    createAdminClient()
+      .from("opportunities")
+      .select("id", { count: "exact", head: true })
+      .neq("status", "draft")
+      .not("hr_email", "is", null),
+  ]);
+
+  if (error) console.error("getHrEmailOpportunities failed:", error.message);
+  const rows = (data ?? []) as OpportunityWithCompany[];
+  return { opportunities: rows, total: count ?? rows.length, sharedTotal: shared.count ?? 0 };
+}
+
+export const getHrEmailOpportunities = unstable_cache(loadHrEmailOpportunities, ["hr-email-opportunities-v1"], {
+  revalidate: LIST_CACHE_SECONDS,
+  tags: [PUBLIC_TAG],
+});

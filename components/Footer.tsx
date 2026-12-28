@@ -98,6 +98,7 @@ export default function Footer() {
             <Link prefetch={false} href="/fresher-jobs">Fresher Jobs</Link>
             <Link prefetch={false} href="/tech-jobs">Tech Jobs</Link>
             <Link prefetch={false} href="/off-campus-jobs">Off-Campus</Link>
+            <Link prefetch={false} href="/hr-email-list">HR Email List</Link>
             <Link prefetch={false} href="/opportunities">All Openings</Link>
             <Link prefetch={false} href="/companies">Companies</Link>
             <Link prefetch={false} href="/resume-match">Resume Matcher</Link>
