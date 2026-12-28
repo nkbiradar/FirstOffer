@@ -11,6 +11,12 @@ import { createPortal } from "react-dom";
 // These are the founder's own emails — the header says so on purpose.
 const RESULTS = [
   {
+    src: "/images/results/result-offer-full.webp",
+    chip: "Offer · Internship",
+    role: "₹30k/mo stipend · Bengaluru · PPO track",
+    tone: "green",
+  },
+  {
     src: "/images/results/result-referral2-full.webp",
     chip: "Referred · MNC",
     role: "Quality Engineer – Automation",

@@ -8718,7 +8718,7 @@ body:has(main.home-dark) .streak-chip { color: #fdba74; }
 .dh-res-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 13px; font-weight: 700; color: #e4e4e7; }
 .dh-res-lock { font-weight: 500; color: var(--dh-muted); }
 .dh-res-stack { position: relative; height: 234px; }
-.dh-res-card { position: absolute; inset: 40px 0 auto 0; display: block; overflow: hidden; border-radius: 16px; background: #fff; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 24px 60px rgba(0,0,0,0.5); text-decoration: none; transform-origin: 50% 0; animation: dhResCycle 24s cubic-bezier(0.65, 0, 0.35, 1) infinite both; }
+.dh-res-card { position: absolute; inset: 40px 0 auto 0; display: block; overflow: hidden; border-radius: 16px; background: #fff; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 24px 60px rgba(0,0,0,0.5); text-decoration: none; transform-origin: 50% 0; animation: dhResCycle 28s cubic-bezier(0.65, 0, 0.35, 1) infinite both; }
 .dh-res-card img { display: block; width: 100%; height: 132px; object-fit: cover; object-position: 0 0; }
 .dh-res-bar { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: #15171d; border-bottom: 1px solid rgba(255,255,255,0.08); }
 .dh-res-chip { flex: 0 0 auto; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
@@ -8758,13 +8758,14 @@ body:has(main.home-dark) .streak-chip { color: #fdba74; }
   .dh-lb-img { max-height: calc(100vh - 190px); }
 }
 @keyframes dhResCycle {
-  0%, 14%       { transform: translateY(0) scale(1); opacity: 1; z-index: 6; filter: none; }
-  16.7%, 30.7%  { transform: translateY(-40px) scale(0.8); opacity: 0.1; z-index: 1; filter: blur(1px); }
-  33.3%, 47.3%  { transform: translateY(-32px) scale(0.84); opacity: 0.22; z-index: 2; filter: blur(1px); }
-  50%, 64%      { transform: translateY(-24px) scale(0.88); opacity: 0.38; z-index: 3; filter: none; }
-  66.7%, 80.7%  { transform: translateY(-16px) scale(0.92); opacity: 0.55; z-index: 4; filter: none; }
-  83.3%, 97.3%  { transform: translateY(-8px) scale(0.96); opacity: 0.75; z-index: 5; filter: none; }
-  100%          { transform: translateY(0) scale(1); opacity: 1; z-index: 6; filter: none; }
+  0.0%, 11.29% { transform: translateY(0px) scale(1); opacity: 1; z-index: 7; filter: none; }
+  14.29%, 25.57% { transform: translateY(-36px) scale(0.8); opacity: 0.08; z-index: 1; filter: blur(1px); }
+  28.57%, 39.86% { transform: translateY(-30px) scale(0.83); opacity: 0.18; z-index: 2; filter: blur(1px); }
+  42.86%, 54.14% { transform: translateY(-24px) scale(0.86); opacity: 0.3; z-index: 3; filter: none; }
+  57.14%, 68.43% { transform: translateY(-18px) scale(0.9); opacity: 0.45; z-index: 4; filter: none; }
+  71.43%, 82.71% { transform: translateY(-12px) scale(0.93); opacity: 0.6; z-index: 5; filter: none; }
+  85.71%, 97.0% { transform: translateY(-6px) scale(0.965); opacity: 0.78; z-index: 6; filter: none; }
+  100% { transform: translateY(0) scale(1); opacity: 1; z-index: 7; filter: none; }
 }
 @media (max-width: 640px) {
   .dh-res-stack { height: 206px; }
