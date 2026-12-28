@@ -1,3 +1,4 @@
+import { parseExperience } from "@/lib/experience";
 // Admin-side opportunity reads/writes. Always uses the service-role client
 // (see lib/supabase/admin.ts) since RLS only grants public SELECT of
 // published, non-expired rows — admins need to see and change everything.
@@ -141,10 +142,20 @@ type OpportunityDbFields = Pick<
   | "is_internal"
   | "is_free_pick"
   | "is_immediate_hiring"
+  | "experience_min"
+  | "experience_max"
 >;
 
 function toDbFields(input: OpportunityFormInput): OpportunityDbFields {
+  // Experience is worked out from the listing's own text every time it is
+  // saved, so new posts land in the right /opportunities filter by themselves.
+  const exp = parseExperience(
+    [input.eligibility, input.requirements.join("\n"), input.additionalDetails, input.role, input.sourceText].join("\n"),
+    input.batch,
+  );
   return {
+    experience_min: exp?.min ?? null,
+    experience_max: exp ? exp.max : null,
     role: input.role.trim(),
     opportunity_type: input.opportunityType || null,
     batch: input.batch,

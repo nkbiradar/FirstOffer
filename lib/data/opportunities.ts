@@ -3,6 +3,7 @@ import { createPublicClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Opportunity, OpportunityType, WorkMode } from "@/types/supabase";
 import { categorizeRole, ROLE_CATEGORIES } from "@/lib/roles";
+import { getExperienceBucket } from "@/lib/experience";
 
 export type OpportunityCompanySummary = {
   id: string;
@@ -34,6 +35,8 @@ export type ListOpportunitiesOptions = {
   roleCategories?: string[];
   /** Only openings from this company (company landing pages). */
   companyId?: string;
+  /** Years-of-experience bucket slug from lib/experience.ts ("fresher", "1-3"...). */
+  experience?: string;
 };
 
 export type ListOpportunitiesResult = {
@@ -58,10 +61,10 @@ export type ListOpportunitiesResult = {
 const COMPANY_EMBED = "company:companies(id, name, slug, logo_url, website)";
 
 /** Everything the opportunity detail page needs (no source_text / admin-only columns). */
-const OPPORTUNITY_DETAIL_SELECT = `id, company_id, role, opportunity_type, batch, degree, branches, stipend, salary, location, work_mode, skills, responsibilities, requirements, eligibility, additional_details, application_url, google_form_url, hr_email, hr_contact, how_to_apply, premium_group_hint, deadline, status, is_internal, is_free_pick, is_immediate_hiring, published_at, expires_at, created_at, updated_at, ${COMPANY_EMBED}`;
+const OPPORTUNITY_DETAIL_SELECT = `id, company_id, role, opportunity_type, batch, degree, branches, stipend, salary, location, work_mode, skills, responsibilities, requirements, eligibility, additional_details, experience_min, experience_max, application_url, google_form_url, hr_email, hr_contact, how_to_apply, premium_group_hint, deadline, status, is_internal, is_free_pick, is_immediate_hiring, published_at, expires_at, created_at, updated_at, ${COMPANY_EMBED}`;
 
 /** Just what OpportunityCard, feeds and JSON-LD lists use — for every list page. */
-const OPPORTUNITY_CARD_SELECT = `id, company_id, role, opportunity_type, batch, stipend, salary, location, work_mode, skills, deadline, status, is_internal, is_free_pick, is_immediate_hiring, published_at, expires_at, created_at, updated_at, ${COMPANY_EMBED}`;
+const OPPORTUNITY_CARD_SELECT = `id, company_id, role, opportunity_type, batch, experience_min, experience_max, stipend, salary, location, work_mode, skills, deadline, status, is_internal, is_free_pick, is_immediate_hiring, published_at, expires_at, created_at, updated_at, ${COMPANY_EMBED}`;
 
 const PUBLIC_TAG = "public-data";
 /** Lists refresh at least every 10 min (admin edits clear the cache instantly). */
@@ -550,6 +553,19 @@ async function loadPublishedOpportunities(
     const batchTerm = sanitizeSearchTerm(options.batch);
     if (batchTerm) {
       builder = builder.contains("batch", [batchTerm]);
+    }
+  }
+
+  const expBucket = getExperienceBucket(options.experience);
+  if (expBucket) {
+    // A listing matches when its experience range overlaps the bucket.
+    // Not stated (null) counts as fresher, so it only shows in 0-year buckets.
+    if (expBucket.min === 0) {
+      builder = builder.or(`experience_min.is.null,experience_min.lte.${expBucket.max}`);
+    } else {
+      builder = builder
+        .lte("experience_min", expBucket.max)
+        .or(`experience_max.is.null,experience_max.gte.${expBucket.min}`);
     }
   }
 

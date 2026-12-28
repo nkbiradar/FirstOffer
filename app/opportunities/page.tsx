@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EXPERIENCE_BUCKETS, getExperienceBucket } from "@/lib/experience";
 import Link from "next/link";
 import OpportunityCard from "@/components/OpportunityCard";
 import { getUser } from "@/lib/supabase/auth";
@@ -77,6 +78,7 @@ export default async function OpportunitiesPage({
   const location = firstValue(params.location)?.trim() || "";
   const roleParam = firstValue(params.role);
   const roleCategory = isRoleSlug(roleParam) ? roleParam : undefined;
+  const experience = getExperienceBucket(firstValue(params.exp))?.slug;
   const page = Math.max(1, Number(firstValue(params.page)) || 1);
 
   // The filtered listing, plus two cheap unfiltered count-only queries
@@ -92,6 +94,7 @@ export default async function OpportunitiesPage({
       batch: batch || undefined,
       location: location || undefined,
       roleCategory,
+      experience,
       page,
     }),
     getPublishedOpportunities({ pageSize: 1 }),
@@ -103,13 +106,13 @@ export default async function OpportunitiesPage({
   const fullTimeTotal = Math.max(0, liveTotal - internshipTotal);
 
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
-  const hasFilters = Boolean(query || type || workMode || batch || location || roleCategory);
+  const hasFilters = Boolean(query || type || workMode || batch || location || roleCategory || experience);
 
   // Builds an /opportunities URL carrying every currently-active filter,
   // with the given overrides applied (a key set to undefined clears that
   // filter). Keeps every filter link/pagination link in sync with q, type,
   // mode, batch, and location at once instead of dropping the others.
-  function buildHref(overrides: { type?: string; mode?: string; role?: string; page?: number } = {}) {
+  function buildHref(overrides: { type?: string; mode?: string; role?: string; exp?: string; page?: number } = {}) {
     const next = new URLSearchParams();
     if (query) next.set("q", query);
 
@@ -121,6 +124,9 @@ export default async function OpportunitiesPage({
 
     const nextMode = "mode" in overrides ? overrides.mode : workMode;
     if (nextMode) next.set("mode", nextMode);
+
+    const nextExp = "exp" in overrides ? overrides.exp : experience;
+    if (nextExp) next.set("exp", nextExp);
 
     if (batch) next.set("batch", batch);
     if (location) next.set("location", location);
@@ -243,6 +249,24 @@ export default async function OpportunitiesPage({
           )}
 
           <div className="toolbar filter-bar-row-secondary">
+            <div className="type-filters" aria-label="Years of experience">
+              <Link prefetch={false} className={`filter-pill ${!experience ? "active" : ""}`} href={buildHref({ exp: undefined })}>
+                Any Experience
+              </Link>
+              {EXPERIENCE_BUCKETS.map((b) => (
+                <Link
+                  prefetch={false}
+                  className={`filter-pill ${experience === b.slug ? "active" : ""}`}
+                  href={buildHref({ exp: b.slug })}
+                  key={b.slug}
+                >
+                  {b.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="toolbar filter-bar-row-secondary">
             <div className="type-filters">
               <Link prefetch={false} className={`filter-pill ${!workMode ? "active" : ""}`} href={buildHref({ mode: undefined })}>
                 Any Work Mode
@@ -263,6 +287,7 @@ export default async function OpportunitiesPage({
               {type && <input name="type" type="hidden" value={type} />}
               {workMode && <input name="mode" type="hidden" value={workMode} />}
               {roleCategory && <input name="role" type="hidden" value={roleCategory} />}
+              {experience && <input name="exp" type="hidden" value={experience} />}
               <input className="filter-input" name="batch" defaultValue={batch} placeholder="Batch (e.g. 2026)" type="text" />
               <input className="filter-input" name="location" defaultValue={location} placeholder="Location" type="text" />
               <button className="btn btn-secondary btn-sm" type="submit">

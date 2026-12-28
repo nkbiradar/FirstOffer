@@ -113,6 +113,11 @@ export interface Opportunity {
   eligibility: string | null;
   additional_details: string | null;
 
+  // Years of experience asked for (lib/experience.ts). experience_max null
+  // with a min = "min or more"; both null = not stated (treated as fresher).
+  experience_min: number | null;
+  experience_max: number | null;
+
   application_url: string | null;
   google_form_url: string | null;
   hr_email: string | null;
@@ -181,6 +186,8 @@ export interface OpportunityInsert {
   requirements?: string[];
   eligibility?: string | null;
   additional_details?: string | null;
+  experience_min?: number | null;
+  experience_max?: number | null;
 
   application_url?: string | null;
   google_form_url?: string | null;

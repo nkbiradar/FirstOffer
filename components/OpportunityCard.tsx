@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { experienceLabel } from "@/lib/experience";
 import type { OpportunityWithCompany } from "@/lib/data/opportunities";
 import { avatarGradient, formatDeadlineUrgency, formatRelativeTime, initials, splitSkills } from "@/lib/ui-format";
 
@@ -48,6 +49,8 @@ export default function OpportunityCard({
     role,
     opportunity_type,
     batch,
+    experience_min,
+    experience_max,
     stipend,
     salary,
     location,
@@ -59,6 +62,7 @@ export default function OpportunityCard({
     is_immediate_hiring,
     expires_at,
   } = opportunity;
+  const expLabel = experienceLabel(experience_min ?? null, experience_max ?? null);
   const live = liveTag(expires_at, published_at);
   const skills = splitSkills(rawSkills);
 
@@ -103,7 +107,7 @@ export default function OpportunityCard({
 
       <h3 className="opportunity-role">{role}</h3>
 
-      {(is_immediate_hiring || live || opportunity_type || batch.length > 0 || urgency) && (
+      {(is_immediate_hiring || live || opportunity_type || batch.length > 0 || expLabel || urgency) && (
         <div className="badge-row">
           {is_immediate_hiring && <span className="badge badge-immediate">⚡ Immediate Hiring</span>}
           {live && <span className={`badge badge-live${live.last ? " is-last" : ""}`}>{live.text}</span>}
@@ -111,6 +115,7 @@ export default function OpportunityCard({
             <span className={`badge badge-${opportunity_type}`}>{TYPE_LABELS[opportunity_type]}</span>
           )}
           {batch.length > 0 && <span className="badge badge-neutral">Batch {batch.join(" / ")}</span>}
+          {expLabel && <span className="badge badge-neutral">💼 {expLabel}</span>}
           {urgency && <span className={`badge badge-urgency-${urgency.level}`}>{urgency.label}</span>}
         </div>
       )}

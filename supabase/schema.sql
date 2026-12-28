@@ -73,6 +73,10 @@ create table public.opportunities (
   requirements text[] not null default '{}',
   eligibility text,
   additional_details text,
+  -- Years of experience (lib/experience.ts). Added 28 Dec 2026:
+  --   alter table public.opportunities add column experience_min smallint, add column experience_max smallint;
+  experience_min smallint,
+  experience_max smallint,
 
   -- Application information
   application_url text,
