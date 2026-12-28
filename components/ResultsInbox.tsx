@@ -133,9 +133,6 @@ export default function ResultsInbox() {
           <div className="dh-lb-top" onClick={(e) => e.stopPropagation()}>
             <span className={`dh-res-chip dh-res-${cur.tone}`}>{cur.chip}</span>
             <span className="dh-lb-role">{cur.role}</span>
-            <span className="dh-lb-count">
-              {open + 1} / {n}
-            </span>
             <button aria-label="Close" className="dh-lb-close" onClick={close} type="button">
               ×
             </button>
