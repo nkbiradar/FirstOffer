@@ -1,4 +1,5 @@
 import { getAllTestimonialsForAdmin } from "@/lib/data/testimonials";
+import Link from "next/link";
 import DeleteTestimonialButton from "@/components/admin/DeleteTestimonialButton";
 
 type SearchParams = { [key: string]: string | string[] | undefined };
@@ -26,6 +27,7 @@ export default async function AdminTestimonialsPage({
   const errorMessage = firstValue(params.error);
   const added = firstValue(params.added) === "1";
   const updated = firstValue(params.updated) === "1";
+  const editId = firstValue(params.edit);
   const testimonials = await getAllTestimonialsForAdmin();
 
   return (
@@ -111,7 +113,70 @@ export default async function AdminTestimonialsPage({
           </div>
         ) : (
           <div className="bulk-items">
-            {testimonials.map((testimonial) => (
+            {testimonials.map((testimonial) =>
+              testimonial.id === editId ? (
+                <div className="card" id={`t-${testimonial.id}`} key={testimonial.id}>
+                  <h2 style={{ marginTop: 0 }}>Edit testimonial</h2>
+                  <form method="post" action={`/api/admin/testimonials/${testimonial.id}`}>
+                    <input type="hidden" name="mode" value="edit" />
+                    <div className="form-grid-2">
+                      <label>
+                        Student Name
+                        <input name="student_name" type="text" defaultValue={testimonial.student_name} required />
+                      </label>
+                      <label>
+                        Company
+                        <input name="company_name" type="text" defaultValue={testimonial.company_name} required />
+                      </label>
+                    </div>
+                    <div className="form-grid-2">
+                      <label>
+                        Role <span className="hint">(optional)</span>
+                        <input name="role" type="text" defaultValue={testimonial.role ?? ""} />
+                      </label>
+                      <label>
+                        Outcome
+                        <select name="outcome" defaultValue={testimonial.outcome}>
+                          <option value="interview">Got an interview call</option>
+                          <option value="selected">Got selected</option>
+                        </select>
+                      </label>
+                    </div>
+                    <div className="form-grid-2">
+                      <label>
+                        College / University <span className="hint">(optional)</span>
+                        <input name="college" type="text" defaultValue={testimonial.college ?? ""} />
+                      </label>
+                      <label>
+                        Graduation Batch <span className="hint">(optional)</span>
+                        <input name="graduation_batch" type="text" defaultValue={testimonial.graduation_batch ?? ""} />
+                      </label>
+                    </div>
+                    <label>
+                      Rating
+                      <select name="rating" defaultValue={String(testimonial.rating ?? 5)}>
+                        <option value="5">★★★★★ (5)</option>
+                        <option value="4">★★★★☆ (4)</option>
+                        <option value="3">★★★☆☆ (3)</option>
+                        <option value="2">★★☆☆☆ (2)</option>
+                        <option value="1">★☆☆☆☆ (1)</option>
+                      </select>
+                    </label>
+                    <label>
+                      Quote <span className="hint">(optional)</span>
+                      <textarea name="quote" rows={3} defaultValue={testimonial.quote ?? ""} />
+                    </label>
+                    <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
+                      <button className="btn btn-primary" type="submit">
+                        Save changes
+                      </button>
+                      <Link prefetch={false} className="btn btn-secondary" href="/admin/testimonials">
+                        Cancel
+                      </Link>
+                    </div>
+                  </form>
+                </div>
+              ) : (
               <div className="card" key={testimonial.id}>
                 <div className="form-grid-2" style={{ alignItems: "start" }}>
                   <div>
@@ -158,6 +223,13 @@ export default async function AdminTestimonialsPage({
                     )}
                   </div>
                   <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", alignItems: "start" }}>
+                    <Link
+                      prefetch={false}
+                      className="btn btn-secondary btn-sm"
+                      href={`/admin/testimonials?edit=${testimonial.id}#t-${testimonial.id}`}
+                    >
+                      Edit
+                    </Link>
                     <form method="post" action={`/api/admin/testimonials/${testimonial.id}`}>
                       <input type="hidden" name="is_published" value={(!testimonial.is_published).toString()} />
                       <button className="btn btn-secondary btn-sm" type="submit">
@@ -169,7 +241,8 @@ export default async function AdminTestimonialsPage({
                 </div>
                 {!testimonial.is_published && <p className="hint" style={{ marginTop: 8 }}>Draft — not shown on the homepage.</p>}
               </div>
-            ))}
+              ),
+            )}
           </div>
         )}
       </main>

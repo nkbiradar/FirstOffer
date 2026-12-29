@@ -15,10 +15,40 @@ export async function POST(request: NextRequest, context: RouteContext) {
 
   const { id } = await context.params;
   const formData = await request.formData();
-  const isPublished = formData.get("is_published") === "true";
-
   const admin = createAdminClient();
-  const { error } = await admin.from("testimonials").update({ is_published: isPublished }).eq("id", id);
+
+  // The "Edit" form on /admin/testimonials sends mode=edit with every field;
+  // the Publish/Unpublish button only sends is_published.
+  let update: Record<string, unknown>;
+  if (formData.get("mode") === "edit") {
+    const str = (k: string) => String(formData.get(k) ?? "").trim();
+    const studentName = str("student_name");
+    const companyName = str("company_name");
+    if (!studentName || !companyName) {
+      return NextResponse.redirect(
+        new URL(
+          `/admin/testimonials?edit=${id}&error=${encodeURIComponent("Student name and company are required.")}`,
+          request.url,
+        ),
+        303,
+      );
+    }
+    const ratingNum = Number(str("rating"));
+    update = {
+      student_name: studentName,
+      company_name: companyName,
+      role: str("role") || null,
+      outcome: str("outcome") === "selected" ? "selected" : "interview",
+      quote: str("quote") || null,
+      college: str("college") || null,
+      graduation_batch: str("graduation_batch") || null,
+      rating: Number.isInteger(ratingNum) && ratingNum >= 1 && ratingNum <= 5 ? ratingNum : null,
+    };
+  } else {
+    update = { is_published: formData.get("is_published") === "true" };
+  }
+
+  const { error } = await admin.from("testimonials").update(update).eq("id", id);
 
   if (error) {
     return NextResponse.redirect(
