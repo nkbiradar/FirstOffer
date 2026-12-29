@@ -8854,3 +8854,13 @@ body:has(main.home-dark) .streak-chip { color: #fdba74; }
 .fp-proof { margin: 10px 0 0; text-align: center; font-size: 13px; font-weight: 600; color: #bfdbfe; }
 .fp-card-gold .fp-proof { color: #fde68a; }
 @media (prefers-reduced-motion: reduce) { .fp-bonus, .fp-card-featured .fp-price, .fp-card-featured::before, .fp-cta-primary::after { animation: none; } }
+
+/* New Year 2027 popup (components/NewYearOfferPopup.tsx), on top of .dw-* / .xm-* */
+.ny-card { border-color: rgba(167, 139, 250, 0.4); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(167, 139, 250, 0.18); }
+.ny-eyebrow { color: #fde68a; background: rgba(124, 58, 237, 0.2); border-color: rgba(167, 139, 250, 0.5); }
+.ny-card h2 .ny-hl { background: linear-gradient(90deg, #fde68a, #f472b6, #60a5fa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ny-card .xm-gift { color: #fde68a; background: rgba(124, 58, 237, 0.18); border-color: rgba(167, 139, 250, 0.5); }
+.ny-burst { opacity: 0; animation: nyBurst 2.8s ease-out infinite; }
+@keyframes nyBurst { 0% { opacity: 0; transform: scale(0.2); } 15% { opacity: 1; } 60% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.15); } }
+.ny-year { animation: dw-twinkle 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ny-burst { animation: none; opacity: 1; } .ny-year { animation: none; } }

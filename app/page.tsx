@@ -37,9 +37,13 @@ import {
   CHRISTMAS_BONUS_END_LABEL,
   CHRISTMAS_BONUS_ENDS_AT,
   isChristmasBonusActive,
+  NEW_YEAR_BONUS_END_LABEL,
+  NEW_YEAR_BONUS_ENDS_AT,
+  isNewYearBonusActive,
 } from "@/lib/payments/razorpay";
 import DiwaliOfferPopup from "@/components/DiwaliOfferPopup";
 import ChristmasOfferPopup from "@/components/ChristmasOfferPopup";
+import NewYearOfferPopup from "@/components/NewYearOfferPopup";
 import { hasInternalAccess } from "@/lib/data/subscriptions";
 import { isAppRequest } from "@/lib/nativeAppServer";
 
@@ -195,6 +199,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     badge: p.badge,
   }));
   const showXmasPopup = isChristmasBonusActive() && !inApp && xmasPlans.length > 0;
+  // New Year 2027 popup (same plans and +1 month bonus, 29 Dec – 5 Jan).
+  const showNewYearPopup = isNewYearBonusActive() && !inApp && xmasPlans.length > 0;
   // Diwali-themed popup retired after Diwali (no extra popups during the November offer).
   const showDiwaliPopup = false && isFullAccessSaleActive() && !inApp && diwaliPlans.length > 0;
 
@@ -261,6 +267,9 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     <main className="home-dark">
       {showXmasPopup && (
         <ChristmasOfferPopup endLabel={CHRISTMAS_BONUS_END_LABEL} endsAt={CHRISTMAS_BONUS_ENDS_AT} plans={xmasPlans} />
+      )}
+      {showNewYearPopup && (
+        <NewYearOfferPopup endLabel={NEW_YEAR_BONUS_END_LABEL} endsAt={NEW_YEAR_BONUS_ENDS_AT} plans={xmasPlans} />
       )}
       {showDiwaliPopup && (
         <DiwaliOfferPopup endLabel={FULL_ACCESS_SALE_END_LABEL} endsAt={FULL_ACCESS_SALE_ENDS_AT} plans={diwaliPlans} />

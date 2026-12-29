@@ -13,8 +13,7 @@ import {
   isDiwaliOfferActive,
   INTERNAL_SALE_MRP_INR,
   isFullAccessSaleActive, OFFER_BADGE,
-  CHRISTMAS_BONUS_ENDS_AT,
-  isChristmasBonusActive,
+  getActiveBonus,
 } from "@/lib/payments/razorpay";
 
 // Dark, three-plan pricing section on the homepage: Full Access (featured),
@@ -119,7 +118,8 @@ export default function PricingPlans({
   const fullSale = isFullAccessSaleActive();
   const internalSale = isDasaraSaleActive();
   const internalDiwali = isDiwaliOfferActive();
-  const xmas = isChristmasBonusActive();
+  const bonus = getActiveBonus();
+  const xmas = Boolean(bonus);
 
   const plans: Plan[] = [
     {
@@ -129,7 +129,7 @@ export default function PricingPlans({
       price: getInternalPriceInr(),
       was: internalDiwali ? INTERNAL_SALE_MRP_INR : internalSale ? INTERNAL_PRICE_INR : undefined,
       note: internalDiwali ? `${OFFER_BADGE} · ends ${FULL_ACCESS_SALE_END_LABEL}` : undefined,
-      countdownEndsAt: internalDiwali ? FULL_ACCESS_SALE_ENDS_AT : xmas ? CHRISTMAS_BONUS_ENDS_AT : undefined,
+      countdownEndsAt: internalDiwali ? FULL_ACCESS_SALE_ENDS_AT : xmas ? bonus?.endsAt : undefined,
       cta: "Get Internal HR →",
       proof: "🤝 Referrals + Interview Kit + Resume Makeover, all in one",
       href: "/internal-openings",
@@ -145,7 +145,7 @@ export default function PricingPlans({
       price: getFullAccessPriceInr(),
       was: fullSale ? FULL_ACCESS_SALE_MRP_INR : undefined,
       featured: true,
-      countdownEndsAt: fullSale ? FULL_ACCESS_SALE_ENDS_AT : xmas ? CHRISTMAS_BONUS_ENDS_AT : undefined,
+      countdownEndsAt: fullSale ? FULL_ACCESS_SALE_ENDS_AT : xmas ? bonus?.endsAt : undefined,
       cta: hasFullAccess ? "Your access is active ✓" : "Get Full Access →",
       proof: interviewCount && interviewCount > 0
         ? `📞 ${interviewCount.toLocaleString("en-IN")} interview calls landed by members so far`

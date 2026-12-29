@@ -321,9 +321,26 @@ export function isChristmasBonusActive(now: number = Date.now()): boolean {
   return now < Date.parse(CHRISTMAS_BONUS_ENDS_AT);
 }
 
+// ── New Year 2027 bonus (29 Dec 2026 – 5 Jan 2027): same deal as the
+// Christmas bonus — prices unchanged, +30 days on any Full Access or
+// Internal HR payment made before NEW_YEAR_BONUS_ENDS_AT. Starts the moment
+// the Christmas bonus ends and switches itself off.
+export const NEW_YEAR_BONUS_ENDS_AT = "2027-01-06T00:00:00+05:30";
+export const NEW_YEAR_BONUS_END_LABEL = "5 Jan";
+export function isNewYearBonusActive(now: number = Date.now()): boolean {
+  return now >= Date.parse(CHRISTMAS_BONUS_ENDS_AT) && now < Date.parse(NEW_YEAR_BONUS_ENDS_AT);
+}
+
+/** Whichever +1-month bonus is running right now (or null). */
+export function getActiveBonus(now: number = Date.now()): { name: string; endsAt: string; endLabel: string } | null {
+  if (isChristmasBonusActive(now)) return { name: "Christmas", endsAt: CHRISTMAS_BONUS_ENDS_AT, endLabel: CHRISTMAS_BONUS_END_LABEL };
+  if (isNewYearBonusActive(now)) return { name: "New Year", endsAt: NEW_YEAR_BONUS_ENDS_AT, endLabel: NEW_YEAR_BONUS_END_LABEL };
+  return null;
+}
+
 export function getAccessPeriodMs(product: string | null | undefined): number {
   if (product === "career_kit") return LIFETIME_PERIOD_MS;
-  const bonus = isChristmasBonusActive() ? CHRISTMAS_BONUS_DAYS * 24 * 60 * 60 * 1000 : 0;
+  const bonus = getActiveBonus() ? CHRISTMAS_BONUS_DAYS * 24 * 60 * 60 * 1000 : 0;
   return FULL_ACCESS_PERIOD_MS + bonus;
 }
 
