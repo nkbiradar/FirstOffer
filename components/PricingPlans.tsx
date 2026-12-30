@@ -198,7 +198,7 @@ export default function PricingPlans({
       <div className="fp-grid fp-grid-2">
         {plans.map((p) => {
           const off = pctOff(p.price, p.was);
-          return (
+          const card = (
             <article
               className={`fp-card${p.featured ? " fp-card-featured" : ""}${p.ribbon ? " fp-card-gold" : ""}${p.kitRibbon ? " fp-card-kit" : ""}`}
               key={p.key}
@@ -274,17 +274,37 @@ export default function PricingPlans({
               </div>
             </article>
           );
+          // ₹49 / 7-day trial card, in the space under the (shorter) Full
+          // Access card. Hidden for people who already have access.
+          if (!p.featured || hasFullAccess) return card;
+          return (
+            <div className="fp-col" key={p.key}>
+              {card}
+              <aside className="fp-trialcard" aria-label="7-day trial">
+                <span className="fp-trialcard-tag">🧪 Not sure yet? Try it first</span>
+                <div className="fp-trialcard-row">
+                  <div>
+                    <h3>7-Day Trial</h3>
+                    <p>Full Access for a week. Like it? Upgrade anytime.</p>
+                  </div>
+                  <div className="fp-trialcard-price">
+                    ₹49<small>/ 7 days</small>
+                  </div>
+                </div>
+                <ul>
+                  <li>✓ All fresh jobs &amp; internships</li>
+                  <li>✓ Direct HR emails &amp; apply links</li>
+                  <li>✓ One-time payment, no auto-debit</li>
+                </ul>
+                <Link prefetch={false} className="fp-trialcard-cta" href="/unlock?plan=trial">
+                  Start 7-day trial for ₹49 →
+                </Link>
+                <span className="fp-trialcard-note">One trial per account</span>
+              </aside>
+            </div>
+          );
         })}
       </div>
-
-      {!hasFullAccess && (
-        <p className="fp-trial">
-          Not sure yet?{" "}
-          <Link prefetch={false} href="/unlock?plan=trial">
-            Try Full Access for 7 days at just ₹49 →
-          </Link>
-        </p>
-      )}
 
       <div className="fp-foot">
         <SafePay />

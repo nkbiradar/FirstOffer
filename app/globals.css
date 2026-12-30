@@ -8869,3 +8869,17 @@ body:has(main.home-dark) .streak-chip { color: #fdba74; }
 .fp-trial { margin: 22px 0 0; text-align: center; font-size: 15px; color: var(--fp-muted); }
 .fp-trial a { color: #93c5fd; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .fp-trial a:hover { color: #bfdbfe; }
+
+/* ₹49 trial card under the Full Access card (PricingPlans) */
+.fp-col { display: flex; flex-direction: column; gap: 18px; }
+.fp-trialcard { position: relative; padding: 20px 22px; border-radius: 20px; background: linear-gradient(160deg, rgba(34,197,94,0.10), rgba(20,20,25,0.95) 55%); border: 1.5px dashed rgba(74,222,128,0.55); }
+.fp-trialcard-tag { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; color: #bbf7d0; background: rgba(74,222,128,0.14); border: 1px solid rgba(74,222,128,0.35); }
+.fp-trialcard-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.fp-trialcard h3 { margin: 0; font-size: 20px; font-weight: 800; color: #fff; }
+.fp-trialcard p { margin: 4px 0 0; font-size: 13.5px; color: var(--fp-muted); }
+.fp-trialcard-price { flex: 0 0 auto; font-size: 32px; font-weight: 800; line-height: 1; color: #4ade80; }
+.fp-trialcard-price small { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--fp-dim); text-align: right; }
+.fp-trialcard ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; color: var(--fp-text); }
+.fp-trialcard-cta { display: block; margin-top: 16px; padding: 12px 16px; border-radius: 12px; text-align: center; font-weight: 800; font-size: 15px; text-decoration: none; color: #052e16; background: linear-gradient(90deg, #4ade80, #a3e635); transition: transform .15s ease, filter .15s ease; }
+.fp-trialcard-cta:hover { transform: translateY(-1px); filter: brightness(1.06); color: #052e16; }
+.fp-trialcard-note { display: block; margin-top: 8px; text-align: center; font-size: 12px; color: var(--fp-dim); }
