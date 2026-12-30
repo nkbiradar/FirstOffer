@@ -5,6 +5,9 @@ import {
   getRazorpayClient,
   getProductPricing,
   MANUAL_PLAN_MARKER,
+  TRIAL_PLAN_MARKER,
+  TRIAL_PRICE_INR,
+  TRIAL_DAYS,
   type SubscriptionProduct,
 } from "@/lib/payments/razorpay";
 import { checkRateLimit } from "@/lib/rate-limit";
@@ -48,7 +51,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Sign in required." }, { status: 401 });
   }
 
-  let body: { product?: string; couponCode?: string } = {};
+  let body: { product?: string; couponCode?: string; trial?: boolean } = {};
   try {
     body = await request.json();
   } catch {
@@ -57,6 +60,9 @@ export async function POST(request: NextRequest) {
   }
   const product: SubscriptionProduct =
     body.product === "internal_hr" ? "internal_hr" : body.product === "career_kit" ? "career_kit" : "full_access";
+
+  // ₹49 / 7-day trial (Full Access only, once per user, no coupons).
+  const isTrial = product === "full_access" && body.trial === true;
 
   const { allowed } = await checkRateLimit(`create-subscription:${product}:${user.id}`, {
     windowSeconds: 60,
@@ -79,15 +85,47 @@ export async function POST(request: NextRequest) {
       : product === "career_kit"
         ? await hasCareerKitAccess(user.id)
         : await hasFullAccess(user.id);
+  const admin = createAdminClient();
+
+  // Rows this user has paid for on the trial marker (used for two checks).
+  const { data: paidTrials } = await admin
+    .from("subscriptions")
+    .select("id, current_period_end")
+    .eq("user_id", user.id)
+    .eq("razorpay_plan_id", TRIAL_PLAN_MARKER)
+    .not("razorpay_payment_id", "is", null);
+
   if (alreadyHasAccess) {
-    return NextResponse.json({ alreadyUnlocked: true });
+    // Someone on an active trial can still buy the full 3-month plan; only
+    // block when their access comes from something other than the trial.
+    let onlyTrial = false;
+    if (!isTrial && product === "full_access" && (paidTrials?.length ?? 0) > 0) {
+      const { count } = await admin
+        .from("subscriptions")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", user.id)
+        .eq("product", "full_access")
+        .eq("status", "active")
+        .neq("razorpay_plan_id", TRIAL_PLAN_MARKER)
+        .gt("current_period_end", new Date().toISOString());
+      onlyTrial = (count ?? 0) === 0;
+    }
+    if (!onlyTrial) return NextResponse.json({ alreadyUnlocked: true });
   }
 
-  const admin = createAdminClient();
+  if (isTrial && (paidTrials?.length ?? 0) > 0) {
+    return NextResponse.json(
+      { error: `You've already used your ${TRIAL_DAYS}-day trial. Get Full Access for 3 months instead.` },
+      { status: 400 },
+    );
+  }
+
   // Only full_access has two tiers — internal_hr's `false` here is a no-op
   // (getProductPricing ignores the flag for that product).
   const isLegacyFullAccess = product === "full_access" && (await hasLegacyFullAccessPricing(user.id));
-  const { pricePaise, description } = getProductPricing(product, isLegacyFullAccess);
+  const pricing = getProductPricing(product, isLegacyFullAccess);
+  const pricePaise = isTrial ? TRIAL_PRICE_INR * 100 : pricing.pricePaise;
+  const description = isTrial ? `Full access — ${TRIAL_DAYS}-day trial` : pricing.description;
 
   // Optional partner/promo coupon (e.g. "ALGOCRUX") — re-validated here
   // even though app/api/subscriptions/validate-coupon already checked it
@@ -97,7 +135,7 @@ export async function POST(request: NextRequest) {
   let finalPricePaise = pricePaise;
   let appliedCouponId: string | null = null;
   const rawCouponCode = typeof body.couponCode === "string" ? body.couponCode.trim() : "";
-  if (rawCouponCode) {
+  if (rawCouponCode && !isTrial) {
     const couponResult = await validateCouponForCheckout(rawCouponCode, product, user.id);
     if (!couponResult.valid || !couponResult.coupon) {
       return NextResponse.json({ error: couponResult.error ?? "Invalid coupon." }, { status: 400 });
@@ -112,7 +150,7 @@ export async function POST(request: NextRequest) {
     order = await razorpay.orders.create({
       amount: finalPricePaise,
       currency: "INR",
-      notes: { user_id: user.id, product, ...(appliedCouponId ? { coupon_id: appliedCouponId } : {}) },
+      notes: { user_id: user.id, product, ...(isTrial ? { plan: TRIAL_PLAN_MARKER } : {}), ...(appliedCouponId ? { coupon_id: appliedCouponId } : {}) },
     });
   } catch (err) {
     console.error("Razorpay order creation failed:", err);
@@ -123,7 +161,7 @@ export async function POST(request: NextRequest) {
     user_id: user.id,
     product,
     razorpay_subscription_id: order.id,
-    razorpay_plan_id: MANUAL_PLAN_MARKER,
+    razorpay_plan_id: isTrial ? TRIAL_PLAN_MARKER : MANUAL_PLAN_MARKER,
     amount_paise: finalPricePaise,
     status: "created",
     coupon_id: appliedCouponId,

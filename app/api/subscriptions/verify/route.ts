@@ -61,11 +61,13 @@ export async function POST(request: NextRequest) {
   // product this order was for.
   const { data: orderRow } = await admin
     .from("subscriptions")
-    .select("product")
+    .select("product, razorpay_plan_id")
     .eq("user_id", user.id)
     .eq("razorpay_subscription_id", razorpay_order_id)
     .maybeSingle();
-  const currentPeriodEnd = new Date(Date.now() + getAccessPeriodMs(orderRow?.product)).toISOString();
+  const currentPeriodEnd = new Date(
+    Date.now() + getAccessPeriodMs(orderRow?.product, orderRow?.razorpay_plan_id),
+  ).toISOString();
 
   const { data: updatedRow, error } = await admin
     .from("subscriptions")

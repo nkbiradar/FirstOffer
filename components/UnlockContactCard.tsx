@@ -109,7 +109,10 @@ export default function UnlockContactCard({
   loginNext,
   titleOverride,
   descriptionOverride,
+  trial = false,
 }: {
+  /** ₹49 / 7-day trial checkout (Full Access only, once per user). */
+  trial?: boolean;
   /** Replace the default card headline / body (e.g. on the /unlock page). */
   titleOverride?: string;
   descriptionOverride?: string;
@@ -133,7 +136,7 @@ export default function UnlockContactCard({
 }) {
   const router = useRouter();
   const copy = PRODUCT_COPY[product];
-  const periodSuffix = product === "career_kit" ? " one-time · lifetime access" : " for 3 months";
+  const periodSuffix = trial ? " for 7 days" : product === "career_kit" ? " one-time · lifetime access" : " for 3 months";
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [scriptReady, setScriptReady] = useState(false);
@@ -214,7 +217,7 @@ export default function UnlockContactCard({
       const subResponse = await fetch("/api/subscriptions/create", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ product, couponCode: couponApplied?.code }),
+        body: JSON.stringify({ product, couponCode: trial ? undefined : couponApplied?.code, trial }),
       });
       const subData = await subResponse.json();
 
@@ -234,7 +237,7 @@ export default function UnlockContactCard({
         key: subData.keyId,
         order_id: subData.orderId,
         name: "FirstOffer",
-        description: copy.checkoutDescription,
+        description: trial ? "Full access — 7-day trial" : copy.checkoutDescription,
         method: {
           upi: true,
           card: true,
@@ -250,7 +253,7 @@ export default function UnlockContactCard({
             body: JSON.stringify(response),
           });
           if (verifyResponse.ok) {
-            track("subscription_payment_succeeded", { opportunityId: opportunityId ?? "", product, price });
+            track("subscription_payment_succeeded", { opportunityId: opportunityId ?? "", product: trial ? "trial" : product, price });
             setPaymentSuccess(true);
             // Brief pause so the success message is actually seen before this
             // card is replaced by the real ApplyButton on refresh.
@@ -331,7 +334,7 @@ export default function UnlockContactCard({
         </p>
       ) : (
         <>
-          {isSignedIn && (
+          {isSignedIn && !trial && (
             <div className="unlock-contact-coupon">
               {couponApplied ? (
                 <p className="unlock-contact-coupon-applied">

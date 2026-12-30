@@ -338,7 +338,17 @@ export function getActiveBonus(now: number = Date.now()): { name: string; endsAt
   return null;
 }
 
-export function getAccessPeriodMs(product: string | null | undefined): number {
+// ── 7-day trial (Dec 2026): one-time ₹49, Full Access for 7 days, once per
+// user. Stored as a normal full_access subscriptions row (so every access
+// check works unchanged) with razorpay_plan_id = TRIAL_PLAN_MARKER, which is
+// how the period and the once-per-user rule tell it apart. No bonus days.
+export const TRIAL_PRICE_INR = 49;
+export const TRIAL_DAYS = 7;
+export const TRIAL_PERIOD_MS = TRIAL_DAYS * 24 * 60 * 60 * 1000;
+export const TRIAL_PLAN_MARKER = "trial_7d";
+
+export function getAccessPeriodMs(product: string | null | undefined, planMarker?: string | null): number {
+  if (planMarker === TRIAL_PLAN_MARKER) return TRIAL_PERIOD_MS;
   if (product === "career_kit") return LIFETIME_PERIOD_MS;
   const bonus = getActiveBonus() ? CHRISTMAS_BONUS_DAYS * 24 * 60 * 60 * 1000 : 0;
   return FULL_ACCESS_PERIOD_MS + bonus;

@@ -277,6 +277,15 @@ export default function PricingPlans({
         })}
       </div>
 
+      {!hasFullAccess && (
+        <p className="fp-trial">
+          Not sure yet?{" "}
+          <Link prefetch={false} href="/unlock?plan=trial">
+            Try Full Access for 7 days at just ₹49 →
+          </Link>
+        </p>
+      )}
+
       <div className="fp-foot">
         <SafePay />
       </div>

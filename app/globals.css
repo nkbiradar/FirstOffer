@@ -8864,3 +8864,8 @@ body:has(main.home-dark) .streak-chip { color: #fdba74; }
 @keyframes nyBurst { 0% { opacity: 0; transform: scale(0.2); } 15% { opacity: 1; } 60% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.15); } }
 .ny-year { animation: dw-twinkle 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .ny-burst { animation: none; opacity: 1; } .ny-year { animation: none; } }
+
+/* ₹49 trial link under the pricing cards */
+.fp-trial { margin: 22px 0 0; text-align: center; font-size: 15px; color: var(--fp-muted); }
+.fp-trial a { color: #93c5fd; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.fp-trial a:hover { color: #bfdbfe; }

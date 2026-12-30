@@ -8,7 +8,7 @@
 // opportunity-unlocks.ts: the normal RLS-scoped client, fails soft so a
 // page never crashes if the migration hasn't been applied yet.
 import { createClient } from "@/lib/supabase/server";
-import { LEGACY_MONTHLY_PRICE_PAISE, type SubscriptionProduct } from "@/lib/payments/razorpay";
+import { LEGACY_MONTHLY_PRICE_PAISE, TRIAL_PLAN_MARKER, type SubscriptionProduct } from "@/lib/payments/razorpay";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getUser, isAdminEmail } from "@/lib/supabase/auth";
 
@@ -309,4 +309,31 @@ export async function getPaidMemberLabel(): Promise<string | null> {
   } catch {
     return null;
   }
+}
+
+/**
+ * Full-access trial state for /unlock: whether this user's only active full
+ * access is the ₹49 / 7-day trial (so they can still buy 3 months), and
+ * whether they've ever used a trial (one per account).
+ */
+export async function getTrialState(userId: string): Promise<{ onTrialOnly: boolean; trialEndsAt: string | null; usedTrial: boolean }> {
+  const admin = createAdminClient();
+  const now = new Date().toISOString();
+  const { data, error } = await admin
+    .from("subscriptions")
+    .select("razorpay_plan_id, current_period_end, status, razorpay_payment_id")
+    .eq("user_id", userId)
+    .eq("product", "full_access")
+    .not("razorpay_payment_id", "is", null);
+  if (error || !data) return { onTrialOnly: false, trialEndsAt: null, usedTrial: false };
+  const trials = data.filter((r) => r.razorpay_plan_id === TRIAL_PLAN_MARKER);
+  const activeTrial = trials.find((r) => r.status === "active" && r.current_period_end && r.current_period_end > now);
+  const otherActive = data.some(
+    (r) => r.razorpay_plan_id !== TRIAL_PLAN_MARKER && r.status === "active" && r.current_period_end && r.current_period_end > now,
+  );
+  return {
+    onTrialOnly: Boolean(activeTrial) && !otherActive,
+    trialEndsAt: activeTrial?.current_period_end ?? null,
+    usedTrial: trials.length > 0,
+  };
 }
