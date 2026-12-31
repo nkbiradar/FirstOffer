@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { getStudentCountLabel } from "@/lib/data/student-count";
 import NoCopyGuard from "@/components/NoCopyGuard";
+import CopyEmailButton from "@/components/CopyEmailButton";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -287,8 +288,8 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
   const breadcrumbsJsonLd = buildJobBreadcrumbsJsonLd(opportunity);
 
   return (
-    <main className="page opportunity-detail">
-      {canShowApply && <NoCopyGuard />}
+    <main className="page opportunity-detail no-copy">
+      <NoCopyGuard />
       {/* BreadcrumbList schema */}
       {/* eslint-disable-next-line react/no-danger -- JSON-LD requires raw script content */}
       <script
@@ -541,7 +542,11 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
             {canShowApply && how_to_apply && <p className="preserve-whitespace">{how_to_apply}</p>}
             {canShowApply && hr_email && (
               <p>
-                HR Email: <a href={`mailto:${hr_email}`}>{hr_email}</a>
+                HR Email:{" "}
+                <span className="allow-copy">
+                  <a href={`mailto:${hr_email}`}>{hr_email}</a>
+                </span>{" "}
+                <CopyEmailButton email={hr_email} />
               </p>
             )}
             {canShowApply && hr_contact && <p>HR Contact: {hr_contact}</p>}
