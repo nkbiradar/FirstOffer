@@ -378,10 +378,17 @@ export default function UnlockContactCard({
           <button className="btn btn-primary btn-sm" type="button" onClick={handleUnlock} disabled={isLoading}>
             {isLoading ? "Opening payment..." : copy.unlockLabel(couponApplied?.discountedInr ?? price)}
           </button>
+          {product === "full_access" && !trial && (
+            <a className="unlock-trial-link" href="/unlock?plan=trial">
+              🧪 Not sure yet? <strong>Try 7 days for just ₹49 →</strong>
+            </a>
+          )}
           <p className="unlock-contact-desc" style={{ fontSize: 12, opacity: 0.75 }}>
             {product === "career_kit"
               ? "Downloads unlock instantly after payment and stay yours forever. One-time payment — no renewal, no auto-debit."
-              : `Access unlocks instantly after payment and lasts 3 months. No auto-renewal, no mandate saved — just come back and pay ₹${price} again whenever you want to keep going.`}
+              : trial
+                ? "Access unlocks instantly after payment and lasts 7 days. One-time payment, no auto-debit. Upgrade to 3 months anytime."
+                : `Access unlocks instantly after payment and lasts 3 months. No auto-renewal, no mandate saved — just come back and pay ₹${price} again whenever you want to keep going.`}
           </p>
         </>
       )}

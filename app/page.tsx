@@ -44,6 +44,7 @@ import {
 import DiwaliOfferPopup from "@/components/DiwaliOfferPopup";
 import ChristmasOfferPopup from "@/components/ChristmasOfferPopup";
 import NewYearOfferPopup from "@/components/NewYearOfferPopup";
+import TrialOfferPopup from "@/components/TrialOfferPopup";
 import { hasInternalAccess } from "@/lib/data/subscriptions";
 import { isAppRequest } from "@/lib/nativeAppServer";
 
@@ -200,7 +201,9 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   }));
   const showXmasPopup = isChristmasBonusActive() && !inApp && xmasPlans.length > 0;
   // New Year 2027 popup (same plans and +1 month bonus, 29 Dec – 5 Jan).
-  const showNewYearPopup = isNewYearBonusActive() && !inApp && xmasPlans.length > 0;
+  // Jan 2027: the ₹49 trial popup replaces the two-plan New Year popup.
+  const showTrialPopup = !inApp && !alreadyHasFullAccess;
+  const showNewYearPopup = false && isNewYearBonusActive() && !inApp && xmasPlans.length > 0;
   // Diwali-themed popup retired after Diwali (no extra popups during the November offer).
   const showDiwaliPopup = false && isFullAccessSaleActive() && !inApp && diwaliPlans.length > 0;
 
@@ -267,6 +270,12 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     <main className="home-dark">
       {showXmasPopup && (
         <ChristmasOfferPopup endLabel={CHRISTMAS_BONUS_END_LABEL} endsAt={CHRISTMAS_BONUS_ENDS_AT} plans={xmasPlans} />
+      )}
+      {showTrialPopup && (
+        <TrialOfferPopup
+          bonusLabel={isNewYearBonusActive() ? `+1 month FREE till ${NEW_YEAR_BONUS_END_LABEL}` : null}
+          fullPrice={getFullAccessPriceInr()}
+        />
       )}
       {showNewYearPopup && (
         <NewYearOfferPopup endLabel={NEW_YEAR_BONUS_END_LABEL} endsAt={NEW_YEAR_BONUS_ENDS_AT} plans={xmasPlans} />

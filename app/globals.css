@@ -8895,3 +8895,25 @@ body:has(main.home-dark) .streak-chip { color: #fdba74; }
 .nc-card p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.5; color: #3f3f46; }
 .nc-small { font-size: 13px !important; color: #71717a !important; }
 .nc-btn { margin-top: 6px; width: 100%; padding: 11px 16px; border: 0; border-radius: 12px; font-weight: 800; font-size: 15px; color: #fff; background: #18181b; cursor: pointer; }
+
+/* ₹49 trial popup (components/TrialOfferPopup.tsx) + trial link on unlock cards */
+.tp-card { border-color: rgba(74,222,128,0.45); box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 70px rgba(74,222,128,0.18); }
+.tp-hero { position: relative; display: grid; place-items: center; height: 150px; background: radial-gradient(60% 80% at 50% 40%, rgba(74,222,128,0.35), transparent 70%), linear-gradient(160deg, #052e16, #0b0a12 70%); overflow: hidden; }
+.tp-ring { position: absolute; width: 190px; height: 190px; border-radius: 50%; border: 2px dashed rgba(163,230,53,0.55); animation: fpSpinRing 14s linear infinite; }
+@keyframes fpSpinRing { to { transform: rotate(360deg); } }
+.tp-price { position: relative; display: grid; place-items: center; font-size: 58px; font-weight: 900; line-height: 1; color: #fff; text-shadow: 0 6px 30px rgba(74,222,128,0.6); animation: tpPulse 2.2s ease-in-out infinite; }
+.tp-price small { margin-top: 6px; font-size: 13px; font-weight: 800; letter-spacing: .25em; color: #a3e635; text-shadow: none; }
+@keyframes tpPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.tp-eyebrow { color: #bbf7d0; background: rgba(74,222,128,0.14); border-color: rgba(74,222,128,0.45); }
+.tp-card h2 .tp-hl { background: linear-gradient(90deg, #4ade80, #a3e635); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tp-card .dw-sub b { color: #fff; }
+.tp-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.tp-points li { padding: 5px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #e4e4e7; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+.tp-cta { position: relative; overflow: hidden; display: block; margin-top: 16px; padding: 14px 18px; border-radius: 14px; font-size: 16px; font-weight: 900; text-decoration: none; color: #052e16; background: linear-gradient(90deg, #4ade80, #a3e635); box-shadow: 0 12px 30px rgba(74,222,128,0.35); }
+.tp-cta::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); animation: fpShimmer 2.6s ease-in-out infinite; }
+.tp-cta:hover { color: #052e16; filter: brightness(1.05); }
+.tp-alt { display: block; margin-top: 10px; font-size: 13.5px; font-weight: 600; color: #93c5fd; text-decoration: none; }
+.tp-alt:hover { text-decoration: underline; }
+.unlock-trial-link { display: block; margin-top: 10px; padding: 9px 12px; border-radius: 10px; font-size: 13.5px; text-align: center; text-decoration: none; color: #166534; background: #f0fdf4; border: 1px dashed #4ade80; }
+.unlock-trial-link:hover { background: #dcfce7; }
+@media (prefers-reduced-motion: reduce) { .tp-ring, .tp-price, .tp-cta::after { animation: none; } }
